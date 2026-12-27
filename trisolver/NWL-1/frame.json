@@ -1,0 +1,10 @@
+{
+  "codename": "delayed_shipment_recovery",
+  "title": "Northwind Logistics: Delayed Shipment Recovery Dashboard",
+  "iconClass": "fas fa-cube",
+  "width": 1000,
+  "height": 680,
+  "resizable": true,
+  "draggable": true,
+  "viewportPosition": "center"
+}
