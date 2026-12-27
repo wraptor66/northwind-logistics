@@ -1,0 +1,1075 @@
+<style>
+#nwl-root {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: #f0f2f5;
+  min-height: 100vh;
+  color: #1a2332;
+  padding: 0 0 40px;
+}
+
+/* Header */
+#nwl-root #slot_header {
+  background: linear-gradient(135deg, #1a3a5c 0%, #2563a8 100%);
+  color: #fff;
+  padding: 28px 36px 22px;
+  box-shadow: 0 2px 8px rgba(0,0,0,.18);
+}
+#nwl-root .nwl-header-title {
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: .01em;
+  margin: 0 0 4px;
+}
+#nwl-root .nwl-header-sub {
+  font-size: .95rem;
+  opacity: .82;
+  margin: 0;
+}
+
+/* Filters */
+#nwl-root #slot_filters {
+  background: #fff;
+  padding: 16px 36px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  border-bottom: 1px solid #dde3ec;
+  flex-wrap: wrap;
+}
+#nwl-root .nwl-filter-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+#nwl-root .nwl-filter-group label {
+  font-size: .85rem;
+  font-weight: 600;
+  color: #4a5568;
+  white-space: nowrap;
+}
+#nwl-root .nwl-filter-group select {
+  padding: 6px 28px 6px 10px;
+  border: 1px solid #c3cdd8;
+  border-radius: 6px;
+  font-size: .875rem;
+  background: #f7f9fc;
+  color: #1a2332;
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='7'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%234a5568' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 9px center;
+  transition: border-color .15s;
+}
+#nwl-root .nwl-filter-group select:focus {
+  outline: none;
+  border-color: #2563a8;
+  box-shadow: 0 0 0 3px rgba(37,99,168,.12);
+}
+
+/* Charts */
+#nwl-root #slot_charts {
+  padding: 28px 36px 8px;
+}
+#nwl-root .nwl-charts-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+#nwl-root .nwl-chart-card {
+  background: #fff;
+  border-radius: 10px;
+  padding: 18px 20px 14px;
+  box-shadow: 0 1px 4px rgba(0,0,0,.08);
+}
+#nwl-root .nwl-chart-title {
+  font-size: .82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: #4a5568;
+  margin: 0 0 12px;
+}
+#nwl-root .nwl-chart-card canvas {
+  max-width: 100%;
+}
+
+/* Table */
+#nwl-root #slot_table {
+  padding: 8px 36px 8px;
+}
+#nwl-root .nwl-table-card {
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 1px 4px rgba(0,0,0,.08);
+  overflow: hidden;
+}
+#nwl-root .nwl-table-card table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .875rem;
+}
+#nwl-root .nwl-table-card thead tr {
+  background: #1a3a5c;
+  color: #fff;
+}
+#nwl-root .nwl-table-card thead th {
+  padding: 11px 14px;
+  text-align: left;
+  font-weight: 600;
+  font-size: .78rem;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  transition: background .15s;
+}
+#nwl-root .nwl-table-card thead th:hover {
+  background: #2563a8;
+}
+#nwl-root .nwl-sort-icon {
+  margin-left: 5px;
+  opacity: .7;
+  font-style: normal;
+}
+#nwl-root .nwl-table-card tbody tr {
+  border-bottom: 1px solid #edf0f4;
+  cursor: pointer;
+  transition: background .12s;
+}
+#nwl-root .nwl-table-card tbody tr:last-child {
+  border-bottom: none;
+}
+#nwl-root .nwl-table-card tbody tr:hover {
+  background: #eef4fb;
+}
+#nwl-root .nwl-table-card tbody tr.nwl-row-selected {
+  background: #dbeafe;
+}
+#nwl-root .nwl-table-card tbody td {
+  padding: 10px 14px;
+  color: #2d3748;
+}
+#nwl-root .nwl-row-warning td:first-child {
+  border-left: 4px solid #e53e3e;
+}
+#nwl-root .nwl-badge-warn {
+  display: inline-block;
+  background: #fff5f5;
+  color: #c53030;
+  border: 1px solid #feb2b2;
+  border-radius: 4px;
+  padding: 2px 7px;
+  font-size: .72rem;
+  font-weight: 700;
+  margin-left: 6px;
+  vertical-align: middle;
+}
+#nwl-root .nwl-pct-low {
+  color: #c53030;
+  font-weight: 700;
+}
+
+/* Detail panel */
+#nwl-root #slot_detail {
+  padding: 8px 36px 0;
+}
+#nwl-root .nwl-detail-empty {
+  text-align: center;
+  color: #a0aec0;
+  font-size: .9rem;
+  padding: 18px 0 4px;
+  font-style: italic;
+}
+#nwl-root .nwl-detail-card {
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 1px 4px rgba(0,0,0,.09);
+  padding: 22px 28px;
+  position: relative;
+  border-left: 5px solid #2563a8;
+}
+#nwl-root .nwl-detail-card.nwl-detail-warn {
+  border-left-color: #e53e3e;
+}
+#nwl-root .nwl-detail-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+#nwl-root .nwl-detail-name {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #1a2332;
+}
+#nwl-root .nwl-detail-region {
+  font-size: .82rem;
+  color: #718096;
+  margin-left: 2px;
+}
+#nwl-root .nwl-warn-badge {
+  background: #e53e3e;
+  color: #fff;
+  border-radius: 5px;
+  padding: 3px 10px;
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .04em;
+}
+#nwl-root .nwl-detail-close {
+  position: absolute;
+  top: 16px;
+  right: 18px;
+  background: none;
+  border: 1px solid #c3cdd8;
+  border-radius: 6px;
+  padding: 4px 12px;
+  font-size: .8rem;
+  color: #4a5568;
+  cursor: pointer;
+  transition: background .12s;
+}
+#nwl-root .nwl-detail-close:hover {
+  background: #f0f2f5;
+}
+#nwl-root .nwl-detail-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+#nwl-root .nwl-metric-box {
+  background: #f7f9fc;
+  border-radius: 8px;
+  padding: 14px 16px;
+  text-align: center;
+}
+#nwl-root .nwl-metric-label {
+  font-size: .73rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: #718096;
+  margin-bottom: 6px;
+}
+#nwl-root .nwl-metric-value {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #1a3a5c;
+}
+#nwl-root .nwl-metric-value.nwl-val-warn {
+  color: #c53030;
+}
+
+@media (max-width: 900px) {
+  #nwl-root .nwl-charts-grid { grid-template-columns: 1fr; }
+  #nwl-root .nwl-detail-metrics { grid-template-columns: repeat(2, 1fr); }
+  #nwl-root #slot_header,
+  #nwl-root #slot_filters,
+  #nwl-root #slot_charts,
+  #nwl-root #slot_table,
+  #nwl-root #slot_detail { padding-left: 16px; padding-right: 16px; }
+}
+</style>
+<div id="nwl-root">
+  <div id="slot_header"></div>
+  <div id="slot_filters"></div>
+  <div id="slot_charts"></div>
+  <div id="slot_table"></div>
+  <div id="slot_detail"></div>
+</div>
+<script>
+(function(){
+var pageparams = window.pageparams || {};
+// Safety shim: browser storage can throw in the sandboxed iframe.
+// Provide in-memory no-op stand-ins so generated code never aborts.
+var localStorage, sessionStorage;
+try { localStorage = window.localStorage; localStorage.getItem('_t'); }
+catch(e){ var _m={}; localStorage = { getItem:function(k){return _m[k]||null;}, setItem:function(k,v){_m[k]=String(v);}, removeItem:function(k){delete _m[k];}, clear:function(){_m={};} }; }
+try { sessionStorage = window.sessionStorage; sessionStorage.getItem('_t'); }
+catch(e){ var _s={}; sessionStorage = { getItem:function(k){return _s[k]||null;}, setItem:function(k,v){_s[k]=String(v);}, removeItem:function(k){delete _s[k];}, clear:function(){_s={};} }; }
+// ---- Governed API helper (engine-injected; do not redefine) ----
+var COMPONENT = 'ts_nwl_3_7';
+function api(method, params) {
+  // FS_GEN_TENANT_TABLE_V1: no tenantid is sent; the server decides the tenant.
+  var body = Object.assign({}, params || {});
+  delete body.tenantid; delete body._identity;
+  body.codename = COMPONENT; body.dynamicmethod = method;
+  return fetch('/universal', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body)
+  }).then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
+   .then(function(d){ if(d && d.ok === false) throw new Error(d.error || 'request failed'); if(d && d.error) throw new Error(d.error); return (d && d.rows !== undefined) ? d.rows : d; });
+}
+// FS_GJM_SERVICE_V1: call a workspace service (another codename) by name.
+function service(name, method, params) {
+  var body = Object.assign({}, params || {});
+  delete body.tenantid; delete body._identity;
+  body.codename = String(name); body.dynamicmethod = method;
+  return fetch('/universal', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body)
+  }).then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
+   .then(function(d){ if(d && d.ok === false) throw new Error(d.error || 'request failed'); return (d && d.data !== undefined) ? d.data : d; });
+}
+
+// ── State ──────────────────────────────────────────────────────────────────
+const state = {
+  rows: [],
+  filteredRows: [],
+  regions: [],
+  periods: [],
+  selectedRegion: 'All',
+  selectedPeriod: 'All',
+  selectedCarrier: null,
+  sort: { column: 'carrier_name', direction: 'asc' }
+};
+
+// ── Helpers ────────────────────────────────────────────────────────────────
+function applyFilters() {
+  let rows = state.rows.slice();
+  if (state.selectedRegion !== 'All') {
+    rows = rows.filter(r => r.region === state.selectedRegion);
+  }
+  if (state.selectedPeriod !== 'All') {
+    rows = rows.filter(r => r.time_period === state.selectedPeriod);
+  }
+  // Sort
+  const { column, direction } = state.sort;
+  rows.sort((a, b) => {
+    let av = a[column], bv = b[column];
+    if (typeof av === 'string') av = av.toLowerCase();
+    if (typeof bv === 'string') bv = bv.toLowerCase();
+    if (av < bv) return direction === 'asc' ? -1 : 1;
+    if (av > bv) return direction === 'asc' ? 1 : -1;
+    return 0;
+  });
+  state.filteredRows = rows;
+}
+
+function uniqueValues(arr, key) {
+  return [...new Set(arr.map(r => r[key]))].sort();
+}
+
+function fmt(val, decimals = 2) {
+  return parseFloat(val).toFixed(decimals);
+}
+
+// ── Render orchestrator ────────────────────────────────────────────────────
+function render() {
+  applyFilters();
+  renderHeader();
+  renderFilters();
+  renderCharts();
+  renderTable();
+  renderDetail();
+}
+
+// ── Seed data if empty ─────────────────────────────────────────────────────
+async function seedIfEmpty() {
+  const carriers = [
+    'Desert Freight',
+    'Central Haul',
+    'Pacific Line',
+    'Southern Route',
+    'Northeast Courier'
+  ];
+  const regions = ['West', 'Central', 'East', 'South', 'Northeast'];
+  const periods = ['Q1 2024', 'Q2 2024', 'Q3 2024', 'Q4 2024'];
+
+  const seeds = [];
+  carriers.forEach((c, ci) => {
+    periods.forEach(p => {
+      // Deterministic synthetic values
+      const base = (ci * 7 + periods.indexOf(p) * 3);
+      const on_time_pct = Math.min(99, Math.max(78, 93 - (ci % 3) * 5 + (periods.indexOf(p) % 2) * 3)).toFixed(2);
+      const avg_transit_days = (2.5 + ci * 0.4 + (periods.indexOf(p) % 2) * 0.3).toFixed(2);
+      const cost_per_shipment = (120 + ci * 18 + base % 15).toFixed(2);
+      const damage_rate = (0.5 + (ci % 4) * 0.4 + (periods.indexOf(p) % 2) * 0.2).toFixed(2);
+      seeds.push({
+        carrier_name: c,
+        region: regions[ci],
+        time_period: p,
+        on_time_pct,
+        avg_transit_days,
+        cost_per_shipment,
+        damage_rate
+      });
+    });
+  });
+
+  for (const s of seeds) {
+    await api('Create', s);
+  }
+}
+
+// ── Init ───────────────────────────────────────────────────────────────────
+(async function init() {
+  let rows = await api('List');
+  if (!rows || rows.length === 0) {
+    await seedIfEmpty();
+    rows = await api('List');
+  }
+  state.rows = rows;
+  state.regions = uniqueValues(rows, 'region');
+  state.periods = uniqueValues(rows, 'time_period');
+  render();
+})();
+
+function renderHeader() {
+  const el = document.querySelector('#slot_header');
+  if (!el) return;
+  el.innerHTML = `
+    <div style="
+      background: linear-gradient(135deg, #1a237e 0%, #283593 60%, #3949ab 100%);
+      color: #fff;
+      padding: 32px 40px 28px 40px;
+      border-radius: 10px 10px 0 0;
+      box-shadow: 0 2px 8px rgba(26,35,126,0.18);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    ">
+      <div>
+        <div style="display:flex;align-items:center;gap:14px;margin-bottom:6px;">
+          <span style="font-size:2.2rem;">🚚</span>
+          <h1 style="
+            margin: 0;
+            font-size: 2rem;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            line-height: 1.1;
+            font-family: 'Segoe UI', Arial, sans-serif;
+          ">Carrier Performance Scorecard</h1>
+        </div>
+        <p style="
+          margin: 0 0 0 56px;
+          font-size: 1.05rem;
+          color: rgba(255,255,255,0.80);
+          font-family: 'Segoe UI', Arial, sans-serif;
+          font-weight: 400;
+          letter-spacing: 0.2px;
+        ">Track, compare, and analyze logistics carrier KPIs across regions and time periods</p>
+      </div>
+      <div style="
+        background: rgba(255,255,255,0.10);
+        border-radius: 8px;
+        padding: 10px 22px;
+        text-align: center;
+        min-width: 120px;
+      ">
+        <div style="font-size:0.78rem;color:rgba(255,255,255,0.65);letter-spacing:1px;text-transform:uppercase;margin-bottom:2px;">Dashboard</div>
+        <div style="font-size:1.05rem;font-weight:700;color:#fff;font-family:'Segoe UI',Arial,sans-serif;">Logistics Ops</div>
+      </div>
+    </div>
+  `;
+}
+
+function renderFilters() {
+  const target = document.querySelector('#slot_filters');
+  if (!target) return;
+
+  const regionOptions = ['All', ...state.regions]
+    .map(r => `<option value="${r}" ${state.selectedRegion === r ? 'selected' : ''}>${r}</option>`)
+    .join('');
+
+  const periodOptions = ['All', ...state.periods]
+    .map(p => `<option value="${p}" ${state.selectedPeriod === p ? 'selected' : ''}>${p}</option>`)
+    .join('');
+
+  target.innerHTML = `
+    <div style="display:flex;gap:24px;align-items:center;flex-wrap:wrap;padding:12px 16px;background:#f8f9fa;border-radius:8px;border:1px solid #e0e0e0;">
+      <div style="display:flex;align-items:center;gap:8px;">
+        <label for="filter_region" style="font-weight:600;font-size:14px;color:#444;white-space:nowrap;">Region:</label>
+        <select id="filter_region" style="padding:6px 12px;border-radius:6px;border:1px solid #ccc;font-size:14px;background:#fff;cursor:pointer;min-width:140px;">
+          ${regionOptions}
+        </select>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <label for="filter_period" style="font-weight:600;font-size:14px;color:#444;white-space:nowrap;">Time Period:</label>
+        <select id="filter_period" style="padding:6px 12px;border-radius:6px;border:1px solid #ccc;font-size:14px;background:#fff;cursor:pointer;min-width:140px;">
+          ${periodOptions}
+        </select>
+      </div>
+      <div style="font-size:13px;color:#888;margin-left:auto;">
+        Showing <strong>${state.filteredRows.length}</strong> records
+      </div>
+    </div>
+  `;
+
+  document.getElementById('filter_region').addEventListener('change', function () {
+    state.selectedRegion = this.value;
+    applyFilters();
+    renderCharts();
+    renderTable();
+    renderDetail();
+    // Update record count in this filter bar without full re-render to avoid loop
+    const countEl = target.querySelector('strong');
+    if (countEl) countEl.textContent = state.filteredRows.length;
+  });
+
+  document.getElementById('filter_period').addEventListener('change', function () {
+    state.selectedPeriod = this.value;
+    applyFilters();
+    renderCharts();
+    renderTable();
+    renderDetail();
+    const countEl = target.querySelector('strong');
+    if (countEl) countEl.textContent = state.filteredRows.length;
+  });
+}
+
+function renderCharts() {
+  const target = document.querySelector('#slot_charts');
+  if (!target) return;
+
+  // Aggregate filteredRows by carrier_name (average across periods/regions)
+  const carrierMap = {};
+  state.filteredRows.forEach(r => {
+    if (!carrierMap[r.carrier_name]) {
+      carrierMap[r.carrier_name] = {
+        on_time_pct: [],
+        avg_transit_days: [],
+        cost_per_shipment: [],
+        damage_rate: []
+      };
+    }
+    carrierMap[r.carrier_name].on_time_pct.push(parseFloat(r.on_time_pct));
+    carrierMap[r.carrier_name].avg_transit_days.push(parseFloat(r.avg_transit_days));
+    carrierMap[r.carrier_name].cost_per_shipment.push(parseFloat(r.cost_per_shipment));
+    carrierMap[r.carrier_name].damage_rate.push(parseFloat(r.damage_rate));
+  });
+
+  const carriers = Object.keys(carrierMap).sort();
+  const avg = (arr) => arr.length ? arr.reduce((a, b) => a + b, 0) / arr.length : 0;
+
+  const onTimePct = carriers.map(c => avg(carrierMap[c].on_time_pct));
+  const transitDays = carriers.map(c => avg(carrierMap[c].avg_transit_days));
+  const costPerShipment = carriers.map(c => avg(carrierMap[c].cost_per_shipment));
+  const damageRate = carriers.map(c => avg(carrierMap[c].damage_rate));
+
+  // Destroy existing charts if any
+  ['chart_ontime', 'chart_transit', 'chart_cost', 'chart_damage'].forEach(id => {
+    const existing = Chart.getChart(id);
+    if (existing) existing.destroy();
+  });
+
+  target.innerHTML = `
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;padding:16px;">
+      <div style="background:#fff;border-radius:8px;padding:16px;box-shadow:0 1px 4px rgba(0,0,0,0.1);">
+        <h3 style="margin:0 0 12px;font-size:14px;color:#374151;font-weight:600;">On-Time Delivery % by Carrier</h3>
+        <canvas id="chart_ontime" height="220"></canvas>
+      </div>
+      <div style="background:#fff;border-radius:8px;padding:16px;box-shadow:0 1px 4px rgba(0,0,0,0.1);">
+        <h3 style="margin:0 0 12px;font-size:14px;color:#374151;font-weight:600;">Avg Transit Days by Carrier</h3>
+        <canvas id="chart_transit" height="220"></canvas>
+      </div>
+      <div style="background:#fff;border-radius:8px;padding:16px;box-shadow:0 1px 4px rgba(0,0,0,0.1);">
+        <h3 style="margin:0 0 12px;font-size:14px;color:#374151;font-weight:600;">Cost per Shipment ($) by Carrier</h3>
+        <canvas id="chart_cost" height="220"></canvas>
+      </div>
+      <div style="background:#fff;border-radius:8px;padding:16px;box-shadow:0 1px 4px rgba(0,0,0,0.1);">
+        <h3 style="margin:0 0 12px;font-size:14px;color:#374151;font-weight:600;">Damage Rate (%) by Carrier</h3>
+        <canvas id="chart_damage" height="220"></canvas>
+      </div>
+    </div>
+  `;
+
+  const defaultColors = [
+    '#3B82F6', '#10B981', '#F59E0B', '#8B5CF6', '#06B6D4',
+    '#EC4899', '#14B8A6', '#F97316', '#6366F1', '#84CC16'
+  ];
+
+  // Chart 1: On-Time Pct — red if < 90
+  const onTimeColors = onTimePct.map(v => v < 90 ? '#EF4444' : '#3B82F6');
+
+  new Chart(document.getElementById('chart_ontime'), {
+    type: 'bar',
+    data: {
+      labels: carriers,
+      datasets: [{
+        label: 'On-Time %',
+        data: onTimePct.map(v => parseFloat(v.toFixed(2))),
+        backgroundColor: onTimeColors,
+        borderRadius: 4
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          callbacks: {
+            label: ctx => `${ctx.parsed.y.toFixed(2)}%`
+          }
+        }
+      },
+      scales: {
+        y: {
+          beginAtZero: false,
+          min: 70,
+          max: 100,
+          ticks: { callback: v => v + '%' }
+        }
+      }
+    }
+  });
+
+  // Chart 2: Avg Transit Days
+  new Chart(document.getElementById('chart_transit'), {
+    type: 'bar',
+    data: {
+      labels: carriers,
+      datasets: [{
+        label: 'Avg Transit Days',
+        data: transitDays.map(v => parseFloat(v.toFixed(2))),
+        backgroundColor: '#10B981',
+        borderRadius: 4
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          callbacks: {
+            label: ctx => `${ctx.parsed.y.toFixed(2)} days`
+          }
+        }
+      },
+      scales: {
+        y: { beginAtZero: false }
+      }
+    }
+  });
+
+  // Chart 3: Cost per Shipment
+  new Chart(document.getElementById('chart_cost'), {
+    type: 'bar',
+    data: {
+      labels: carriers,
+      datasets: [{
+        label: 'Cost per Shipment ($)',
+        data: costPerShipment.map(v => parseFloat(v.toFixed(2))),
+        backgroundColor: '#F59E0B',
+        borderRadius: 4
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          callbacks: {
+            label: ctx => `$${ctx.parsed.y.toFixed(2)}`
+          }
+        }
+      },
+      scales: {
+        y: {
+          beginAtZero: false,
+          ticks: { callback: v => '$' + v }
+        }
+      }
+    }
+  });
+
+  // Chart 4: Damage Rate
+  new Chart(document.getElementById('chart_damage'), {
+    type: 'bar',
+    data: {
+      labels: carriers,
+      datasets: [{
+        label: 'Damage Rate (%)',
+        data: damageRate.map(v => parseFloat(v.toFixed(2))),
+        backgroundColor: '#8B5CF6',
+        borderRadius: 4
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          callbacks: {
+            label: ctx => `${ctx.parsed.y.toFixed(2)}%`
+          }
+        }
+      },
+      scales: {
+        y: {
+          beginAtZero: true,
+          ticks: { callback: v => v + '%' }
+        }
+      }
+    }
+  });
+}
+
+function renderTable() {
+  const target = document.querySelector('#slot_table');
+  if (!target) return;
+
+  const columns = [
+    { key: 'carrier_name', label: 'Carrier Name' },
+    { key: 'region', label: 'Region' },
+    { key: 'time_period', label: 'Time Period' },
+    { key: 'on_time_pct', label: 'On-Time %' },
+    { key: 'avg_transit_days', label: 'Avg Transit Days' },
+    { key: 'cost_per_shipment', label: 'Cost/Shipment ($)' },
+    { key: 'damage_rate', label: 'Damage Rate (%)' }
+  ];
+
+  const { column: sortCol, direction: sortDir } = state.sort;
+
+  const headerCells = columns.map(col => {
+    const isActive = col.key === sortCol;
+    const arrow = isActive ? (sortDir === 'asc' ? ' ▲' : ' ▼') : ' ⇅';
+    return `
+      <th data-col="${col.key}" style="
+        cursor: pointer;
+        padding: 10px 14px;
+        background: ${isActive ? '#1a3a5c' : '#1e2d3d'};
+        color: ${isActive ? '#7ecfff' : '#b0c4d8'};
+        font-weight: 600;
+        font-size: 13px;
+        text-align: left;
+        white-space: nowrap;
+        border-bottom: 2px solid ${isActive ? '#7ecfff' : '#2e4a62'};
+        user-select: none;
+        transition: background 0.15s;
+      ">
+        ${col.label}<span style="font-size:11px; margin-left:4px; opacity:0.8;">${arrow}</span>
+      </th>`;
+  }).join('');
+
+  const rows = state.filteredRows;
+
+  const bodyRows = rows.map(row => {
+    const isLowPerf = parseFloat(row.on_time_pct) < 90;
+    const isSelected = state.selectedCarrier && state.selectedCarrier.id === row.id;
+
+    const rowStyle = `
+      cursor: pointer;
+      background: ${isSelected ? '#1a3f60' : isLowPerf ? '#3a1a1a' : '#152232'};
+      border-left: 4px solid ${isSelected ? '#7ecfff' : isLowPerf ? '#e05c5c' : 'transparent'};
+      transition: background 0.15s;
+    `;
+
+    const cells = columns.map(col => {
+      let val = row[col.key];
+      let cellStyle = 'padding: 9px 14px; font-size: 13px; color: #cde4f5; border-bottom: 1px solid #1e3448;';
+
+      if (col.key === 'on_time_pct') {
+        const numVal = parseFloat(val);
+        const color = numVal < 90 ? '#e05c5c' : numVal >= 95 ? '#5ce07a' : '#f0c040';
+        cellStyle += ` color: ${color}; font-weight: 600;`;
+        val = fmt(val, 2) + '%';
+      } else if (col.key === 'avg_transit_days') {
+        val = fmt(val, 2) + ' days';
+      } else if (col.key === 'cost_per_shipment') {
+        val = '$' + fmt(val, 2);
+      } else if (col.key === 'damage_rate') {
+        const numVal = parseFloat(val);
+        const color = numVal > 1.5 ? '#e05c5c' : numVal > 0.8 ? '#f0c040' : '#5ce07a';
+        cellStyle += ` color: ${color};`;
+        val = fmt(val, 2) + '%';
+      }
+
+      return `<td style="${cellStyle}">${val}</td>`;
+    }).join('');
+
+    const flagBadge = isLowPerf
+      ? `<td style="padding: 9px 8px; font-size: 11px; color: #e05c5c; font-weight: bold; border-bottom: 1px solid #1e3448;">⚠ Low</td>`
+      : `<td style="padding: 9px 8px; border-bottom: 1px solid #1e3448;"></td>`;
+
+    return `
+      <tr data-row-id="${row.id}" style="${rowStyle}">
+        ${cells}
+        ${flagBadge}
+      </tr>`;
+  }).join('');
+
+  const noDataRow = rows.length === 0
+    ? `<tr><td colspan="${columns.length + 1}" style="padding: 24px; text-align: center; color: #6a8fa8; font-style: italic;">No data available for selected filters.</td></tr>`
+    : '';
+
+  target.innerHTML = `
+    <div style="
+      background: #0f1e2d;
+      border-radius: 8px;
+      border: 1px solid #1e3448;
+      overflow: hidden;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+    ">
+      <div style="padding: 14px 16px; background: #0a1826; border-bottom: 1px solid #1e3448; display: flex; align-items: center; justify-content: space-between;">
+        <span style="color: #7ecfff; font-weight: 700; font-size: 15px;">📦 Carrier Performance</span>
+        <span style="color: #6a8fa8; font-size: 12px;">${rows.length} record${rows.length !== 1 ? 's' : ''}</span>
+      </div>
+      <div style="overflow-x: auto;">
+        <table style="width: 100%; border-collapse: collapse; min-width: 780px;">
+          <thead>
+            <tr>
+              ${headerCells}
+              <th style="padding: 10px 8px; background: #1e2d3d; color: #b0c4d8; font-size: 12px; border-bottom: 2px solid #2e4a62;">Flag</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${bodyRows || noDataRow}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+
+  // Header sort click handlers
+  target.querySelectorAll('th[data-col]').forEach(th => {
+    th.addEventListener('mouseenter', () => {
+      th.style.background = '#24415e';
+    });
+    th.addEventListener('mouseleave', () => {
+      th.style.background = th.dataset.col === state.sort.column ? '#1a3a5c' : '#1e2d3d';
+    });
+    th.addEventListener('click', () => {
+      const col = th.dataset.col;
+      if (state.sort.column === col) {
+        state.sort.direction = state.sort.direction === 'asc' ? 'desc' : 'asc';
+      } else {
+        state.sort.column = col;
+        state.sort.direction = 'asc';
+      }
+      renderTable();
+    });
+  });
+
+  // Row click handlers
+  target.querySelectorAll('tr[data-row-id]').forEach(tr => {
+    tr.addEventListener('mouseenter', () => {
+      if (!state.selectedCarrier || state.selectedCarrier.id !== tr.dataset.rowId) {
+        tr.style.background = '#1c3650';
+      }
+    });
+    tr.addEventListener('mouseleave', () => {
+      const row = state.filteredRows.find(r => String(r.id) === tr.dataset.rowId);
+      if (!row) return;
+      const isLowPerf = parseFloat(row.on_time_pct) < 90;
+      const isSelected = state.selectedCarrier && String(state.selectedCarrier.id) === tr.dataset.rowId;
+      tr.style.background = isSelected ? '#1a3f60' : isLowPerf ? '#3a1a1a' : '#152232';
+    });
+    tr.addEventListener('click', () => {
+      const rowId = tr.dataset.rowId;
+      const row = state.filteredRows.find(r => String(r.id) === rowId);
+      if (row) {
+        state.selectedCarrier = row;
+        renderTable();
+        renderDetail();
+      }
+    });
+  });
+}
+
+function renderDetail() {
+  const target = document.querySelector('#slot_detail');
+  if (!target) return;
+
+  if (!state.selectedCarrier) {
+    target.innerHTML = `
+      <div style="
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: 200px;
+        color: #9ca3af;
+        font-family: sans-serif;
+        border: 2px dashed #e5e7eb;
+        border-radius: 10px;
+        margin: 8px 0;
+        background: #fafafa;
+      ">
+        <div style="font-size: 2rem; margin-bottom: 8px;">📦</div>
+        <div style="font-size: 1rem; font-weight: 500;">Select a carrier from the table to view details</div>
+      </div>
+    `;
+    return;
+  }
+
+  const carrier = state.selectedCarrier;
+  const carrierRows = state.filteredRows.filter(r => r.carrier_name === carrier.carrier_name);
+  // Use the specific row if available, otherwise fall back to selectedCarrier
+  const row = carrierRows.find(r => r.time_period === carrier.time_period) || carrier;
+
+  const isLowPerformance = parseFloat(row.on_time_pct) < 90;
+
+  target.innerHTML = `
+    <div style="
+      font-family: sans-serif;
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      padding: 20px;
+      background: #fff;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+      position: relative;
+      margin: 8px 0;
+    ">
+      <!-- Close button -->
+      <button onclick="
+        state.selectedCarrier = null;
+        renderDetail();
+      " style="
+        position: absolute;
+        top: 14px;
+        right: 14px;
+        background: #f3f4f6;
+        border: 1px solid #d1d5db;
+        border-radius: 6px;
+        padding: 4px 10px;
+        cursor: pointer;
+        font-size: 0.85rem;
+        color: #374151;
+        font-weight: 500;
+        transition: background 0.15s;
+      " onmouseover="this.style.background='#e5e7eb'" onmouseout="this.style.background='#f3f4f6'">
+        ✕ Close
+      </button>
+
+      <!-- Header -->
+      <div style="margin-bottom: 16px; padding-right: 60px;">
+        <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+          <h2 style="margin: 0; font-size: 1.3rem; color: #111827;">${row.carrier_name}</h2>
+          ${isLowPerformance ? `
+            <span style="
+              background: #fef2f2;
+              color: #dc2626;
+              border: 1px solid #fca5a5;
+              border-radius: 20px;
+              padding: 2px 10px;
+              font-size: 0.75rem;
+              font-weight: 700;
+              letter-spacing: 0.03em;
+            ">⚠ LOW ON-TIME RATE</span>
+          ` : `
+            <span style="
+              background: #f0fdf4;
+              color: #16a34a;
+              border: 1px solid #86efac;
+              border-radius: 20px;
+              padding: 2px 10px;
+              font-size: 0.75rem;
+              font-weight: 700;
+              letter-spacing: 0.03em;
+            ">✓ GOOD PERFORMANCE</span>
+          `}
+        </div>
+        <div style="color: #6b7280; font-size: 0.9rem; margin-top: 4px;">
+          <span style="margin-right: 16px;">📍 ${row.region}</span>
+          <span>📅 ${row.time_period}</span>
+        </div>
+      </div>
+
+      <!-- Metrics grid -->
+      <div style="
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+        gap: 14px;
+      ">
+        <!-- On-Time % -->
+        <div style="
+          background: ${isLowPerformance ? '#fef2f2' : '#f0fdf4'};
+          border: 1px solid ${isLowPerformance ? '#fca5a5' : '#bbf7d0'};
+          border-radius: 8px;
+          padding: 14px 16px;
+        ">
+          <div style="font-size: 0.75rem; color: #6b7280; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 6px;">
+            On-Time Rate
+          </div>
+          <div style="font-size: 1.8rem; font-weight: 700; color: ${isLowPerformance ? '#dc2626' : '#16a34a'};">
+            ${fmt(row.on_time_pct)}%
+          </div>
+          ${isLowPerformance ? `<div style="font-size: 0.72rem; color: #dc2626; margin-top: 4px;">Below 90% threshold</div>` : ''}
+        </div>
+
+        <!-- Avg Transit Days -->
+        <div style="
+          background: #eff6ff;
+          border: 1px solid #bfdbfe;
+          border-radius: 8px;
+          padding: 14px 16px;
+        ">
+          <div style="font-size: 0.75rem; color: #6b7280; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 6px;">
+            Avg Transit Days
+          </div>
+          <div style="font-size: 1.8rem; font-weight: 700; color: #1d4ed8;">
+            ${fmt(row.avg_transit_days)}
+          </div>
+          <div style="font-size: 0.72rem; color: #6b7280; margin-top: 4px;">days per shipment</div>
+        </div>
+
+        <!-- Cost per Shipment -->
+        <div style="
+          background: #fefce8;
+          border: 1px solid #fde68a;
+          border-radius: 8px;
+          padding: 14px 16px;
+        ">
+          <div style="font-size: 0.75rem; color: #6b7280; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 6px;">
+            Cost / Shipment
+          </div>
+          <div style="font-size: 1.8rem; font-weight: 700; color: #92400e;">
+            $${fmt(row.cost_per_shipment)}
+          </div>
+          <div style="font-size: 0.72rem; color: #6b7280; margin-top: 4px;">USD average</div>
+        </div>
+
+        <!-- Damage Rate -->
+        <div style="
+          background: ${parseFloat(row.damage_rate) > 1.0 ? '#fef2f2' : '#faf5ff'};
+          border: 1px solid ${parseFloat(row.damage_rate) > 1.0 ? '#fca5a5' : '#e9d5ff'};
+          border-radius: 8px;
+          padding: 14px 16px;
+        ">
+          <div style="font-size: 0.75rem; color: #6b7280; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 6px;">
+            Damage Rate
+          </div>
+          <div style="font-size: 1.8rem; font-weight: 700; color: ${parseFloat(row.damage_rate) > 1.0 ? '#dc2626' : '#7c3aed'};">
+            ${fmt(row.damage_rate)}%
+          </div>
+          <div style="font-size: 0.72rem; color: #6b7280; margin-top: 4px;">of shipments damaged</div>
+        </div>
+      </div>
+
+      <!-- Summary row -->
+      <div style="
+        margin-top: 16px;
+        padding: 10px 14px;
+        background: #f9fafb;
+        border-radius: 6px;
+        border: 1px solid #e5e7eb;
+        font-size: 0.82rem;
+        color: #6b7280;
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        align-items: center;
+      ">
+        <strong style="color: #374151;">Summary:</strong>
+        <span>Carrier <strong style="color: #111827;">${row.carrier_name}</strong> in <strong style="color: #111827;">${row.region}</strong> for <strong style="color: #111827;">${row.time_period}</strong> —</span>
+        <span>On-time: <strong style="color: ${isLowPerformance ? '#dc2626' : '#16a34a'}">${fmt(row.on_time_pct)}%</strong>,</span>
+        <span>Transit: <strong style="color: #1d4ed8">${fmt(row.avg_transit_days)} days</strong>,</span>
+        <span>Cost: <strong style="color: #92400e">$${fmt(row.cost_per_shipment)}</strong>,</span>
+        <span>Damage: <strong style="color: ${parseFloat(row.damage_rate) > 1.0 ? '#dc2626' : '#7c3aed'}">${fmt(row.damage_rate)}%</strong></span>
+      </div>
+    </div>
+  `;
+}
+
+// FS_GJM_SLOT_FIXES_V1: inline onclick handlers need these on window.
+try { if (typeof window['renderDetail'] === 'undefined') window['renderDetail'] = renderDetail; } catch(e){}
+try { if (typeof window['state'] === 'undefined') window['state'] = state; } catch(e){}
+
+if (typeof render === 'function') { try { render(); } catch(e){ console.error(e); } }
+})();
+</script>
