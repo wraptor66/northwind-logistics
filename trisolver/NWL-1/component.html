@@ -1,0 +1,1461 @@
+<style>
+#nwl-root {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: #0a1628;
+  min-height: 100vh;
+  color: #e8edf5;
+  box-sizing: border-box;
+}
+
+#nwl-root *, #nwl-root *::before, #nwl-root *::after {
+  box-sizing: border-box;
+}
+
+/* HEADER */
+#nwl-root #slot_header {
+  background: linear-gradient(90deg, #0d1f3c 0%, #122444 100%);
+  border-bottom: 3px solid #f59e0b;
+  padding: 0 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 64px;
+}
+
+#nwl-root .nwl-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+#nwl-root .nwl-logo-text {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #f59e0b;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+#nwl-root .nwl-logo-sub {
+  font-size: 0.7rem;
+  color: #94a3b8;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-top: 2px;
+}
+
+#nwl-root .nwl-logo-divider {
+  width: 2px;
+  height: 32px;
+  background: #f59e0b;
+  opacity: 0.4;
+}
+
+#nwl-root .nwl-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #e8edf5;
+  letter-spacing: 0.02em;
+}
+
+#nwl-root .nwl-timestamp {
+  font-size: 0.75rem;
+  color: #94a3b8;
+  text-align: right;
+}
+
+/* KPI CARDS */
+#nwl-root #slot_kpi_cards {
+  display: flex;
+  gap: 20px;
+  padding: 24px 32px 8px;
+  flex-wrap: wrap;
+}
+
+#nwl-root .kpi-card {
+  flex: 1 1 180px;
+  background: linear-gradient(135deg, #122444 60%, #1a3356 100%);
+  border: 1px solid #1e3a5f;
+  border-top: 3px solid #f59e0b;
+  border-radius: 8px;
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 160px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+}
+
+#nwl-root .kpi-label {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #94a3b8;
+  font-weight: 600;
+}
+
+#nwl-root .kpi-value {
+  font-size: 2.4rem;
+  font-weight: 800;
+  color: #f59e0b;
+  line-height: 1;
+}
+
+#nwl-root .kpi-card.critical .kpi-value {
+  color: #ef4444;
+}
+
+#nwl-root .kpi-card.packages .kpi-value {
+  color: #38bdf8;
+}
+
+#nwl-root .kpi-icon {
+  font-size: 1.3rem;
+  margin-bottom: 2px;
+}
+
+/* FILTERS */
+#nwl-root #slot_filters {
+  padding: 16px 32px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  background: #0d1f3c;
+  border-bottom: 1px solid #1e3a5f;
+}
+
+#nwl-root .filter-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+#nwl-root .filter-label {
+  font-size: 0.75rem;
+  color: #94a3b8;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+#nwl-root .nwl-select {
+  background: #122444;
+  border: 1px solid #2d4a6e;
+  color: #e8edf5;
+  border-radius: 5px;
+  padding: 6px 12px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  min-width: 150px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+#nwl-root .nwl-select:hover, #nwl-root .nwl-select:focus {
+  border-color: #f59e0b;
+}
+
+#nwl-root .sort-btn {
+  background: #122444;
+  border: 1px solid #2d4a6e;
+  color: #e8edf5;
+  border-radius: 5px;
+  padding: 6px 14px;
+  font-size: 0.82rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: border-color 0.2s, background 0.2s;
+  white-space: nowrap;
+}
+
+#nwl-root .sort-btn:hover {
+  border-color: #f59e0b;
+  background: #1a3356;
+}
+
+#nwl-root .sort-btn.active {
+  border-color: #f59e0b;
+  color: #f59e0b;
+}
+
+#nwl-root .filter-results {
+  margin-left: auto;
+  font-size: 0.75rem;
+  color: #64748b;
+}
+
+/* SHIPMENT TABLE */
+#nwl-root #slot_shipment_table {
+  padding: 16px 32px 32px;
+  overflow-x: auto;
+}
+
+#nwl-root .table-wrap {
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid #1e3a5f;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.4);
+}
+
+#nwl-root .nwl-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+  min-width: 1100px;
+}
+
+#nwl-root .nwl-table thead tr {
+  background: #0d1f3c;
+  border-bottom: 2px solid #f59e0b;
+}
+
+#nwl-root .nwl-table th {
+  padding: 11px 12px;
+  text-align: left;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #94a3b8;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+#nwl-root .nwl-table tbody tr {
+  background: #0f1e35;
+  border-bottom: 1px solid #172a45;
+  transition: background 0.15s;
+}
+
+#nwl-root .nwl-table tbody tr:nth-child(even) {
+  background: #122444;
+}
+
+#nwl-root .nwl-table tbody tr:hover {
+  background: #1a3356;
+}
+
+#nwl-root .nwl-table td {
+  padding: 10px 12px;
+  color: #cbd5e1;
+  white-space: nowrap;
+}
+
+#nwl-root .nwl-table td.shipment-id {
+  font-weight: 700;
+  color: #f59e0b;
+  font-family: monospace;
+  font-size: 0.85rem;
+}
+
+#nwl-root .priority-badge {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 20px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+#nwl-root .priority-Critical {
+  background: rgba(239,68,68,0.18);
+  color: #ef4444;
+  border: 1px solid rgba(239,68,68,0.4);
+}
+
+#nwl-root .priority-High {
+  background: rgba(245,158,11,0.18);
+  color: #f59e0b;
+  border: 1px solid rgba(245,158,11,0.4);
+}
+
+#nwl-root .priority-Medium {
+  background: rgba(56,189,248,0.15);
+  color: #38bdf8;
+  border: 1px solid rgba(56,189,248,0.3);
+}
+
+#nwl-root .priority-Low {
+  background: rgba(100,116,139,0.2);
+  color: #94a3b8;
+  border: 1px solid rgba(100,116,139,0.3);
+}
+
+#nwl-root .status-badge {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 4px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+#nwl-root .status-delayed {
+  background: rgba(239,68,68,0.15);
+  color: #fca5a5;
+  border: 1px solid rgba(239,68,68,0.3);
+}
+
+#nwl-root .status-recovery {
+  background: rgba(34,197,94,0.12);
+  color: #86efac;
+  border: 1px solid rgba(34,197,94,0.3);
+}
+
+#nwl-root .hours-delayed {
+  font-weight: 700;
+  color: #fbbf24;
+}
+
+#nwl-root .hours-delayed.critical {
+  color: #ef4444;
+}
+
+#nwl-root .btn-action {
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+  color: #0a1628;
+  border: none;
+  border-radius: 5px;
+  padding: 5px 13px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  transition: opacity 0.15s, transform 0.1s;
+  white-space: nowrap;
+}
+
+#nwl-root .btn-action:hover {
+  opacity: 0.88;
+  transform: translateY(-1px);
+}
+
+#nwl-root .btn-action:disabled {
+  background: #2d4a6e;
+  color: #64748b;
+  cursor: not-allowed;
+  transform: none;
+  opacity: 1;
+}
+
+#nwl-root .empty-state {
+  text-align: center;
+  padding: 48px;
+  color: #64748b;
+  font-size: 0.9rem;
+}
+
+/* RECOVERY MODAL */
+#nwl-root #slot_recovery_modal .modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(5,10,20,0.82);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+#nwl-root .modal-box {
+  background: #0d1f3c;
+  border: 1px solid #2d4a6e;
+  border-top: 4px solid #f59e0b;
+  border-radius: 10px;
+  width: 100%;
+  max-width: 540px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.7);
+  overflow: hidden;
+}
+
+#nwl-root .modal-header {
+  padding: 18px 24px 14px;
+  border-bottom: 1px solid #1e3a5f;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+#nwl-root .modal-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #f59e0b;
+  letter-spacing: 0.02em;
+}
+
+#nwl-root .modal-close {
+  background: none;
+  border: none;
+  color: #64748b;
+  font-size: 1.3rem;
+  cursor: pointer;
+  line-height: 1;
+  padding: 0 4px;
+  transition: color 0.15s;
+}
+
+#nwl-root .modal-close:hover {
+  color: #e8edf5;
+}
+
+#nwl-root .modal-body {
+  padding: 20px 24px;
+}
+
+#nwl-root .modal-detail-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 16px;
+  margin-bottom: 20px;
+  background: #0a1628;
+  border-radius: 6px;
+  padding: 14px;
+  border: 1px solid #1e3a5f;
+}
+
+#nwl-root .modal-detail-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+#nwl-root .modal-detail-label {
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #64748b;
+  font-weight: 600;
+}
+
+#nwl-root .modal-detail-value {
+  font-size: 0.84rem;
+  color: #cbd5e1;
+  font-weight: 500;
+}
+
+#nwl-root .modal-detail-value.highlight {
+  color: #f59e0b;
+  font-weight: 700;
+}
+
+#nwl-root .form-group {
+  margin-bottom: 16px;
+}
+
+#nwl-root .form-label {
+  display: block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #94a3b8;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+#nwl-root .nwl-textarea {
+  width: 100%;
+  background: #122444;
+  border: 1px solid #2d4a6e;
+  color: #e8edf5;
+  border-radius: 5px;
+  padding: 8px 12px;
+  font-size: 0.85rem;
+  resize: vertical;
+  min-height: 80px;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+#nwl-root .nwl-textarea:focus {
+  border-color: #f59e0b;
+}
+
+#nwl-root .modal-footer {
+  padding: 14px 24px 20px;
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+  border-top: 1px solid #1e3a5f;
+}
+
+#nwl-root .btn-submit {
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+  color: #0a1628;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 24px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transition: opacity 0.15s;
+}
+
+#nwl-root .btn-submit:hover {
+  opacity: 0.88;
+}
+
+#nwl-root .btn-cancel {
+  background: transparent;
+  border: 1px solid #2d4a6e;
+  color: #94a3b8;
+  border-radius: 6px;
+  padding: 8px 20px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s;
+}
+
+#nwl-root .btn-cancel:hover {
+  border-color: #94a3b8;
+  color: #e8edf5;
+}
+
+#nwl-root .success-toast {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  background: #0d3321;
+  border: 1px solid #22c55e;
+  border-left: 4px solid #22c55e;
+  color: #86efac;
+  border-radius: 6px;
+  padding: 12px 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  z-index: 2000;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+  animation: slideIn 0.25s ease;
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+</style>
+<style>
+
+      #slot_kpi_cards {
+        display: flex;
+        gap: 16px;
+        flex-wrap: wrap;
+        padding: 8px 0;
+      }
+      .nwl-kpi-card {
+        flex: 1 1 180px;
+        background: #1E2A3B;
+        border-radius: 10px;
+        padding: 20px 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+        border-left: 4px solid var(--kpi-accent, #F59E0B);
+        min-width: 160px;
+      }
+      .nwl-kpi-card__icon {
+        font-size: 1.6rem;
+        line-height: 1;
+      }
+      .nwl-kpi-card__value {
+        font-size: 2rem;
+        font-weight: 700;
+        color: #F8FAFC;
+        line-height: 1;
+      }
+      .nwl-kpi-card__label {
+        font-size: 0.78rem;
+        font-weight: 500;
+        color: #94A3B8;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+      }
+    
+</style>
+<div id="nwl-root">
+  <header id="slot_header"></header>
+  <section id="slot_kpi_cards"></section>
+  <section id="slot_filters"></section>
+  <section id="slot_shipment_table"></section>
+  <div id="slot_recovery_modal"></div>
+</div>
+<script>
+(function(){
+var pageparams = window.pageparams || {};
+// Safety shim: browser storage can throw in the sandboxed iframe.
+// Provide in-memory no-op stand-ins so generated code never aborts.
+var localStorage, sessionStorage;
+try { localStorage = window.localStorage; localStorage.getItem('_t'); }
+catch(e){ var _m={}; localStorage = { getItem:function(k){return _m[k]||null;}, setItem:function(k,v){_m[k]=String(v);}, removeItem:function(k){delete _m[k];}, clear:function(){_m={};} }; }
+try { sessionStorage = window.sessionStorage; sessionStorage.getItem('_t'); }
+catch(e){ var _s={}; sessionStorage = { getItem:function(k){return _s[k]||null;}, setItem:function(k,v){_s[k]=String(v);}, removeItem:function(k){delete _s[k];}, clear:function(){_s={};} }; }
+// ---- Governed API helper (engine-injected; do not redefine) ----
+var COMPONENT = 'ts_nwl_1_5';
+function api(method, params) {
+  // FS_GEN_TENANT_TABLE_V1: no tenantid is sent; the server decides the tenant.
+  var body = Object.assign({}, params || {});
+  delete body.tenantid; delete body._identity;
+  body.codename = COMPONENT; body.dynamicmethod = method;
+  return fetch('/universal', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body)
+  }).then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
+   .then(function(d){ if(d && d.ok === false) throw new Error(d.error || 'request failed'); if(d && d.error) throw new Error(d.error); return (d && d.rows !== undefined) ? d.rows : d; });
+}
+// FS_GJM_SERVICE_V1: call a workspace service (another codename) by name.
+function service(name, method, params) {
+  var body = Object.assign({}, params || {});
+  delete body.tenantid; delete body._identity;
+  body.codename = String(name); body.dynamicmethod = method;
+  return fetch('/universal', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body)
+  }).then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
+   .then(function(d){ if(d && d.ok === false) throw new Error(d.error || 'request failed'); return (d && d.data !== undefined) ? d.data : d; });
+}
+
+// ── Shared State ──────────────────────────────────────────────────────────────
+const state = {
+  shipments: [],
+  filters: {
+    carrier: 'All',
+    priority: 'All',
+    sortDir: 'desc'   // 'desc' = most delayed first
+  },
+  selectedShipmentId: null,
+  statusMessage: '',
+  statusType: 'info'  // 'info' | 'error' | 'success'
+};
+
+// ── Synthetic seed data ───────────────────────────────────────────────────────
+const SEED_SHIPMENTS = [
+  {
+    shipment_id: 'NWL-1001',
+    customer: 'Contoso Retail',
+    origin: 'Los Angeles',
+    destination: 'Denver',
+    carrier: 'Western Freight',
+    driver: 'Marco Rivera',
+    status: 'Delayed',
+    priority: 'High',
+    estimated_delivery: '2024-07-10',
+    packages: 24,
+    weight_lbs: 1840.00,
+    hours_delayed: 18.5,
+    recovery_action: null,
+    recovery_notes: null
+  },
+  {
+    shipment_id: 'NWL-1002',
+    customer: 'Fabrikam Foods',
+    origin: 'Dallas',
+    destination: 'Chicago',
+    carrier: 'Central Haul',
+    driver: 'James Okafor',
+    status: 'Delayed',
+    priority: 'Critical',
+    estimated_delivery: '2024-07-09',
+    packages: 60,
+    weight_lbs: 5200.00,
+    hours_delayed: 32.0,
+    recovery_action: null,
+    recovery_notes: null
+  },
+  {
+    shipment_id: 'NWL-1003',
+    customer: 'Adventure Works',
+    origin: 'Seattle',
+    destination: 'San Francisco',
+    carrier: 'Pacific Cargo',
+    driver: 'Linda Chu',
+    status: 'Delayed',
+    priority: 'Medium',
+    estimated_delivery: '2024-07-11',
+    packages: 15,
+    weight_lbs: 980.50,
+    hours_delayed: 9.0,
+    recovery_action: null,
+    recovery_notes: null
+  },
+  {
+    shipment_id: 'NWL-1004',
+    customer: 'Tailspin Toys',
+    origin: 'Miami',
+    destination: 'Atlanta',
+    carrier: 'Southern Express',
+    driver: 'Carlos Mendez',
+    status: 'Delayed',
+    priority: 'Low',
+    estimated_delivery: '2024-07-12',
+    packages: 8,
+    weight_lbs: 420.00,
+    hours_delayed: 5.5,
+    recovery_action: null,
+    recovery_notes: null
+  },
+  {
+    shipment_id: 'NWL-1005',
+    customer: 'Proseware Inc.',
+    origin: 'Phoenix',
+    destination: 'Las Vegas',
+    carrier: 'Western Freight',
+    driver: 'Angela Torres',
+    status: 'Delayed',
+    priority: 'Critical',
+    estimated_delivery: '2024-07-09',
+    packages: 42,
+    weight_lbs: 3100.75,
+    hours_delayed: 27.5,
+    recovery_action: null,
+    recovery_notes: null
+  },
+  {
+    shipment_id: 'NWL-1006',
+    customer: 'Lucerne Publishing',
+    origin: 'New York',
+    destination: 'Philadelphia',
+    carrier: 'Northeast Courier',
+    driver: 'David Kim',
+    status: 'Delayed',
+    priority: 'High',
+    estimated_delivery: '2024-07-10',
+    packages: 30,
+    weight_lbs: 2250.00,
+    hours_delayed: 14.0,
+    recovery_action: null,
+    recovery_notes: null
+  },
+  {
+    shipment_id: 'NWL-1007',
+    customer: 'Litware Medical',
+    origin: 'Boston',
+    destination: 'New York',
+    carrier: 'Northeast Courier',
+    driver: 'Sarah Patel',
+    status: 'Delayed',
+    priority: 'Critical',
+    estimated_delivery: '2024-07-08',
+    packages: 18,
+    weight_lbs: 760.00,
+    hours_delayed: 41.0,
+    recovery_action: null,
+    recovery_notes: null
+  },
+  {
+    shipment_id: 'NWL-1008',
+    customer: 'Humongous Insurance',
+    origin: 'Chicago',
+    destination: 'Detroit',
+    carrier: 'Central Haul',
+    driver: 'Brian Walsh',
+    status: 'Delayed',
+    priority: 'Medium',
+    estimated_delivery: '2024-07-11',
+    packages: 20,
+    weight_lbs: 1540.00,
+    hours_delayed: 11.5,
+    recovery_action: null,
+    recovery_notes: null
+  },
+  {
+    shipment_id: 'NWL-1009',
+    customer: 'Blue Yonder Airlines',
+    origin: 'Denver',
+    destination: 'Kansas City',
+    carrier: 'Central Haul',
+    driver: 'Monica Reyes',
+    status: 'Delayed',
+    priority: 'High',
+    estimated_delivery: '2024-07-10',
+    packages: 50,
+    weight_lbs: 4300.00,
+    hours_delayed: 22.0,
+    recovery_action: null,
+    recovery_notes: null
+  },
+  {
+    shipment_id: 'NWL-1010',
+    customer: 'Wide World Importers',
+    origin: 'Portland',
+    destination: 'Sacramento',
+    carrier: 'Pacific Cargo',
+    driver: 'Tom Nguyen',
+    status: 'Delayed',
+    priority: 'Low',
+    estimated_delivery: '2024-07-13',
+    packages: 10,
+    weight_lbs: 650.25,
+    hours_delayed: 3.5,
+    recovery_action: null,
+    recovery_notes: null
+  }
+];
+
+// ── Status helper ─────────────────────────────────────────────────────────────
+function setStatus(msg, type = 'info') {
+  state.statusMessage = msg;
+  state.statusType = type;
+}
+
+// ── Formatters ────────────────────────────────────────────────────────────────
+function formatDate(dateStr) {
+  if (!dateStr) return '—';
+  try {
+    const d = new Date(dateStr + 'T00:00:00');
+    return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+  } catch (e) {
+    return dateStr;
+  }
+}
+
+function formatWeight(val) {
+  return Number(val).toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+}
+
+function formatHours(val) {
+  return Number(val).toFixed(1) + ' hrs';
+}
+
+function priorityBadgeClass(priority) {
+  const map = {
+    'Critical': 'badge-critical',
+    'High':     'badge-high',
+    'Medium':   'badge-medium',
+    'Low':      'badge-low'
+  };
+  return 'nwl-badge ' + (map[priority] || '');
+}
+
+function statusBadgeClass(status) {
+  if (status === 'Delayed') return 'nwl-badge badge-delayed';
+  if (status === 'Recovery In Progress') return 'nwl-badge badge-recovery';
+  return 'nwl-badge';
+}
+
+// ── Derived data helpers ──────────────────────────────────────────────────────
+function getDelayedShipments() {
+  return state.shipments.filter(s => s.status && s.status.includes('Delayed'));
+}
+
+function getFilteredSorted() {
+  let list = state.shipments.slice();
+
+  // Filter carrier
+  if (state.filters.carrier && state.filters.carrier !== 'All') {
+    list = list.filter(s => s.carrier === state.filters.carrier);
+  }
+
+  // Filter priority
+  if (state.filters.priority && state.filters.priority !== 'All') {
+    list = list.filter(s => s.priority === state.filters.priority);
+  }
+
+  // Sort by hours_delayed
+  list.sort((a, b) => {
+    const aH = parseFloat(a.hours_delayed) || 0;
+    const bH = parseFloat(b.hours_delayed) || 0;
+    return state.filters.sortDir === 'desc' ? bH - aH : aH - bH;
+  });
+
+  return list;
+}
+
+function getDistinctCarriers() {
+  const carriers = [...new Set(state.shipments.map(s => s.carrier).filter(Boolean))];
+  return carriers.sort();
+}
+
+// ── Seed database if empty ────────────────────────────────────────────────────
+async function seedIfEmpty(rows) {
+  if (rows.length === 0) {
+    for (const s of SEED_SHIPMENTS) {
+      await api('Create', {
+        shipment_id:       s.shipment_id,
+        customer:          s.customer,
+        origin:            s.origin,
+        destination:       s.destination,
+        carrier:           s.carrier,
+        driver:            s.driver,
+        status:            s.status,
+        priority:          s.priority,
+        estimated_delivery: s.estimated_delivery,
+        packages:          s.packages,
+        weight_lbs:        s.weight_lbs,
+        hours_delayed:     s.hours_delayed,
+        recovery_action:   s.recovery_action,
+        recovery_notes:    s.recovery_notes
+      });
+    }
+    const seeded = await api('List');
+    state.shipments = Array.isArray(seeded) ? seeded : [];
+  } else {
+    state.shipments = rows;
+  }
+}
+
+// ── Main render orchestrator ──────────────────────────────────────────────────
+function render() {
+  renderHeader();
+  renderKpiCards();
+  renderFilters();
+  renderShipmentTable();
+  renderRecoveryModal();
+}
+
+// ── Initialise ────────────────────────────────────────────────────────────────
+(async () => {
+  try {
+    setStatus('Loading shipments…', 'info');
+    const rows = await api('List');
+    const rowsArray = Array.isArray(rows) ? rows : [];
+    await seedIfEmpty(rowsArray);
+    setStatus('', 'info');
+    render();
+  } catch (err) {
+    setStatus('Failed to load shipments: ' + (err.message || err), 'error');
+    render();
+  }
+})();
+
+function renderHeader() {
+  const target = document.querySelector('#slot_header');
+  if (!target) return;
+
+  const now = new Date();
+  const timestamp = now.toLocaleString('en-US', {
+    weekday: 'short',
+    month:   'short',
+    day:     'numeric',
+    year:    'numeric',
+    hour:    'numeric',
+    minute:  '2-digit',
+    hour12:  true
+  });
+
+  target.innerHTML = `
+    
+      <div style="
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 16px 28px;
+        flex-wrap: wrap;
+        gap: 12px;
+      ">
+        <!-- Brand / Logo -->
+        <div style="display: flex; align-items: center; gap: 14px;">
+          <div style="
+            background: #e8a020;
+            border-radius: 8px;
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+          ">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M1 3h15v13H1V3z" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/>
+              <path d="M16 8h4l3 4v4h-7V8z" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/>
+              <circle cx="5.5" cy="18.5" r="2" stroke="#fff" stroke-width="1.8"/>
+              <circle cx="18.5" cy="18.5" r="2" stroke="#fff" stroke-width="1.8"/>
+            </svg>
+          </div>
+          <div>
+            <div style="
+              font-size: 11px;
+              font-weight: 600;
+              letter-spacing: 2px;
+              text-transform: uppercase;
+              color: #e8a020;
+              line-height: 1;
+              margin-bottom: 4px;
+            ">Northwind Logistics</div>
+            <div style="
+              font-size: 20px;
+              font-weight: 700;
+              letter-spacing: 0.3px;
+              line-height: 1;
+              color: #ffffff;
+            ">Delayed Shipment Recovery</div>
+          </div>
+        </div>
+
+        <!-- Timestamp -->
+        <div style="
+          display: flex;
+          align-items: center;
+          gap: 8px;
+          background: rgba(255,255,255,0.08);
+          border: 1px solid rgba(255,255,255,0.15);
+          border-radius: 6px;
+          padding: 8px 14px;
+        ">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="12" cy="12" r="10" stroke="#e8a020" stroke-width="1.8"/>
+            <path d="M12 7v5l3 3" stroke="#e8a020" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          <span style="
+            font-size: 13px;
+            color: #c8d8e8;
+            font-weight: 500;
+            white-space: nowrap;
+          ">${timestamp}</span>
+        </div>
+      </div>
+
+      <!-- Status bar -->
+      ${state.statusMessage ? `
+        <div style="
+          background: ${state.statusType === 'error' ? '#c0392b' : state.statusType === 'success' ? '#27ae60' : '#2471a3'};
+          padding: 7px 28px;
+          font-size: 13px;
+          color: #fff;
+          display: flex;
+          align-items: center;
+          gap: 8px;
+        ">
+          <span style="font-weight:600;">${state.statusType === 'error' ? '⚠' : state.statusType === 'success' ? '✓' : 'ℹ'}</span>
+          ${state.statusMessage}
+        </div>
+      ` : ''}
+    
+  `;
+}
+
+function renderKpiCards() {
+  const target = document.querySelector('#slot_kpi_cards');
+  if (!target) return;
+
+  const delayed = getDelayedShipments();
+  const totalDelayed = delayed.length;
+  const criticalCount = delayed.filter(s => s.priority === 'Critical').length;
+  const totalPackages = delayed.reduce((sum, s) => sum + (parseInt(s.packages) || 0), 0);
+
+  const cards = [
+    {
+      label: 'Total Delayed Shipments',
+      value: totalDelayed,
+      icon: '🚚',
+      accent: '#F59E0B'
+    },
+    {
+      label: 'Critical Priority',
+      value: criticalCount,
+      icon: '🔴',
+      accent: '#EF4444'
+    },
+    {
+      label: 'Total Packages Affected',
+      value: totalPackages.toLocaleString('en-US'),
+      icon: '📦',
+      accent: '#F59E0B'
+    }
+  ];
+
+  target.innerHTML = `
+    
+    ${cards.map(card => `
+      <div class="nwl-kpi-card" style="--kpi-accent: ${card.accent}">
+        <div class="nwl-kpi-card__icon">${card.icon}</div>
+        <div class="nwl-kpi-card__value">${card.value}</div>
+        <div class="nwl-kpi-card__label">${card.label}</div>
+      </div>
+    `).join('')}
+  `;
+}
+
+function renderFilters() {
+  const target = document.querySelector('#slot_filters');
+  if (!target) return;
+
+  const carriers = getDistinctCarriers();
+  const { carrier, priority, sortDir } = state.filters;
+
+  const priorities = ['All', 'Critical', 'High', 'Medium', 'Low'];
+
+  target.innerHTML = `
+    <div style="
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+      padding: 14px 18px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      margin-bottom: 18px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+    ">
+      <div style="display:flex; align-items:center; gap:8px;">
+        <label for="nwl-carrier-filter" style="font-size:13px; font-weight:600; color:#475569; white-space:nowrap;">
+          Carrier
+        </label>
+        <select id="nwl-carrier-filter" style="
+          font-size:13px;
+          padding: 6px 10px;
+          border: 1px solid #cbd5e1;
+          border-radius: 6px;
+          background: #f8fafc;
+          color: #1e293b;
+          cursor: pointer;
+          min-width: 150px;
+        ">
+          <option value="All" ${carrier === 'All' ? 'selected' : ''}>All Carriers</option>
+          ${carriers.map(c => `
+            <option value="${c}" ${carrier === c ? 'selected' : ''}>${c}</option>
+          `).join('')}
+        </select>
+      </div>
+
+      <div style="display:flex; align-items:center; gap:8px;">
+        <label for="nwl-priority-filter" style="font-size:13px; font-weight:600; color:#475569; white-space:nowrap;">
+          Priority
+        </label>
+        <select id="nwl-priority-filter" style="
+          font-size:13px;
+          padding: 6px 10px;
+          border: 1px solid #cbd5e1;
+          border-radius: 6px;
+          background: #f8fafc;
+          color: #1e293b;
+          cursor: pointer;
+          min-width: 140px;
+        ">
+          ${priorities.map(p => `
+            <option value="${p}" ${priority === p ? 'selected' : ''}>${p === 'All' ? 'All Priorities' : p}</option>
+          `).join('')}
+        </select>
+      </div>
+
+      <div style="display:flex; align-items:center; gap:8px; margin-left:auto;">
+        <span style="font-size:13px; font-weight:600; color:#475569; white-space:nowrap;">
+          Sort by Delay:
+        </span>
+        <button id="nwl-sort-toggle" style="
+          display: flex;
+          align-items: center;
+          gap: 6px;
+          font-size: 13px;
+          font-weight: 600;
+          padding: 6px 14px;
+          border: 1px solid #cbd5e1;
+          border-radius: 6px;
+          background: ${sortDir === 'desc' ? '#1e40af' : '#f1f5f9'};
+          color: ${sortDir === 'desc' ? '#ffffff' : '#1e293b'};
+          cursor: pointer;
+          transition: background 0.15s, color 0.15s;
+          white-space: nowrap;
+        ">
+          ${sortDir === 'desc'
+            ? `<span>&#9660;</span> Most Delayed First`
+            : `<span>&#9650;</span> Least Delayed First`
+          }
+        </button>
+      </div>
+    </div>
+  `;
+
+  // Carrier filter change
+  document.getElementById('nwl-carrier-filter').addEventListener('change', function () {
+    state.filters.carrier = this.value;
+    renderShipmentTable();
+  });
+
+  // Priority filter change
+  document.getElementById('nwl-priority-filter').addEventListener('change', function () {
+    state.filters.priority = this.value;
+    renderShipmentTable();
+  });
+
+  // Sort toggle
+  document.getElementById('nwl-sort-toggle').addEventListener('click', function () {
+    state.filters.sortDir = state.filters.sortDir === 'desc' ? 'asc' : 'desc';
+    renderFilters();
+    renderShipmentTable();
+  });
+}
+
+function renderShipmentTable() {
+  const target = document.querySelector('#slot_shipment_table');
+  if (!target) return;
+
+  const list = getFilteredSorted();
+
+  if (list.length === 0) {
+    target.innerHTML = `
+      <div style="padding:2rem;text-align:center;color:#6b7280;font-size:0.95rem;">
+        No shipments match the current filters.
+      </div>`;
+    return;
+  }
+
+  const rows = list.map(s => {
+    const hoursNum = parseFloat(s.hours_delayed) || 0;
+    const urgencyStyle = hoursNum >= 30 ? 'background:#fff5f5;' : hoursNum >= 20 ? 'background:#fffbeb;' : '';
+    return `
+      <tr style="${urgencyStyle}cursor:default;">
+        <td style="font-weight:600;color:#1d4ed8;white-space:nowrap;">${s.shipment_id || '—'}</td>
+        <td style="white-space:nowrap;">${s.customer || '—'}</td>
+        <td>${s.origin || '—'}</td>
+        <td>${s.destination || '—'}</td>
+        <td style="white-space:nowrap;">${s.carrier || '—'}</td>
+        <td style="white-space:nowrap;">${s.driver || '—'}</td>
+        <td><span class="${statusBadgeClass(s.status)}">${s.status || '—'}</span></td>
+        <td><span class="${priorityBadgeClass(s.priority)}">${s.priority || '—'}</span></td>
+        <td style="white-space:nowrap;">${formatDate(s.estimated_delivery)}</td>
+        <td style="text-align:right;">${s.packages != null ? Number(s.packages).toLocaleString() : '—'}</td>
+        <td style="text-align:right;white-space:nowrap;">${s.weight_lbs != null ? formatWeight(s.weight_lbs) : '—'}</td>
+        <td style="text-align:right;white-space:nowrap;font-weight:600;color:${hoursNum >= 30 ? '#dc2626' : hoursNum >= 20 ? '#d97706' : '#374151'};">
+          ${s.hours_delayed != null ? formatHours(s.hours_delayed) : '—'}
+        </td>
+        <td>
+          <button
+            class="nwl-btn nwl-btn-sm"
+            data-shipment-id="${s.shipment_id}"
+            style="white-space:nowrap;"
+          >Record Action</button>
+        </td>
+      </tr>`;
+  }).join('');
+
+  target.innerHTML = `
+    <div style="overflow-x:auto;border-radius:8px;border:1px solid #e5e7eb;box-shadow:0 1px 4px rgba(0,0,0,0.06);">
+      <table style="width:100%;border-collapse:collapse;font-size:0.875rem;background:#fff;">
+        <thead>
+          <tr style="background:#f8fafc;border-bottom:2px solid #e5e7eb;">
+            <th style="padding:0.75rem 1rem;text-align:left;font-weight:700;color:#374151;white-space:nowrap;">Shipment ID</th>
+            <th style="padding:0.75rem 1rem;text-align:left;font-weight:700;color:#374151;">Customer</th>
+            <th style="padding:0.75rem 1rem;text-align:left;font-weight:700;color:#374151;">Origin</th>
+            <th style="padding:0.75rem 1rem;text-align:left;font-weight:700;color:#374151;">Destination</th>
+            <th style="padding:0.75rem 1rem;text-align:left;font-weight:700;color:#374151;">Carrier</th>
+            <th style="padding:0.75rem 1rem;text-align:left;font-weight:700;color:#374151;">Driver</th>
+            <th style="padding:0.75rem 1rem;text-align:left;font-weight:700;color:#374151;">Status</th>
+            <th style="padding:0.75rem 1rem;text-align:left;font-weight:700;color:#374151;">Priority</th>
+            <th style="padding:0.75rem 1rem;text-align:left;font-weight:700;color:#374151;white-space:nowrap;">Est. Delivery</th>
+            <th style="padding:0.75rem 1rem;text-align:right;font-weight:700;color:#374151;">Packages</th>
+            <th style="padding:0.75rem 1rem;text-align:right;font-weight:700;color:#374151;white-space:nowrap;">Weight (lbs)</th>
+            <th style="padding:0.75rem 1rem;text-align:right;font-weight:700;color:#374151;white-space:nowrap;">Hours Delayed</th>
+            <th style="padding:0.75rem 1rem;text-align:center;font-weight:700;color:#374151;">Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${rows}
+        </tbody>
+      </table>
+      <div style="padding:0.5rem 1rem;background:#f8fafc;border-top:1px solid #e5e7eb;font-size:0.8rem;color:#6b7280;text-align:right;">
+        Showing ${list.length} shipment${list.length !== 1 ? 's' : ''}
+      </div>
+    </div>`;
+
+  // Attach event listeners to all "Record Action" buttons
+  target.querySelectorAll('button[data-shipment-id]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const id = btn.getAttribute('data-shipment-id');
+      state.selectedShipmentId = id;
+      // Open the recovery modal by rendering it
+      renderRecoveryModal();
+      // Show the modal
+      const modal = document.getElementById('nwl-recovery-modal');
+      if (modal) {
+        modal.style.display = 'flex';
+      }
+    });
+  });
+}
+
+async function renderRecoveryModal() {
+  const target = document.querySelector('#slot_recovery_modal');
+  if (!target) return;
+
+  // If no shipment selected, render nothing (hidden)
+  if (!state.selectedShipmentId) {
+    target.innerHTML = '';
+    return;
+  }
+
+  const shipment = state.shipments.find(s => s.shipment_id === state.selectedShipmentId);
+  if (!shipment) {
+    target.innerHTML = '';
+    return;
+  }
+
+  const currentAction = shipment.recovery_action || '';
+  const currentNotes = shipment.recovery_notes || '';
+
+  target.innerHTML = `
+    <div id="nwl-modal-overlay" style="
+      position: fixed; inset: 0; background: rgba(0,0,0,0.55);
+      display: flex; align-items: center; justify-content: center;
+      z-index: 1000; padding: 16px;
+    ">
+      <div id="nwl-modal-box" style="
+        background: #fff; border-radius: 10px; max-width: 540px; width: 100%;
+        box-shadow: 0 8px 32px rgba(0,0,0,0.22); overflow: hidden;
+      ">
+        <!-- Header -->
+        <div style="
+          background: #1a3a5c; color: #fff; padding: 18px 24px;
+          display: flex; align-items: center; justify-content: space-between;
+        ">
+          <div>
+            <div style="font-size: 11px; letter-spacing: 1px; opacity: 0.75; text-transform: uppercase; margin-bottom: 2px;">Recovery Action</div>
+            <div style="font-size: 18px; font-weight: 700;">${shipment.shipment_id}</div>
+          </div>
+          <button id="nwl-modal-close" style="
+            background: rgba(255,255,255,0.15); border: none; color: #fff;
+            border-radius: 50%; width: 32px; height: 32px; font-size: 18px;
+            cursor: pointer; display: flex; align-items: center; justify-content: center;
+            line-height: 1;
+          " title="Close">&times;</button>
+        </div>
+
+        <!-- Shipment Details -->
+        <div style="padding: 20px 24px 0;">
+          <div style="
+            display: grid; grid-template-columns: 1fr 1fr; gap: 10px 20px;
+            background: #f4f7fa; border-radius: 8px; padding: 14px 16px;
+            margin-bottom: 18px; font-size: 13px;
+          ">
+            <div><span style="color:#6b7280;font-weight:600;">Customer:</span> <span style="color:#1a3a5c;font-weight:500;">${shipment.customer}</span></div>
+            <div><span style="color:#6b7280;font-weight:600;">Carrier:</span> <span style="color:#1a3a5c;font-weight:500;">${shipment.carrier}</span></div>
+            <div><span style="color:#6b7280;font-weight:600;">Route:</span> <span style="color:#1a3a5c;font-weight:500;">${shipment.origin} → ${shipment.destination}</span></div>
+            <div><span style="color:#6b7280;font-weight:600;">Driver:</span> <span style="color:#1a3a5c;font-weight:500;">${shipment.driver}</span></div>
+            <div><span style="color:#6b7280;font-weight:600;">Priority:</span> <span class="${priorityBadgeClass(shipment.priority)}" style="font-size:11px;">${shipment.priority}</span></div>
+            <div><span style="color:#6b7280;font-weight:600;">Delay:</span> <span style="color:#c0392b;font-weight:600;">${formatHours(shipment.hours_delayed)}</span></div>
+            <div><span style="color:#6b7280;font-weight:600;">Est. Delivery:</span> <span style="color:#1a3a5c;font-weight:500;">${formatDate(shipment.estimated_delivery)}</span></div>
+            <div><span style="color:#6b7280;font-weight:600;">Packages:</span> <span style="color:#1a3a5c;font-weight:500;">${shipment.packages} (${formatWeight(shipment.weight_lbs)} lbs)</span></div>
+          </div>
+
+          <!-- Form -->
+          <div style="margin-bottom: 14px;">
+            <label for="nwl-recovery-action" style="display:block;font-size:13px;font-weight:600;color:#374151;margin-bottom:6px;">
+              Recovery Action <span style="color:#c0392b;">*</span>
+            </label>
+            <select id="nwl-recovery-action" style="
+              width: 100%; padding: 9px 12px; border: 1.5px solid #d1d5db;
+              border-radius: 6px; font-size: 14px; color: #1a3a5c;
+              background: #fff; cursor: pointer; outline: none;
+              appearance: auto;
+            ">
+              <option value="" ${!currentAction ? 'selected' : ''}>— Select an action —</option>
+              <option value="Reroute" ${currentAction === 'Reroute' ? 'selected' : ''}>Reroute</option>
+              <option value="Expedite" ${currentAction === 'Expedite' ? 'selected' : ''}>Expedite</option>
+              <option value="Notify Customer" ${currentAction === 'Notify Customer' ? 'selected' : ''}>Notify Customer</option>
+            </select>
+          </div>
+
+          <div style="margin-bottom: 20px;">
+            <label for="nwl-recovery-notes" style="display:block;font-size:13px;font-weight:600;color:#374151;margin-bottom:6px;">
+              Notes
+            </label>
+            <textarea id="nwl-recovery-notes" rows="3" placeholder="Add context or instructions for the recovery team…" style="
+              width: 100%; padding: 9px 12px; border: 1.5px solid #d1d5db;
+              border-radius: 6px; font-size: 14px; color: #1a3a5c;
+              resize: vertical; outline: none; box-sizing: border-box;
+              font-family: inherit;
+            ">${currentNotes}</textarea>
+          </div>
+        </div>
+
+        <!-- Footer -->
+        <div style="
+          padding: 14px 24px 20px;
+          display: flex; gap: 10px; justify-content: flex-end;
+          border-top: 1px solid #e5e7eb; background: #f9fafb;
+        ">
+          <div id="nwl-modal-status" style="
+            flex: 1; font-size: 13px; align-self: center;
+            color: #c0392b; display: none;
+          "></div>
+          <button id="nwl-modal-cancel" style="
+            padding: 9px 20px; border-radius: 6px; border: 1.5px solid #d1d5db;
+            background: #fff; color: #374151; font-size: 14px; font-weight: 600;
+            cursor: pointer;
+          ">Cancel</button>
+          <button id="nwl-modal-submit" style="
+            padding: 9px 22px; border-radius: 6px; border: none;
+            background: #1a3a5c; color: #fff; font-size: 14px; font-weight: 700;
+            cursor: pointer; min-width: 110px;
+          ">Submit</button>
+        </div>
+      </div>
+    </div>
+  `;
+
+  // Close handlers
+  const closeModal = () => {
+    state.selectedShipmentId = null;
+    renderRecoveryModal();
+  };
+
+  document.getElementById('nwl-modal-close').addEventListener('click', closeModal);
+  document.getElementById('nwl-modal-cancel').addEventListener('click', closeModal);
+
+  // Close on overlay click (outside box)
+  document.getElementById('nwl-modal-overlay').addEventListener('click', (e) => {
+    if (e.target === document.getElementById('nwl-modal-overlay')) closeModal();
+  });
+
+  // Submit handler
+  document.getElementById('nwl-modal-submit').addEventListener('click', async () => {
+    const actionEl = document.getElementById('nwl-recovery-action');
+    const notesEl = document.getElementById('nwl-recovery-notes');
+    const statusEl = document.getElementById('nwl-modal-status');
+    const submitBtn = document.getElementById('nwl-modal-submit');
+
+    const selectedAction = actionEl.value.trim();
+    const notes = notesEl.value.trim();
+
+    if (!selectedAction) {
+      statusEl.textContent = 'Please select a recovery action.';
+      statusEl.style.display = 'block';
+      return;
+    }
+
+    statusEl.style.display = 'none';
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Saving…';
+
+    try {
+      await api('Update', {
+        shipment_id: shipment.shipment_id,
+        recovery_action: selectedAction,
+        recovery_notes: notes,
+        status: 'Recovery In Progress'
+      });
+
+      // Update local state
+      const idx = state.shipments.findIndex(s => s.shipment_id === shipment.shipment_id);
+      if (idx !== -1) {
+        state.shipments[idx] = {
+          ...state.shipments[idx],
+          recovery_action: selectedAction,
+          recovery_notes: notes,
+          status: 'Recovery In Progress'
+        };
+      }
+
+      setStatus(`Recovery action "${selectedAction}" applied to ${shipment.shipment_id}.`, 'success');
+      state.selectedShipmentId = null;
+      render();
+    } catch (err) {
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Submit';
+      statusEl.textContent = 'Save failed: ' + (err.message || err);
+      statusEl.style.display = 'block';
+    }
+  });
+}
+
+
+if (typeof render === 'function') { try { render(); } catch(e){ console.error(e); } }
+})();
+</script>
