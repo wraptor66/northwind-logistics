@@ -1,0 +1,1407 @@
+<style>
+#nwl-root {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  background: #f0f2f5;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  color: #1a1d23;
+}
+
+/* Header */
+#nwl-root #slot_header {
+  background: #1a3c5e;
+  color: #fff;
+  padding: 0 24px;
+  min-height: 64px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  box-shadow: 0 2px 8px rgba(0,0,0,.25);
+  flex-shrink: 0;
+}
+#nwl-root .nwl-header-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: .3px;
+  margin: 0;
+  flex: 1;
+}
+#nwl-root .nwl-header-badges {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+#nwl-root .nwl-col-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: .75rem;
+  font-weight: 600;
+  background: rgba(255,255,255,.15);
+  white-space: nowrap;
+}
+#nwl-root .nwl-col-badge .badge-count {
+  background: rgba(255,255,255,.3);
+  border-radius: 10px;
+  padding: 1px 6px;
+  font-size: .7rem;
+}
+
+/* Layout */
+#nwl-root .nwl-board-layout {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+#nwl-root .nwl-columns-area {
+  flex: 1;
+  overflow-x: auto;
+  padding: 20px 16px;
+}
+#nwl-root #slot_columns {
+  display: flex;
+  gap: 14px;
+  min-width: max-content;
+  height: 100%;
+}
+
+/* Columns */
+#nwl-root .nwl-column {
+  width: 270px;
+  background: #e8eaed;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - 120px);
+}
+#nwl-root .nwl-column-header {
+  padding: 12px 14px 10px;
+  border-radius: 10px 10px 0 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: .85rem;
+  letter-spacing: .2px;
+}
+#nwl-root .nwl-column-header .col-count {
+  background: rgba(0,0,0,.18);
+  color: #fff;
+  border-radius: 10px;
+  padding: 1px 8px;
+  font-size: .75rem;
+  margin-left: auto;
+}
+#nwl-root .nwl-col-awaiting .nwl-column-header { background: #2563eb; color: #fff; }
+#nwl-root .nwl-col-transit .nwl-column-header  { background: #d97706; color: #fff; }
+#nwl-root .nwl-col-delayed .nwl-column-header  { background: #dc2626; color: #fff; }
+#nwl-root .nwl-col-delivered .nwl-column-header{ background: #16a34a; color: #fff; }
+
+#nwl-root .nwl-column-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 80px;
+}
+#nwl-root .nwl-column-body.drag-over {
+  background: rgba(37,99,235,.08);
+  border-radius: 0 0 10px 10px;
+  outline: 2px dashed #2563eb;
+}
+
+/* Cards */
+#nwl-root .nwl-card {
+  background: #fff;
+  border-radius: 8px;
+  padding: 10px 12px;
+  box-shadow: 0 1px 4px rgba(0,0,0,.1);
+  cursor: grab;
+  border-left: 4px solid #2563eb;
+  transition: box-shadow .15s, transform .1s;
+  position: relative;
+}
+#nwl-root .nwl-card:active { cursor: grabbing; }
+#nwl-root .nwl-card.dragging {
+  opacity: .5;
+  transform: rotate(1.5deg);
+  box-shadow: 0 6px 18px rgba(0,0,0,.2);
+}
+#nwl-root .nwl-col-awaiting .nwl-card  { border-left-color: #2563eb; }
+#nwl-root .nwl-col-transit .nwl-card   { border-left-color: #d97706; }
+#nwl-root .nwl-col-delayed .nwl-card   { border-left-color: #dc2626; }
+#nwl-root .nwl-col-delivered .nwl-card { border-left-color: #16a34a; }
+
+#nwl-root .nwl-card-ref {
+  font-weight: 700;
+  font-size: .82rem;
+  color: #1a3c5e;
+  margin-bottom: 4px;
+}
+#nwl-root .nwl-card-route {
+  font-size: .75rem;
+  color: #555;
+  margin-bottom: 3px;
+}
+#nwl-root .nwl-card-route span { color: #1a3c5e; font-weight: 600; }
+#nwl-root .nwl-card-weight {
+  font-size: .73rem;
+  color: #777;
+  margin-bottom: 5px;
+}
+#nwl-root .nwl-card-driver {
+  font-size: .73rem;
+  background: #f0f2f5;
+  border-radius: 4px;
+  padding: 2px 6px;
+  display: inline-block;
+  color: #2563eb;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+#nwl-root .nwl-card-driver.unassigned { color: #999; font-weight: 400; }
+#nwl-root .nwl-card-actions {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+#nwl-root .nwl-btn {
+  border: none;
+  border-radius: 5px;
+  padding: 3px 8px;
+  font-size: .72rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .15s;
+}
+#nwl-root .nwl-btn-move {
+  background: #e8eaed;
+  color: #333;
+}
+#nwl-root .nwl-btn-move:hover { background: #d0d4da; }
+#nwl-root .nwl-btn-move:disabled { opacity: .4; cursor: default; }
+#nwl-root .nwl-btn-assign {
+  background: #2563eb;
+  color: #fff;
+  margin-left: auto;
+}
+#nwl-root .nwl-btn-assign:hover { background: #1d4ed8; }
+
+/* Sidebar */
+#nwl-root .nwl-sidebar {
+  width: 280px;
+  background: #fff;
+  border-left: 1px solid #dde1e7;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+/* Drivers panel */
+#nwl-root #slot_drivers {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+}
+#nwl-root .nwl-drivers-title {
+  font-size: .9rem;
+  font-weight: 700;
+  color: #1a3c5e;
+  margin: 0 0 12px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid #e8eaed;
+}
+#nwl-root .nwl-driver-card {
+  background: #f7f8fa;
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+  border: 1px solid #e8eaed;
+  cursor: pointer;
+  transition: border-color .15s, box-shadow .15s;
+}
+#nwl-root .nwl-driver-card:hover { border-color: #2563eb; box-shadow: 0 0 0 2px rgba(37,99,235,.12); }
+#nwl-root .nwl-driver-card.full { opacity: .6; cursor: not-allowed; }
+#nwl-root .nwl-driver-card.full:hover { border-color: #e8eaed; box-shadow: none; }
+#nwl-root .nwl-driver-name {
+  font-weight: 600;
+  font-size: .82rem;
+  color: #1a1d23;
+  margin-bottom: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+#nwl-root .nwl-avail-badge {
+  font-size: .68rem;
+  padding: 1px 7px;
+  border-radius: 10px;
+  font-weight: 600;
+}
+#nwl-root .nwl-avail-badge.avail { background: #dcfce7; color: #16a34a; }
+#nwl-root .nwl-avail-badge.full  { background: #fee2e2; color: #dc2626; }
+#nwl-root .nwl-capacity-bar-wrap {
+  background: #e8eaed;
+  border-radius: 4px;
+  height: 6px;
+  margin: 6px 0 3px;
+  overflow: hidden;
+}
+#nwl-root .nwl-capacity-bar {
+  height: 100%;
+  border-radius: 4px;
+  background: #2563eb;
+  transition: width .3s;
+}
+#nwl-root .nwl-capacity-bar.warn  { background: #d97706; }
+#nwl-root .nwl-capacity-bar.full  { background: #dc2626; }
+#nwl-root .nwl-capacity-label {
+  font-size: .68rem;
+  color: #777;
+}
+
+/* Assign Modal */
+#nwl-root #slot_assign_modal {
+  position: relative;
+}
+#nwl-root .nwl-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.35);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#nwl-root .nwl-modal {
+  background: #fff;
+  border-radius: 12px;
+  padding: 24px;
+  width: 360px;
+  max-width: 95vw;
+  max-height: 85vh;
+  overflow-y: auto;
+  box-shadow: 0 8px 32px rgba(0,0,0,.22);
+}
+#nwl-root .nwl-modal-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #1a3c5e;
+  margin: 0 0 4px;
+}
+#nwl-root .nwl-modal-sub {
+  font-size: .78rem;
+  color: #666;
+  margin: 0 0 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #e8eaed;
+}
+#nwl-root .nwl-modal-shipment-info {
+  background: #f7f8fa;
+  border-radius: 7px;
+  padding: 10px 12px;
+  margin-bottom: 14px;
+  font-size: .78rem;
+  color: #444;
+  line-height: 1.6;
+}
+#nwl-root .nwl-modal-shipment-info strong { color: #1a3c5e; }
+#nwl-root .nwl-modal-drivers-label {
+  font-size: .78rem;
+  font-weight: 700;
+  color: #555;
+  margin-bottom: 8px;
+}
+#nwl-root .nwl-modal-driver-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 7px;
+  border: 1px solid #e8eaed;
+  margin-bottom: 6px;
+  cursor: pointer;
+  transition: border-color .15s, background .15s;
+}
+#nwl-root .nwl-modal-driver-row:hover:not(.disabled) { border-color: #2563eb; background: #eff6ff; }
+#nwl-root .nwl-modal-driver-row.selected { border-color: #2563eb; background: #eff6ff; }
+#nwl-root .nwl-modal-driver-row.disabled { opacity: .5; cursor: not-allowed; }
+#nwl-root .nwl-modal-driver-info { flex: 1; }
+#nwl-root .nwl-modal-driver-name { font-size: .8rem; font-weight: 600; color: #1a1d23; }
+#nwl-root .nwl-modal-driver-cap  { font-size: .7rem; color: #777; }
+#nwl-root .nwl-modal-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 16px;
+  justify-content: flex-end;
+}
+#nwl-root .nwl-btn-cancel {
+  background: #e8eaed;
+  color: #333;
+  padding: 7px 16px;
+  font-size: .82rem;
+}
+#nwl-root .nwl-btn-cancel:hover { background: #d0d4da; }
+#nwl-root .nwl-btn-confirm {
+  background: #2563eb;
+  color: #fff;
+  padding: 7px 16px;
+  font-size: .82rem;
+}
+#nwl-root .nwl-btn-confirm:hover { background: #1d4ed8; }
+#nwl-root .nwl-btn-confirm:disabled { background: #93afd8; cursor: default; }
+
+/* Toast */
+#nwl-root #slot_toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 200;
+}
+#nwl-root .nwl-toast {
+  min-width: 240px;
+  max-width: 340px;
+  padding: 12px 16px;
+  border-radius: 8px;
+  font-size: .82rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 4px 16px rgba(0,0,0,.18);
+  animation: nwl-toast-in .2s ease;
+  color: #fff;
+}
+#nwl-root .nwl-toast.success { background: #16a34a; }
+#nwl-root .nwl-toast.warning { background: #d97706; }
+#nwl-root .nwl-toast.error   { background: #dc2626; }
+#nwl-root .nwl-toast.info    { background: #2563eb; }
+#nwl-root .nwl-toast-dismiss {
+  margin-left: auto;
+  background: none;
+  border: none;
+  color: rgba(255,255,255,.8);
+  cursor: pointer;
+  font-size: 1rem;
+  line-height: 1;
+  padding: 0 2px;
+}
+#nwl-root .nwl-toast-dismiss:hover { color: #fff; }
+@keyframes nwl-toast-in {
+  from { transform: translateY(16px); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+
+/* Scrollbar */
+#nwl-root .nwl-column-body::-webkit-scrollbar,
+#nwl-root #slot_drivers::-webkit-scrollbar,
+#nwl-root .nwl-modal::-webkit-scrollbar { width: 5px; }
+#nwl-root .nwl-column-body::-webkit-scrollbar-thumb,
+#nwl-root #slot_drivers::-webkit-scrollbar-thumb,
+#nwl-root .nwl-modal::-webkit-scrollbar-thumb { background: #c8cdd5; border-radius: 3px; }
+</style>
+<style>
+
+      @keyframes slideInToast {
+        from { opacity: 0; transform: translateY(20px); }
+        to   { opacity: 1; transform: translateY(0); }
+      }
+    
+</style>
+<div id="nwl-root">
+  <header id="slot_header"></header>
+  <div class="nwl-board-layout">
+    <div class="nwl-columns-area">
+      <div id="slot_columns"></div>
+    </div>
+    <aside class="nwl-sidebar">
+      <div id="slot_drivers"></div>
+      <div id="slot_assign_modal"></div>
+    </aside>
+  </div>
+  <div id="slot_toast"></div>
+</div>
+<script>
+(function(){
+var pageparams = window.pageparams || {};
+// Safety shim: browser storage can throw in the sandboxed iframe.
+// Provide in-memory no-op stand-ins so generated code never aborts.
+var localStorage, sessionStorage;
+try { localStorage = window.localStorage; localStorage.getItem('_t'); }
+catch(e){ var _m={}; localStorage = { getItem:function(k){return _m[k]||null;}, setItem:function(k,v){_m[k]=String(v);}, removeItem:function(k){delete _m[k];}, clear:function(){_m={};} }; }
+try { sessionStorage = window.sessionStorage; sessionStorage.getItem('_t'); }
+catch(e){ var _s={}; sessionStorage = { getItem:function(k){return _s[k]||null;}, setItem:function(k,v){_s[k]=String(v);}, removeItem:function(k){delete _s[k];}, clear:function(){_s={};} }; }
+// ---- Governed API helper (engine-injected; do not redefine) ----
+var COMPONENT = 'ts_nwl_2_6';
+function api(method, params) {
+  // FS_GEN_TENANT_TABLE_V1: no tenantid is sent; the server decides the tenant.
+  var body = Object.assign({}, params || {});
+  delete body.tenantid; delete body._identity;
+  body.codename = COMPONENT; body.dynamicmethod = method;
+  return fetch('/universal', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body)
+  }).then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
+   .then(function(d){ if(d && d.ok === false) throw new Error(d.error || 'request failed'); if(d && d.error) throw new Error(d.error); return (d && d.rows !== undefined) ? d.rows : d; });
+}
+// FS_GJM_SERVICE_V1: call a workspace service (another codename) by name.
+function service(name, method, params) {
+  var body = Object.assign({}, params || {});
+  delete body.tenantid; delete body._identity;
+  body.codename = String(name); body.dynamicmethod = method;
+  return fetch('/universal', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body)
+  }).then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
+   .then(function(d){ if(d && d.ok === false) throw new Error(d.error || 'request failed'); return (d && d.data !== undefined) ? d.data : d; });
+}
+
+// ─── State ───────────────────────────────────────────────────────────────────
+const state = {
+  shipments: [],
+  drivers: [
+    { id: 1, name: 'Alice Mercer',   current_load_kg: 350,  max_capacity_kg: 2000 },
+    { id: 2, name: 'Bob Tanaka',     current_load_kg: 1200, max_capacity_kg: 2000 },
+    { id: 3, name: 'Carla Reyes',    current_load_kg: 0,    max_capacity_kg: 2000 },
+    { id: 4, name: 'Derek Osei',     current_load_kg: 1850, max_capacity_kg: 2000 },
+    { id: 5, name: 'Ewa Kowalski',   current_load_kg: 750,  max_capacity_kg: 2000 },
+  ],
+  columns: [
+    { id: 'awaiting',  label: 'Awaiting Dispatch', color: '#f59e0b' },
+    { id: 'in_transit', label: 'In Transit',       color: '#3b82f6' },
+    { id: 'delayed',   label: 'Delayed',           color: '#ef4444' },
+    { id: 'delivered', label: 'Delivered',         color: '#10b981' },
+  ],
+  selectedShipmentId: null,
+  assignModalOpen: false,
+  dragShipmentId: null,
+  toast: { message: '', type: 'info', visible: false },
+  _toastTimer: null,
+  _initialized: false,
+};
+
+// ─── Helpers ─────────────────────────────────────────────────────────────────
+function getColumnIndex(columnId) {
+  return state.columns.findIndex(c => c.id === columnId);
+}
+
+function getShipment(id) {
+  return state.shipments.find(s => s.id === id || s.Id === id);
+}
+
+function getDriver(id) {
+  return state.drivers.find(d => d.id === id);
+}
+
+function shipmentId(s) {
+  return s.id ?? s.Id;
+}
+
+function setStatus(msg, type = 'info') {
+  if (state._toastTimer) clearTimeout(state._toastTimer);
+  state.toast = { message: msg, type, visible: true };
+  renderToast();
+  state._toastTimer = setTimeout(() => {
+    state.toast.visible = false;
+    renderToast();
+  }, 3000);
+}
+
+// ─── Core Actions ─────────────────────────────────────────────────────────────
+function moveShipment(shipmentId, newColumnId) {
+  const s = getShipment(shipmentId);
+  if (!s) return;
+  const oldCol = s.column_id;
+  if (oldCol === newColumnId) return;
+
+  s.column_id = newColumnId;
+
+  api('Update', {
+    id: shipmentId,
+    shipment_ref: s.shipment_ref,
+    origin: s.origin,
+    destination: s.destination,
+    weight_kg: s.weight_kg,
+    column_id: newColumnId,
+    assigned_driver_id: s.assigned_driver_id ?? null,
+    assigned_driver_name: s.assigned_driver_name ?? null,
+    notes: s.notes ?? null,
+  }).then(() => {
+    return api('List');
+  }).then(rows => {
+    state.shipments = rows;
+    render();
+  }).catch(() => {
+    s.column_id = oldCol;
+    render();
+    setStatus('Failed to move shipment.', 'error');
+  });
+
+  const colLabel = state.columns.find(c => c.id === newColumnId)?.label ?? newColumnId;
+  setStatus(`Shipment ${s.shipment_ref} moved to "${colLabel}".`, 'info');
+  render();
+}
+
+function openAssignModal(sId) {
+  state.selectedShipmentId = sId;
+  state.assignModalOpen = true;
+  render();
+}
+
+function closeAssignModal() {
+  state.selectedShipmentId = null;
+  state.assignModalOpen = false;
+  render();
+}
+
+function assignDriver(driverId, sId) {
+  const s = getShipment(sId);
+  const driver = getDriver(driverId);
+  if (!s || !driver) return;
+
+  const weight = parseFloat(s.weight_kg) || 0;
+  if (driver.current_load_kg + weight > driver.max_capacity_kg) {
+    setStatus(`${driver.name} is at capacity (${driver.current_load_kg} kg / 2000 kg). Cannot assign.`, 'error');
+    return;
+  }
+
+  // Reverse previous driver load if re-assigning
+  if (s.assigned_driver_id) {
+    const prev = getDriver(s.assigned_driver_id);
+    if (prev) {
+      prev.current_load_kg = Math.max(0, prev.current_load_kg - weight);
+    }
+  }
+
+  driver.current_load_kg += weight;
+  s.assigned_driver_id = driverId;
+  s.assigned_driver_name = driver.name;
+
+  closeAssignModal();
+  setStatus(`Driver ${driver.name} assigned to shipment ${s.shipment_ref}.`, 'success');
+  render();
+
+  api('Update', {
+    id: sId,
+    shipment_ref: s.shipment_ref,
+    origin: s.origin,
+    destination: s.destination,
+    weight_kg: s.weight_kg,
+    column_id: s.column_id,
+    assigned_driver_id: driverId,
+    assigned_driver_name: driver.name,
+    notes: s.notes ?? null,
+  }).then(() => api('List')).then(rows => {
+    state.shipments = rows;
+    // Re-sync driver loads from live data
+    syncDriverLoads();
+    render();
+  });
+}
+
+function syncDriverLoads() {
+  // Recalculate current_load_kg for each driver from shipments that are NOT delivered
+  state.drivers.forEach(d => { d.current_load_kg = 0; });
+  state.shipments.forEach(s => {
+    if (s.assigned_driver_id && s.column_id !== 'delivered') {
+      const d = getDriver(s.assigned_driver_id);
+      if (d) d.current_load_kg += parseFloat(s.weight_kg) || 0;
+    }
+  });
+}
+
+// ─── Render ───────────────────────────────────────────────────────────────────
+function render() {
+  renderHeader();
+  renderColumns();
+  renderDrivers();
+  renderAssignModal();
+  renderToast();
+}
+
+// ─── Seed synthetic shipments if DB is empty ──────────────────────────────────
+const SYNTHETIC = [
+  { shipment_ref: 'NWL-001', origin: 'Manchester',  destination: 'London',      weight_kg: 450,  column_id: 'awaiting',   assigned_driver_id: null, assigned_driver_name: null, notes: null },
+  { shipment_ref: 'NWL-002', origin: 'Birmingham',  destination: 'Leeds',       weight_kg: 320,  column_id: 'awaiting',   assigned_driver_id: null, assigned_driver_name: null, notes: null },
+  { shipment_ref: 'NWL-003', origin: 'Bristol',     destination: 'Edinburgh',   weight_kg: 780,  column_id: 'in_transit', assigned_driver_id: 1,    assigned_driver_name: 'Alice Mercer', notes: null },
+  { shipment_ref: 'NWL-004', origin: 'Liverpool',   destination: 'Cardiff',     weight_kg: 210,  column_id: 'in_transit', assigned_driver_id: 2,    assigned_driver_name: 'Bob Tanaka', notes: null },
+  { shipment_ref: 'NWL-005', origin: 'Sheffield',   destination: 'Nottingham',  weight_kg: 540,  column_id: 'delayed',    assigned_driver_id: 5,    assigned_driver_name: 'Ewa Kowalski', notes: 'Traffic hold' },
+  { shipment_ref: 'NWL-006', origin: 'Newcastle',   destination: 'Southampton', weight_kg: 990,  column_id: 'awaiting',   assigned_driver_id: null, assigned_driver_name: null, notes: null },
+  { shipment_ref: 'NWL-007', origin: 'London',      destination: 'Glasgow',     weight_kg: 1100, column_id: 'delivered',  assigned_driver_id: 3,    assigned_driver_name: 'Carla Reyes', notes: null },
+  { shipment_ref: 'NWL-008', origin: 'Leeds',       destination: 'Brighton',    weight_kg: 60,   column_id: 'awaiting',   assigned_driver_id: null, assigned_driver_name: null, notes: null },
+];
+
+async function seedIfEmpty(rows) {
+  if (rows.length === 0) {
+    for (const s of SYNTHETIC) {
+      await api('Create', s);
+    }
+    return await api('List');
+  }
+  return rows;
+}
+
+// ─── Init ─────────────────────────────────────────────────────────────────────
+api('List').then(async rows => {
+  rows = await seedIfEmpty(rows);
+  state.shipments = rows;
+  syncDriverLoads();
+  state._initialized = true;
+  render();
+}).catch(err => {
+  console.error('Init failed', err);
+  setStatus('Failed to load shipments.', 'error');
+});
+
+function renderHeader() {
+  const target = document.querySelector('#slot_header');
+  if (!target) return;
+
+  const counts = {};
+  state.columns.forEach(c => { counts[c.id] = 0; });
+  state.shipments.forEach(s => {
+    if (counts[s.column_id] !== undefined) counts[s.column_id]++;
+  });
+
+  const totalShipments = state.shipments.length;
+
+  const badgesHTML = state.columns.map(col => `
+    <div style="
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 20px;
+      padding: 4px 12px 4px 8px;
+      border: 1px solid rgba(255,255,255,0.15);
+    ">
+      <span style="
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: ${col.color};
+        display: inline-block;
+        box-shadow: 0 0 6px ${col.color}88;
+      "></span>
+      <span style="font-size: 13px; color: rgba(255,255,255,0.85); font-weight: 500;">${col.label}</span>
+      <span style="
+        background: ${col.color};
+        color: #fff;
+        border-radius: 10px;
+        font-size: 11px;
+        font-weight: 700;
+        padding: 1px 7px;
+        min-width: 20px;
+        text-align: center;
+      ">${counts[col.id] ?? 0}</span>
+    </div>
+  `).join('');
+
+  target.innerHTML = `
+    <div style="
+      background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      padding: 18px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    ">
+      <div style="display: flex; align-items: center; gap: 14px;">
+        <div style="
+          background: linear-gradient(135deg, #3b82f6, #6366f1);
+          border-radius: 10px;
+          width: 40px;
+          height: 40px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-size: 20px;
+          box-shadow: 0 4px 12px rgba(99,102,241,0.4);
+        ">🚚</div>
+        <div>
+          <h1 style="
+            margin: 0;
+            font-size: 20px;
+            font-weight: 700;
+            color: #fff;
+            letter-spacing: -0.3px;
+            line-height: 1.2;
+          ">NWL Dispatch Board</h1>
+          <div style="font-size: 12px; color: rgba(255,255,255,0.45); margin-top: 2px;">
+            ${totalShipments} shipment${totalShipments !== 1 ? 's' : ''} tracked across ${state.columns.length} stages
+          </div>
+        </div>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
+        ${badgesHTML}
+      </div>
+    </div>
+  `;
+}
+
+function renderColumns() {
+  const container = document.querySelector('#slot_columns');
+  if (!container) return;
+
+  const colCount = state.columns.length;
+
+  const html = `
+    <div style="display:flex; gap:16px; padding:16px; overflow-x:auto; align-items:flex-start; min-height:400px;">
+      ${state.columns.map((col, colIdx) => {
+        const shipments = state.shipments.filter(s => s.column_id === col.id);
+        return `
+          <div
+            class="kanban-column"
+            data-column-id="${col.id}"
+            style="
+              flex: 1 1 220px;
+              min-width: 220px;
+              background: #1e1e2e;
+              border-radius: 10px;
+              border-top: 4px solid ${col.color};
+              display: flex;
+              flex-direction: column;
+              min-height: 300px;
+            "
+            ondragover="event.preventDefault(); this.style.boxShadow='0 0 0 2px ${col.color}';"
+            ondragleave="this.style.boxShadow='none';"
+            ondrop="
+              this.style.boxShadow='none';
+              const id = event.dataTransfer.getData('shipmentId');
+              if(id) moveShipment(Number(id)||id, '${col.id}');
+            "
+          >
+            <div style="padding:12px 14px 8px; display:flex; align-items:center; gap:8px;">
+              <span style="
+                display:inline-block;
+                width:10px; height:10px;
+                border-radius:50%;
+                background:${col.color};
+                flex-shrink:0;
+              "></span>
+              <span style="font-weight:700; color:#f1f5f9; font-size:14px; letter-spacing:0.3px;">
+                ${col.label}
+              </span>
+              <span style="
+                margin-left:auto;
+                background:${col.color}33;
+                color:${col.color};
+                border-radius:12px;
+                padding:1px 9px;
+                font-size:12px;
+                font-weight:600;
+              ">${shipments.length}</span>
+            </div>
+
+            <div style="padding:6px 10px 10px; display:flex; flex-direction:column; gap:8px; flex:1;">
+              ${shipments.length === 0
+                ? `<div style="
+                    text-align:center;
+                    color:#475569;
+                    font-size:12px;
+                    padding:24px 8px;
+                    border:2px dashed #334155;
+                    border-radius:8px;
+                    margin-top:4px;
+                  ">No shipments</div>`
+                : shipments.map(s => {
+                    const sId = shipmentId(s);
+                    const prevColId = colIdx > 0 ? state.columns[colIdx - 1].id : null;
+                    const nextColId = colIdx < colCount - 1 ? state.columns[colIdx + 1].id : null;
+                    return `
+                      <div
+                        class="kanban-card"
+                        draggable="true"
+                        data-shipment-id="${sId}"
+                        style="
+                          background:#2a2a3d;
+                          border-radius:8px;
+                          padding:10px 10px 8px;
+                          border:1px solid #334155;
+                          cursor:grab;
+                          transition:box-shadow 0.15s;
+                          position:relative;
+                        "
+                        ondragstart="
+                          event.dataTransfer.setData('shipmentId','${sId}');
+                          state.dragShipmentId='${sId}';
+                          this.style.opacity='0.55';
+                        "
+                        ondragend="
+                          this.style.opacity='1';
+                          state.dragShipmentId=null;
+                        "
+                        onmouseenter="this.style.boxShadow='0 2px 12px #0004'"
+                        onmouseleave="this.style.boxShadow='none'"
+                      >
+                        <div style="display:flex; align-items:flex-start; gap:4px; margin-bottom:5px;">
+                          <span style="
+                            font-size:12px;
+                            font-weight:700;
+                            color:${col.color};
+                            flex:1;
+                            word-break:break-all;
+                          ">${s.shipment_ref || '—'}</span>
+                          <span style="
+                            background:#334155;
+                            color:#94a3b8;
+                            border-radius:5px;
+                            padding:1px 7px;
+                            font-size:11px;
+                            white-space:nowrap;
+                            flex-shrink:0;
+                          ">${s.weight_kg != null ? s.weight_kg + ' kg' : '—'}</span>
+                        </div>
+
+                        <div style="font-size:12px; color:#cbd5e1; margin-bottom:2px; display:flex; gap:4px;">
+                          <span style="color:#64748b;">From:</span>
+                          <span>${s.origin || '—'}</span>
+                        </div>
+                        <div style="font-size:12px; color:#cbd5e1; margin-bottom:5px; display:flex; gap:4px;">
+                          <span style="color:#64748b;">To:</span>
+                          <span>${s.destination || '—'}</span>
+                        </div>
+
+                        ${s.assigned_driver_name
+                          ? `<div style="
+                              font-size:11px;
+                              color:#94a3b8;
+                              background:#1e3a2f;
+                              border-radius:5px;
+                              padding:2px 7px;
+                              margin-bottom:5px;
+                              display:inline-flex;
+                              align-items:center;
+                              gap:5px;
+                            ">
+                              <span style="color:#10b981;">&#9679;</span>
+                              ${s.assigned_driver_name}
+                            </div>`
+                          : `<div style="
+                              font-size:11px;
+                              color:#64748b;
+                              margin-bottom:5px;
+                            ">No driver assigned</div>`
+                        }
+
+                        <div style="display:flex; gap:5px; justify-content:space-between; align-items:center; margin-top:4px;">
+                          <div style="display:flex; gap:4px;">
+                            ${prevColId ? `
+                              <button
+                                title="Move to ${state.columns[colIdx-1].label}"
+                                aria-label="Move shipment ${s.shipment_ref} to ${state.columns[colIdx-1].label}"
+                                onclick="moveShipment(${typeof sId === 'number' ? sId : `'${sId}'`}, '${prevColId}')"
+                                style="
+                                  background:#334155;
+                                  border:none;
+                                  color:#94a3b8;
+                                  border-radius:5px;
+                                  padding:3px 8px;
+                                  cursor:pointer;
+                                  font-size:13px;
+                                  line-height:1;
+                                  transition:background 0.15s;
+                                "
+                                onmouseenter="this.style.background='#475569'"
+                                onmouseleave="this.style.background='#334155'"
+                              >&#8592;</button>
+                            ` : ''}
+                            ${nextColId ? `
+                              <button
+                                title="Move to ${state.columns[colIdx+1].label}"
+                                aria-label="Move shipment ${s.shipment_ref} to ${state.columns[colIdx+1].label}"
+                                onclick="moveShipment(${typeof sId === 'number' ? sId : `'${sId}'`}, '${nextColId}')"
+                                style="
+                                  background:#334155;
+                                  border:none;
+                                  color:#94a3b8;
+                                  border-radius:5px;
+                                  padding:3px 8px;
+                                  cursor:pointer;
+                                  font-size:13px;
+                                  line-height:1;
+                                  transition:background 0.15s;
+                                "
+                                onmouseenter="this.style.background='#475569'"
+                                onmouseleave="this.style.background='#334155'"
+                              >&#8594;</button>
+                            ` : ''}
+                          </div>
+                          <button
+                            title="Assign driver"
+                            aria-label="Assign driver to ${s.shipment_ref}"
+                            onclick="openAssignModal(${typeof sId === 'number' ? sId : `'${sId}'`})"
+                            style="
+                              background:${col.color}22;
+                              border:1px solid ${col.color}55;
+                              color:${col.color};
+                              border-radius:5px;
+                              padding:3px 9px;
+                              cursor:pointer;
+                              font-size:11px;
+                              font-weight:600;
+                              transition:background 0.15s;
+                            "
+                            onmouseenter="this.style.background='${col.color}44'"
+                            onmouseleave="this.style.background='${col.color}22'"
+                          >&#128100; Assign</button>
+                        </div>
+                      </div>
+                    `;
+                  }).join('')
+              }
+            </div>
+          </div>
+        `;
+      }).join('')}
+    </div>
+  `;
+
+  container.innerHTML = html;
+}
+
+function renderDrivers() {
+  const el = document.querySelector('#slot_drivers');
+  if (!el) return;
+
+  const { drivers, selectedShipmentId, assignModalOpen } = state;
+
+  const cards = drivers.map(driver => {
+    const pct = Math.min(100, (driver.current_load_kg / driver.max_capacity_kg) * 100);
+    const isFull = driver.current_load_kg >= driver.max_capacity_kg;
+    const isSelectable = !!selectedShipmentId && assignModalOpen === false;
+
+    let barColor = '#10b981';
+    if (pct >= 100) barColor = '#ef4444';
+    else if (pct >= 75) barColor = '#f59e0b';
+    else if (pct >= 50) barColor = '#3b82f6';
+
+    const badgeStyle = isFull
+      ? 'background:#fef2f2;color:#ef4444;border:1px solid #fca5a5;'
+      : 'background:#f0fdf4;color:#10b981;border:1px solid #86efac;';
+    const badgeText = isFull ? 'Full' : 'Available';
+
+    const cardStyle = `
+      background: #fff;
+      border: 1.5px solid ${isSelectable && !isFull ? '#3b82f6' : '#e5e7eb'};
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+      cursor: ${isSelectable && !isFull ? 'pointer' : 'default'};
+      transition: box-shadow 0.15s, border-color 0.15s;
+      box-shadow: ${isSelectable && !isFull ? '0 0 0 2px #bfdbfe' : '0 1px 3px rgba(0,0,0,0.07)'};
+      opacity: ${isSelectable && isFull ? '0.6' : '1'};
+    `;
+
+    return `
+      <div
+        class="driver-card"
+        data-driver-id="${driver.id}"
+        style="${cardStyle}"
+        title="${isSelectable && !isFull ? `Assign to shipment` : ''}"
+      >
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <span style="font-weight:600;font-size:0.95rem;color:#1f2937;">${driver.name}</span>
+          <span style="${badgeStyle} font-size:0.72rem;font-weight:600;padding:2px 9px;border-radius:999px;">
+            ${badgeText}
+          </span>
+        </div>
+        <div style="display:flex;justify-content:space-between;font-size:0.78rem;color:#6b7280;margin-bottom:5px;">
+          <span>Load</span>
+          <span>${driver.current_load_kg} / ${driver.max_capacity_kg} kg</span>
+        </div>
+        <div style="background:#e5e7eb;border-radius:999px;height:8px;overflow:hidden;">
+          <div style="width:${pct}%;background:${barColor};height:100%;border-radius:999px;transition:width 0.3s;"></div>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  el.innerHTML = `
+    <div style="padding:16px;">
+      <h3 style="font-size:1rem;font-weight:700;color:#374151;margin:0 0 14px 0;display:flex;align-items:center;gap:8px;">
+        <span style="font-size:1.2rem;">🚚</span> Driver Roster
+      </h3>
+      ${selectedShipmentId
+        ? `<div style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:8px;padding:8px 12px;margin-bottom:12px;font-size:0.82rem;color:#1d4ed8;font-weight:500;">
+            Click an available driver to assign shipment
+           </div>`
+        : ''}
+      ${cards}
+    </div>
+  `;
+
+  // Attach click handlers
+  el.querySelectorAll('.driver-card').forEach(card => {
+    card.addEventListener('click', () => {
+      if (!selectedShipmentId) return;
+      const driverId = parseInt(card.dataset.driverId, 10);
+      const driver = getDriver(driverId);
+      if (!driver) return;
+      if (driver.current_load_kg >= driver.max_capacity_kg) return;
+      assignDriver(driverId, selectedShipmentId);
+    });
+
+    // Hover effect
+    const driverId = parseInt(card.dataset.driverId, 10);
+    const driver = getDriver(driverId);
+    if (selectedShipmentId && driver && driver.current_load_kg < driver.max_capacity_kg) {
+      card.addEventListener('mouseenter', () => {
+        card.style.boxShadow = '0 4px 12px rgba(59,130,246,0.25)';
+        card.style.borderColor = '#2563eb';
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.boxShadow = '0 0 0 2px #bfdbfe';
+        card.style.borderColor = '#3b82f6';
+      });
+    }
+  });
+}
+
+function renderAssignModal() {
+  const target = document.querySelector('#slot_assign_modal');
+  if (!target) return;
+
+  if (!state.assignModalOpen || !state.selectedShipmentId) {
+    target.innerHTML = '';
+    return;
+  }
+
+  const shipment = getShipment(state.selectedShipmentId);
+  if (!shipment) {
+    target.innerHTML = '';
+    return;
+  }
+
+  const weight = parseFloat(shipment.weight_kg) || 0;
+
+  // Determine currently selected driver in modal (track via a data attribute trick)
+  const existingModal = target.querySelector('.assign-modal');
+  let selectedDriverId = existingModal
+    ? parseInt(existingModal.dataset.selectedDriver || '0', 10) || null
+    : (shipment.assigned_driver_id || null);
+
+  const driversHTML = state.drivers.map(driver => {
+    const newLoad = driver.current_load_kg + weight;
+    const wouldExceed = newLoad > driver.max_capacity_kg;
+    const pct = Math.min(100, Math.round((driver.current_load_kg / driver.max_capacity_kg) * 100));
+    const newPct = Math.min(100, Math.round((newLoad / driver.max_capacity_kg) * 100));
+    const isSelected = selectedDriverId === driver.id;
+    const isCurrent = shipment.assigned_driver_id === driver.id;
+
+    const barColor = wouldExceed ? '#ef4444' : newLoad / driver.max_capacity_kg > 0.75 ? '#f59e0b' : '#10b981';
+
+    return `
+      <div class="driver-option ${wouldExceed ? 'driver-disabled' : ''} ${isSelected ? 'driver-selected' : ''}"
+           data-driver-id="${driver.id}"
+           style="
+             padding: 12px 14px;
+             margin-bottom: 8px;
+             border-radius: 8px;
+             border: 2px solid ${isSelected ? '#3b82f6' : wouldExceed ? '#fca5a5' : '#e5e7eb'};
+             background: ${wouldExceed ? '#fef2f2' : isSelected ? '#eff6ff' : '#f9fafb'};
+             cursor: ${wouldExceed ? 'not-allowed' : 'pointer'};
+             opacity: ${wouldExceed ? '0.6' : '1'};
+             transition: border-color 0.15s, background 0.15s;
+           ">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+          <div style="display:flex; align-items:center; gap:8px;">
+            <div style="
+              width:32px; height:32px; border-radius:50%;
+              background: ${wouldExceed ? '#fca5a5' : '#dbeafe'};
+              color: ${wouldExceed ? '#dc2626' : '#1d4ed8'};
+              display:flex; align-items:center; justify-content:center;
+              font-weight:700; font-size:13px;
+            ">${driver.name.charAt(0)}</div>
+            <div>
+              <div style="font-weight:600; font-size:14px; color:#111827;">
+                ${driver.name}
+                ${isCurrent ? '<span style="font-size:11px; color:#6b7280; font-weight:400;"> (current)</span>' : ''}
+              </div>
+              <div style="font-size:12px; color:#6b7280;">
+                ${driver.current_load_kg} kg loaded &rarr;
+                <span style="color:${wouldExceed ? '#ef4444' : '#374151'}; font-weight:${wouldExceed ? '700' : '400'}">
+                  ${newLoad} kg ${wouldExceed ? '⚠ Over capacity' : ''}
+                </span>
+              </div>
+            </div>
+          </div>
+          ${isSelected ? '<span style="color:#3b82f6; font-size:18px;">✓</span>' : ''}
+        </div>
+        <div style="background:#e5e7eb; border-radius:4px; height:6px; overflow:hidden;">
+          <div style="
+            height:100%; border-radius:4px;
+            background:${barColor};
+            width:${newPct}%;
+            transition: width 0.3s;
+            position:relative;
+          ">
+            <div style="
+              position:absolute; top:0; left:0; height:100%;
+              background:${wouldExceed ? '#fca5a5' : '#86efac'};
+              width:${pct}%;
+              opacity:0.5;
+            "></div>
+          </div>
+        </div>
+        <div style="display:flex; justify-content:space-between; font-size:11px; color:#9ca3af; margin-top:3px;">
+          <span>0 kg</span>
+          <span>${driver.max_capacity_kg} kg max</span>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  const confirmEnabled = selectedDriverId !== null;
+
+  target.innerHTML = `
+    <div style="
+      position: fixed; inset: 0; z-index: 1000;
+      background: rgba(0,0,0,0.45);
+      display: flex; align-items: center; justify-content: center;
+      padding: 16px;
+    " id="assign-modal-backdrop">
+      <div class="assign-modal"
+           data-selected-driver="${selectedDriverId || ''}"
+           style="
+             background: #ffffff;
+             border-radius: 12px;
+             box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+             width: 100%;
+             max-width: 480px;
+             max-height: 90vh;
+             overflow: hidden;
+             display: flex;
+             flex-direction: column;
+           ">
+
+        <!-- Header -->
+        <div style="
+          padding: 18px 20px 14px;
+          border-bottom: 1px solid #f3f4f6;
+          display: flex; justify-content: space-between; align-items: flex-start;
+        ">
+          <div>
+            <h2 style="margin:0 0 4px; font-size:17px; font-weight:700; color:#111827;">Assign Driver</h2>
+            <p style="margin:0; font-size:13px; color:#6b7280;">Select a driver for this shipment</p>
+          </div>
+          <button id="assign-modal-close" style="
+            background:none; border:none; cursor:pointer;
+            font-size:20px; color:#9ca3af; padding:4px;
+            line-height:1; border-radius:4px;
+          " title="Close">&times;</button>
+        </div>
+
+        <!-- Shipment summary -->
+        <div style="
+          margin: 14px 20px 0;
+          padding: 12px 14px;
+          background: #f8fafc;
+          border-radius: 8px;
+          border: 1px solid #e2e8f0;
+        ">
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px;">
+            <div>
+              <div style="font-size:11px; text-transform:uppercase; color:#9ca3af; font-weight:600; margin-bottom:2px;">Ref</div>
+              <div style="font-size:14px; font-weight:700; color:#1e293b;">${shipment.shipment_ref || '—'}</div>
+            </div>
+            <div>
+              <div style="font-size:11px; text-transform:uppercase; color:#9ca3af; font-weight:600; margin-bottom:2px;">Weight</div>
+              <div style="font-size:14px; font-weight:700; color:#1e293b;">${weight} kg</div>
+            </div>
+            <div>
+              <div style="font-size:11px; text-transform:uppercase; color:#9ca3af; font-weight:600; margin-bottom:2px;">Origin</div>
+              <div style="font-size:13px; color:#374151;">${shipment.origin || '—'}</div>
+            </div>
+            <div>
+              <div style="font-size:11px; text-transform:uppercase; color:#9ca3af; font-weight:600; margin-bottom:2px;">Destination</div>
+              <div style="font-size:13px; color:#374151;">${shipment.destination || '—'}</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Driver list -->
+        <div style="padding: 14px 20px 0; overflow-y:auto; flex:1;">
+          <div style="font-size:12px; font-weight:600; color:#6b7280; text-transform:uppercase; margin-bottom:10px;">
+            Available Drivers
+          </div>
+          <div id="driver-list">
+            ${driversHTML}
+          </div>
+        </div>
+
+        <!-- Footer -->
+        <div style="
+          padding: 14px 20px;
+          border-top: 1px solid #f3f4f6;
+          display: flex; gap: 10px; justify-content: flex-end;
+          background: #fff;
+        ">
+          <button id="assign-modal-cancel" style="
+            padding: 9px 18px;
+            border-radius: 7px;
+            border: 1px solid #d1d5db;
+            background: #fff;
+            color: #374151;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+          ">Cancel</button>
+          <button id="assign-modal-confirm"
+            ${!confirmEnabled ? 'disabled' : ''}
+            style="
+              padding: 9px 18px;
+              border-radius: 7px;
+              border: none;
+              background: ${confirmEnabled ? '#3b82f6' : '#93c5fd'};
+              color: #fff;
+              font-size: 14px;
+              font-weight: 600;
+              cursor: ${confirmEnabled ? 'pointer' : 'not-allowed'};
+            ">Confirm Assignment</button>
+        </div>
+      </div>
+    </div>
+  `;
+
+  // Close on backdrop click
+  target.querySelector('#assign-modal-backdrop').addEventListener('click', (e) => {
+    if (e.target === e.currentTarget) closeAssignModal();
+  });
+
+  target.querySelector('#assign-modal-close').addEventListener('click', () => closeAssignModal());
+  target.querySelector('#assign-modal-cancel').addEventListener('click', () => closeAssignModal());
+
+  // Driver selection
+  target.querySelectorAll('.driver-option').forEach(el => {
+    el.addEventListener('click', () => {
+      if (el.classList.contains('driver-disabled')) return;
+      const dId = parseInt(el.dataset.driverId, 10);
+      const modal = target.querySelector('.assign-modal');
+      if (modal) modal.dataset.selectedDriver = dId;
+      // Re-render to reflect selection
+      const prevSelected = target.querySelector('.driver-selected');
+      if (prevSelected) {
+        prevSelected.classList.remove('driver-selected');
+        prevSelected.style.border = '2px solid #e5e7eb';
+        prevSelected.style.background = '#f9fafb';
+      }
+      el.classList.add('driver-selected');
+      el.style.border = '2px solid #3b82f6';
+      el.style.background = '#eff6ff';
+      // Update confirm button
+      const confirmBtn = target.querySelector('#assign-modal-confirm');
+      if (confirmBtn) {
+        confirmBtn.disabled = false;
+        confirmBtn.style.background = '#3b82f6';
+        confirmBtn.style.cursor = 'pointer';
+      }
+      // Update checkmark
+      target.querySelectorAll('.driver-option').forEach(opt => {
+        const check = opt.querySelector('.driver-check');
+        if (check) check.remove();
+      });
+      const checkEl = document.createElement('span');
+      checkEl.className = 'driver-check';
+      checkEl.style.cssText = 'color:#3b82f6; font-size:18px;';
+      checkEl.textContent = '✓';
+      const headerRow = el.querySelector('[style*="justify-content:space-between"]');
+      if (headerRow) {
+        const existing = headerRow.querySelector('span');
+        if (existing) existing.replaceWith(checkEl);
+        else headerRow.appendChild(checkEl);
+      }
+    });
+  });
+
+  // Confirm
+  target.querySelector('#assign-modal-confirm').addEventListener('click', () => {
+    const modal = target.querySelector('.assign-modal');
+    if (!modal) return;
+    const dId = parseInt(modal.dataset.selectedDriver, 10);
+    if (!dId) {
+      setStatus('Please select a driver first.', 'error');
+      return;
+    }
+    assignDriver(dId, state.selectedShipmentId);
+  });
+}
+
+function renderToast() {
+  const el = document.querySelector('#slot_toast');
+  if (!el) return;
+
+  if (!state.toast.visible) {
+    el.innerHTML = '';
+    return;
+  }
+
+  const typeStyles = {
+    info:    { bg: '#3b82f6', icon: 'ℹ️' },
+    success: { bg: '#10b981', icon: '✅' },
+    error:   { bg: '#ef4444', icon: '❌' },
+    warning: { bg: '#f59e0b', icon: '⚠️' },
+  };
+
+  const style = typeStyles[state.toast.type] || typeStyles.info;
+
+  el.innerHTML = `
+    <div style="
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: ${style.bg};
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 8px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.25);
+      font-family: sans-serif;
+      font-size: 14px;
+      max-width: 360px;
+      animation: slideInToast 0.25s ease;
+    ">
+      <span style="font-size: 18px; flex-shrink: 0;">${style.icon}</span>
+      <span style="flex: 1; line-height: 1.4;">${state.toast.message}</span>
+      <button onclick="
+        state.toast.visible = false;
+        if (state._toastTimer) { clearTimeout(state._toastTimer); state._toastTimer = null; }
+        renderToast();
+      " style="
+        background: rgba(255,255,255,0.25);
+        border: none;
+        color: #fff;
+        cursor: pointer;
+        font-size: 16px;
+        line-height: 1;
+        padding: 2px 6px;
+        border-radius: 4px;
+        flex-shrink: 0;
+      " title="Dismiss">✕</button>
+    </div>
+    
+  `;
+}
+
+// FS_GJM_SLOT_FIXES_V1: inline onclick handlers need these on window.
+try { if (typeof window['moveShipment'] === 'undefined') window['moveShipment'] = moveShipment; } catch(e){}
+try { if (typeof window['openAssignModal'] === 'undefined') window['openAssignModal'] = openAssignModal; } catch(e){}
+try { if (typeof window['renderToast'] === 'undefined') window['renderToast'] = renderToast; } catch(e){}
+try { if (typeof window['sId'] === 'undefined') window['sId'] = sId; } catch(e){}
+try { if (typeof window['state'] === 'undefined') window['state'] = state; } catch(e){}
+
+if (typeof render === 'function') { try { render(); } catch(e){ console.error(e); } }
+})();
+</script>
