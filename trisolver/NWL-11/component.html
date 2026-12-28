@@ -1,0 +1,1113 @@
+<style>
+#sdp-root {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 14px;
+  color: #1a2332;
+  background: #f0f2f5;
+  min-height: 100vh;
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+#sdp-root *, #sdp-root *::before, #sdp-root *::after {
+  box-sizing: border-box;
+}
+
+/* ── Toolbar ── */
+#slot_toolbar {
+  background: #fff;
+  border-bottom: 1px solid #dde1e7;
+  padding: 12px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+#sdp-root .toolbar-search {
+  flex: 1 1 220px;
+  min-width: 160px;
+  padding: 7px 11px;
+  border: 1px solid #c8cdd5;
+  border-radius: 6px;
+  font-size: 14px;
+  outline: none;
+  transition: border-color .15s;
+}
+#sdp-root .toolbar-search:focus { border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37,99,235,.12); }
+
+#sdp-root .toolbar-select {
+  flex: 0 1 160px;
+  padding: 7px 10px;
+  border: 1px solid #c8cdd5;
+  border-radius: 6px;
+  font-size: 14px;
+  background: #fff;
+  outline: none;
+  cursor: pointer;
+}
+#sdp-root .toolbar-select:focus { border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37,99,235,.12); }
+
+#sdp-root .toolbar-btn {
+  padding: 7px 16px;
+  background: #2563eb;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background .15s;
+  white-space: nowrap;
+}
+#sdp-root .toolbar-btn:hover { background: #1d4ed8; }
+#sdp-root .toolbar-btn:focus { outline: 2px solid #2563eb; outline-offset: 2px; }
+#sdp-root .toolbar-btn:disabled { background: #93aee8; cursor: not-allowed; }
+
+/* ── Summary Cards ── */
+#slot_summary_cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 16px 20px 4px;
+}
+
+#sdp-root .summary-card {
+  flex: 1 1 130px;
+  background: #fff;
+  border: 1px solid #dde1e7;
+  border-radius: 10px;
+  padding: 14px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 110px;
+}
+#sdp-root .summary-card__label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  color: #6b7280;
+}
+#sdp-root .summary-card__value {
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1;
+  color: #1a2332;
+}
+#sdp-root .summary-card--pending   .summary-card__value { color: #b45309; }
+#sdp-root .summary-card--transit   .summary-card__value { color: #2563eb; }
+#sdp-root .summary-card--delivered .summary-card__value { color: #16a34a; }
+#sdp-root .summary-card--delayed   .summary-card__value { color: #dc2626; }
+
+/* ── Shipment List ── */
+#slot_shipment_list {
+  padding: 12px 20px 20px;
+  overflow-x: auto;
+}
+
+#sdp-root .shipment-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border: 1px solid #dde1e7;
+  border-radius: 10px;
+  overflow: hidden;
+}
+#sdp-root .shipment-table th {
+  background: #f7f8fa;
+  padding: 10px 12px;
+  text-align: left;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  color: #6b7280;
+  border-bottom: 1px solid #dde1e7;
+  white-space: nowrap;
+}
+#sdp-root .shipment-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid #f0f2f5;
+  vertical-align: middle;
+  color: #1a2332;
+}
+#sdp-root .shipment-table tr:last-child td { border-bottom: none; }
+#sdp-root .shipment-table tbody tr:hover { background: #f7f9ff; }
+#sdp-root .shipment-table tbody tr.row--selected { background: #eff6ff; }
+
+#sdp-root .row-actions { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+
+#sdp-root .btn-view {
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #2563eb;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background .12s;
+  white-space: nowrap;
+}
+#sdp-root .btn-view:hover { background: #dbeafe; }
+#sdp-root .btn-view:focus { outline: 2px solid #2563eb; outline-offset: 2px; }
+
+#sdp-root .btn-deliver {
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #16a34a;
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background .12s;
+  white-space: nowrap;
+}
+#sdp-root .btn-deliver:hover { background: #dcfce7; }
+#sdp-root .btn-deliver:focus { outline: 2px solid #16a34a; outline-offset: 2px; }
+#sdp-root .btn-deliver:disabled { opacity: .5; cursor: not-allowed; }
+
+/* Status / Priority badges */
+#sdp-root .badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+#sdp-root .badge--pending    { background: #fef3c7; color: #92400e; }
+#sdp-root .badge--transit    { background: #dbeafe; color: #1e40af; }
+#sdp-root .badge--delivered  { background: #d1fae5; color: #065f46; }
+#sdp-root .badge--delayed    { background: #fee2e2; color: #991b1b; }
+#sdp-root .badge--high       { background: #fee2e2; color: #991b1b; }
+#sdp-root .badge--medium     { background: #fef3c7; color: #92400e; }
+#sdp-root .badge--low        { background: #d1fae5; color: #065f46; }
+
+#sdp-root .empty-row td {
+  text-align: center;
+  color: #9ca3af;
+  padding: 32px;
+  font-style: italic;
+}
+
+/* ── Detail Panel ── */
+#slot_detail_panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: min(420px, 100vw);
+  height: 100vh;
+  background: #fff;
+  border-left: 1px solid #dde1e7;
+  box-shadow: -4px 0 24px rgba(0,0,0,.12);
+  display: flex;
+  flex-direction: column;
+  z-index: 100;
+  transform: translateX(100%);
+  transition: transform .22s cubic-bezier(.4,0,.2,1);
+  overflow: hidden;
+}
+#slot_detail_panel[aria-hidden="false"],
+#slot_detail_panel.panel--open {
+  transform: translateX(0);
+}
+
+#sdp-root .panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  border-bottom: 1px solid #dde1e7;
+  flex-shrink: 0;
+  background: #f7f8fa;
+}
+#sdp-root .panel-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: #1a2332;
+  margin: 0;
+}
+#sdp-root .panel-close {
+  background: none;
+  border: none;
+  font-size: 20px;
+  line-height: 1;
+  color: #6b7280;
+  cursor: pointer;
+  padding: 4px 6px;
+  border-radius: 5px;
+  transition: background .12s;
+}
+#sdp-root .panel-close:hover { background: #e5e7eb; color: #1a2332; }
+#sdp-root .panel-close:focus { outline: 2px solid #2563eb; outline-offset: 2px; }
+
+#sdp-root .panel-body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+#sdp-root .panel-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  gap: 14px;
+  color: #6b7280;
+}
+#sdp-root .spinner {
+  width: 36px;
+  height: 36px;
+  border: 3px solid #dde1e7;
+  border-top-color: #2563eb;
+  border-radius: 50%;
+  animation: sdp-spin .7s linear infinite;
+}
+@keyframes sdp-spin { to { transform: rotate(360deg); } }
+
+#sdp-root .panel-error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  gap: 10px;
+  text-align: center;
+  color: #dc2626;
+  padding: 24px;
+}
+#sdp-root .panel-error__icon { font-size: 32px; }
+#sdp-root .panel-error__msg  { font-size: 15px; font-weight: 500; }
+#sdp-root .panel-error__sub  { font-size: 13px; color: #6b7280; }
+
+#sdp-root .detail-field {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+#sdp-root .detail-field__label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  color: #6b7280;
+}
+#sdp-root .detail-field__value {
+  font-size: 15px;
+  color: #1a2332;
+  font-weight: 500;
+  word-break: break-word;
+}
+#sdp-root .detail-field__value--muted { color: #9ca3af; font-style: italic; }
+
+#sdp-root .detail-divider {
+  border: none;
+  border-top: 1px solid #f0f2f5;
+  margin: 2px 0;
+}
+
+#sdp-root .detail-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+/* panel backdrop */
+#sdp-root .panel-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.25);
+  z-index: 99;
+}
+#sdp-root .panel-backdrop.backdrop--visible { display: block; }
+
+/* ── Offline Notice ── */
+#slot_offline_notice {
+  position: sticky;
+  bottom: 0;
+  z-index: 11;
+}
+#sdp-root .offline-banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #fef3c7;
+  border-top: 1px solid #fcd34d;
+  padding: 10px 20px;
+  font-size: 13px;
+  color: #78350f;
+  font-weight: 500;
+}
+#sdp-root .offline-banner__icon { font-size: 16px; flex-shrink: 0; }
+
+/* ── Responsive ── */
+@media (max-width: 600px) {
+  #slot_toolbar { padding: 10px 12px; }
+  #slot_summary_cards { padding: 12px 12px 4px; gap: 8px; }
+  #sdp-root .summary-card { padding: 10px 12px; }
+  #sdp-root .summary-card__value { font-size: 20px; }
+  #slot_shipment_list { padding: 10px 12px 16px; }
+  #slot_detail_panel { width: 100vw; }
+  #sdp-root .detail-grid { grid-template-columns: 1fr; }
+  #sdp-root .offline-banner { padding: 10px 12px; }
+}
+</style>
+<div id="sdp-root">
+  <div id="slot_toolbar"></div>
+  <div id="slot_summary_cards"></div>
+  <div id="slot_shipment_list"></div>
+  <div id="slot_detail_panel" role="dialog" aria-modal="true" aria-labelledby="sdp-panel-title" tabindex="-1"></div>
+  <div id="slot_offline_notice"></div>
+</div>
+<script>
+(function(){
+var pageparams = window.pageparams || {};
+// Safety shim: browser storage can throw in the sandboxed iframe.
+// Provide in-memory no-op stand-ins so generated code never aborts.
+var localStorage, sessionStorage;
+try { localStorage = window.localStorage; localStorage.getItem('_t'); }
+catch(e){ var _m={}; localStorage = { getItem:function(k){return _m[k]||null;}, setItem:function(k,v){_m[k]=String(v);}, removeItem:function(k){delete _m[k];}, clear:function(){_m={};} }; }
+try { sessionStorage = window.sessionStorage; sessionStorage.getItem('_t'); }
+catch(e){ var _s={}; sessionStorage = { getItem:function(k){return _s[k]||null;}, setItem:function(k,v){_s[k]=String(v);}, removeItem:function(k){delete _s[k];}, clear:function(){_s={};} }; }
+// ---- Governed API helper (engine-injected; do not redefine) ----
+var COMPONENT = 'ts_nwl_11_8';
+function api(method, params) {
+  // FS_GEN_TENANT_TABLE_V1: no tenantid is sent; the server decides the tenant.
+  var body = Object.assign({}, params || {});
+  delete body.tenantid; delete body._identity;
+  body.codename = COMPONENT; body.dynamicmethod = method;
+  return fetch('/universal', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body)
+  }).then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
+   .then(function(d){ if(d && d.ok === false) throw new Error(d.error || 'request failed'); if(d && d.error) throw new Error(d.error); return (d && d.rows !== undefined) ? d.rows : d; });
+}
+// FS_GJM_SERVICE_V1: call a workspace service (another codename) by name.
+function service(name, method, params) {
+  var body = Object.assign({}, params || {});
+  delete body.tenantid; delete body._identity;
+  body.codename = String(name); body.dynamicmethod = method;
+  return fetch('/universal', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body)
+  }).then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
+   .then(function(d){ if(d && d.ok === false) throw new Error(d.error || 'request failed'); return (d && d.data !== undefined) ? d.data : d; });
+}
+
+// ── Shared State ──────────────────────────────────────────────────────────────
+const state = {
+  shipments: [],          // full list from API (or sample data)
+  searchText: '',
+  statusFilter: 'All',
+  isLoading: false,
+  isOffline: false,
+
+  // detail panel
+  selectedShipmentId: null,
+  panelState: 'closed',   // 'closed' | 'loading' | 'loaded' | 'error'
+  panelShipment: null,
+  panelError: null,
+};
+
+// ── Status helpers ─────────────────────────────────────────────────────────────
+const ALL_STATUSES = ['All', 'Pending', 'In Transit', 'Delivered', 'Delayed'];
+
+function statusBadgeClass(status) {
+  const map = {
+    'Pending':    'sdp-badge-pending',
+    'In Transit': 'sdp-badge-transit',
+    'Delivered':  'sdp-badge-delivered',
+    'Delayed':    'sdp-badge-delayed',
+  };
+  return map[status] || 'sdp-badge-default';
+}
+
+function priorityBadgeClass(priority) {
+  const map = {
+    'High':   'sdp-pri-high',
+    'Medium': 'sdp-pri-medium',
+    'Low':    'sdp-pri-low',
+  };
+  return map[priority] || '';
+}
+
+function formatDate(val) {
+  if (!val) return '—';
+  try {
+    return new Date(val).toLocaleDateString(undefined, {
+      year: 'numeric', month: 'short', day: 'numeric',
+    });
+  } catch (_) { return val; }
+}
+
+// ── Filtered list (shared helper) ─────────────────────────────────────────────
+function filteredShipments() {
+  const q = (state.searchText || '').toLowerCase();
+  return state.shipments.filter(s => {
+    const matchStatus = state.statusFilter === 'All' || s.status === state.statusFilter;
+    if (!matchStatus) return false;
+    if (!q) return true;
+    return (
+      String(s.id || '').toLowerCase().includes(q) ||
+      (s.customer || '').toLowerCase().includes(q) ||
+      (s.origin || '').toLowerCase().includes(q) ||
+      (s.destination || '').toLowerCase().includes(q) ||
+      (s.carrier || '').toLowerCase().includes(q) ||
+      (s.driver || '').toLowerCase().includes(q)
+    );
+  });
+}
+
+// ── Open detail panel ─────────────────────────────────────────────────────────
+async function openDetailPanel(shipmentId) {
+  state.selectedShipmentId = shipmentId;
+  state.panelState = 'loading';
+  state.panelShipment = null;
+  state.panelError = null;
+  render();
+
+  // move focus into panel immediately (loading state)
+  setTimeout(() => {
+    const panel = document.getElementById('slot_detail_panel');
+    if (panel) panel.focus();
+  }, 50);
+
+  if (state.isOffline) {
+    // serve from in-memory sample data
+    const found = state.shipments.find(s => String(s.id) === String(shipmentId));
+    if (found) {
+      state.panelState = 'loaded';
+      state.panelShipment = found;
+    } else {
+      state.panelState = 'error';
+      state.panelError = { type: '404', message: 'Shipment not found in offline data.' };
+    }
+    render();
+    focusPanel();
+    return;
+  }
+
+  try {
+    const result = await api('GetById', { id: shipmentId });
+    state.panelState = 'loaded';
+    state.panelShipment = result;
+  } catch (err) {
+    const msg = (err && err.message) ? err.message : String(err);
+    const is404 = msg.includes('404') || msg.toLowerCase().includes('not found');
+    state.panelState = 'error';
+    state.panelError = {
+      type: is404 ? '404' : 'general',
+      message: is404
+        ? 'Shipment not found (404). It may have been removed.'
+        : 'Failed to load shipment details. Please try again.',
+    };
+  }
+  render();
+  focusPanel();
+}
+
+function focusPanel() {
+  setTimeout(() => {
+    const panel = document.getElementById('slot_detail_panel');
+    if (panel) panel.focus();
+  }, 50);
+}
+
+// ── Close detail panel ────────────────────────────────────────────────────────
+function closeDetailPanel() {
+  const prevId = state.selectedShipmentId;
+  state.panelState = 'closed';
+  state.selectedShipmentId = null;
+  state.panelShipment = null;
+  state.panelError = null;
+  render();
+
+  // return focus to the row's "View details" button
+  if (prevId != null) {
+    setTimeout(() => {
+      const btn = document.querySelector(`[data-shipment-id="${prevId}"] .sdp-view-btn`);
+      if (btn) btn.focus();
+    }, 50);
+  }
+}
+
+// ── Escape key handler (document level) ───────────────────────────────────────
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape' && state.panelState !== 'closed') {
+    closeDetailPanel();
+  }
+});
+
+// ── Mark delivered ─────────────────────────────────────────────────────────────
+async function markDelivered(shipmentId) {
+  try {
+    await api('UpdateStatus', { id: shipmentId, status: 'Delivered' });
+  } catch (_) { /* ignore – re-list anyway */ }
+  const rows = await api('List');
+  state.shipments = Array.isArray(rows) ? rows : [];
+  // if this shipment is currently open in the panel, refresh its data
+  if (state.selectedShipmentId == shipmentId && state.panelState === 'loaded') {
+    const updated = state.shipments.find(s => String(s.id) === String(shipmentId));
+    if (updated) state.panelShipment = updated;
+  }
+  render();
+}
+
+// ── Main render dispatcher ─────────────────────────────────────────────────────
+function render() {
+  renderToolbar();
+  renderSummaryCards();
+  renderShipmentList();
+  renderDetailPanel();
+  renderOfflineNotice();
+}
+
+// ── Slot: Toolbar ──────────────────────────────────────────────────────────────
+function renderToolbar() {
+  const statusOptions = ALL_STATUSES.map(s =>
+    `<option value="${s}" ${state.statusFilter === s ? 'selected' : ''}>${s}</option>`
+  ).join('');
+
+  const html = `
+    <div class="sdp-toolbar">
+      <div class="sdp-toolbar-left">
+        <label class="sdp-sr-only" for="sdp-search">Search shipments</label>
+        <input
+          id="sdp-search"
+          class="sdp-input"
+          type="search"
+          placeholder="Search ID, customer, route…"
+          value="${escHtml(state.searchText)}"
+          aria-label="Search shipments"
+        />
+        <label class="sdp-sr-only" for="sdp-status-filter">Filter by status</label>
+        <select id="sdp-status-filter" class="sdp-select" aria-label="Filter by status">
+          ${statusOptions}
+        </select>
+      </div>
+      <button id="sdp-refresh-btn" class="sdp-btn sdp-btn-secondary" ${state.isLoading ? 'disabled' : ''}>
+        ${state.isLoading ? '⟳ Loading…' : '⟳ Refresh'}
+      </button>
+    </div>`;
+
+  document.getElementById('slot_toolbar').innerHTML = html;
+
+  document.getElementById('sdp-search').addEventListener('input', function() {
+    state.searchText = this.value;
+    render();
+  });
+  document.getElementById('sdp-status-filter').addEventListener('change', function() {
+    state.statusFilter = this.value;
+    render();
+  });
+  document.getElementById('sdp-refresh-btn').addEventListener('click', async function() {
+    await loadShipments();
+  });
+}
+
+// ── Slot: Summary Cards ────────────────────────────────────────────────────────
+function renderSummaryCards() {
+  const list = filteredShipments();
+  const counts = {
+    Total: list.length,
+    Pending: list.filter(s => s.status === 'Pending').length,
+    'In Transit': list.filter(s => s.status === 'In Transit').length,
+    Delivered: list.filter(s => s.status === 'Delivered').length,
+    Delayed: list.filter(s => s.status === 'Delayed').length,
+  };
+  const cards = Object.entries(counts).map(([label, count]) => `
+    <div class="sdp-card sdp-card-${label.toLowerCase().replace(' ', '-')}">
+      <span class="sdp-card-count">${count}</span>
+      <span class="sdp-card-label">${label}</span>
+    </div>`).join('');
+
+  document.getElementById('slot_summary_cards').innerHTML =
+    `<div class="sdp-cards-row" role="list" aria-label="Shipment summary">${cards}</div>`;
+}
+
+// ── Slot: Shipment List ────────────────────────────────────────────────────────
+function renderShipmentList() {
+  const list = filteredShipments();
+
+  if (list.length === 0) {
+    document.getElementById('slot_shipment_list').innerHTML =
+      `<p class="sdp-empty">No shipments match your search or filter.</p>`;
+    return;
+  }
+
+  const rows = list.map(s => {
+    const isSelected = String(s.id) === String(state.selectedShipmentId);
+    const driver = s.driver || 'Unassigned';
+    const isDelivered = s.status === 'Delivered';
+    const markBtn = isDelivered ? '' :
+      `<button class="sdp-mark-btn" data-id="${s.id}" aria-label="Mark shipment ${s.id} as delivered">
+         Mark delivered
+       </button>`;
+
+    return `
+      <tr class="${isSelected ? 'sdp-row-selected' : ''}" data-shipment-id="${s.id}">
+        <td class="sdp-td sdp-td-id">${escHtml(String(s.id))}</td>
+        <td class="sdp-td">${escHtml(s.customer || '')}</td>
+        <td class="sdp-td sdp-td-route">${escHtml(s.origin || '')} → ${escHtml(s.destination || '')}</td>
+        <td class="sdp-td">${escHtml(s.carrier || '')}</td>
+        <td class="sdp-td">${escHtml(driver)}</td>
+        <td class="sdp-td"><span class="sdp-pri ${priorityBadgeClass(s.priority)}">${escHtml(s.priority || '')}</span></td>
+        <td class="sdp-td">${formatDate(s.estimatedDelivery)}</td>
+        <td class="sdp-td"><span class="sdp-badge ${statusBadgeClass(s.status)}">${escHtml(s.status || '')}</span></td>
+        <td class="sdp-td sdp-td-actions">
+          <button class="sdp-view-btn sdp-btn sdp-btn-primary" data-id="${s.id}"
+                  aria-label="View details for shipment ${s.id}"
+                  aria-pressed="${isSelected}">
+            View details
+          </button>
+          ${markBtn}
+        </td>
+      </tr>`;
+  }).join('');
+
+  const html = `
+    <div class="sdp-table-wrap">
+      <table class="sdp-table" role="grid" aria-label="Shipments">
+        <thead>
+          <tr>
+            <th class="sdp-th">ID</th>
+            <th class="sdp-th">Customer</th>
+            <th class="sdp-th">Origin → Destination</th>
+            <th class="sdp-th">Carrier</th>
+            <th class="sdp-th">Driver</th>
+            <th class="sdp-th">Priority</th>
+            <th class="sdp-th">ETA</th>
+            <th class="sdp-th">Status</th>
+            <th class="sdp-th">Actions</th>
+          </tr>
+        </thead>
+        <tbody>${rows}</tbody>
+      </table>
+    </div>`;
+
+  document.getElementById('slot_shipment_list').innerHTML = html;
+
+  document.querySelectorAll('.sdp-view-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+      const id = this.dataset.id;
+      if (state.selectedShipmentId == id && state.panelState !== 'closed') {
+        closeDetailPanel();
+      } else {
+        openDetailPanel(id);
+      }
+    });
+  });
+
+  document.querySelectorAll('.sdp-mark-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+      markDelivered(this.dataset.id);
+    });
+  });
+}
+
+// ── Slot: Detail Panel ─────────────────────────────────────────────────────────
+function renderDetailPanel() {
+  const el = document.getElementById('slot_detail_panel');
+
+  if (state.panelState === 'closed') {
+    el.setAttribute('aria-hidden', 'true');
+    el.innerHTML = '';
+    el.style.display = 'none';
+    return;
+  }
+
+  el.removeAttribute('aria-hidden');
+  el.style.display = '';
+
+  let bodyHtml = '';
+
+  if (state.panelState === 'loading') {
+    bodyHtml = `
+      <div class="sdp-panel-loading" role="status" aria-live="polite">
+        <div class="sdp-spinner" aria-hidden="true"></div>
+        <span>Loading shipment details…</span>
+      </div>`;
+  } else if (state.panelState === 'error') {
+    const e = state.panelError || {};
+    const icon = e.type === '404' ? '🔍' : '⚠️';
+    bodyHtml = `
+      <div class="sdp-panel-error" role="alert">
+        <span class="sdp-error-icon" aria-hidden="true">${icon}</span>
+        <p class="sdp-error-msg">${escHtml(e.message || 'An error occurred.')}</p>
+        <button class="sdp-btn sdp-btn-secondary sdp-retry-btn">Retry</button>
+      </div>`;
+  } else if (state.panelState === 'loaded' && state.panelShipment) {
+    const s = state.panelShipment;
+    const driver = s.driver || 'Unassigned';
+    const fields = [
+      ['Shipment ID',          escHtml(String(s.id))],
+      ['Customer',             escHtml(s.customer || '—')],
+      ['Origin',               escHtml(s.origin || '—')],
+      ['Destination',          escHtml(s.destination || '—')],
+      ['Carrier',              escHtml(s.carrier || '—')],
+      ['Driver',               escHtml(driver)],
+      ['Status',               `<span class="sdp-badge ${statusBadgeClass(s.status)}">${escHtml(s.status || '—')}</span>`],
+      ['Priority',             `<span class="sdp-pri ${priorityBadgeClass(s.priority)}">${escHtml(s.priority || '—')}</span>`],
+      ['Estimated Delivery',   escHtml(formatDate(s.estimatedDelivery))],
+      ['Packages',             escHtml(s.packages != null ? String(s.packages) : '—')],
+      ['Weight (kg)',          escHtml(s.weightKg != null ? String(s.weightKg) : '—')],
+    ];
+    const rows = fields.map(([label, value]) => `
+      <div class="sdp-field-row">
+        <dt class="sdp-field-label">${label}</dt>
+        <dd class="sdp-field-value">${value}</dd>
+      </div>`).join('');
+
+    bodyHtml = `<dl class="sdp-field-list">${rows}</dl>`;
+  }
+
+  el.innerHTML = `
+    <div class="sdp-panel-inner">
+      <div class="sdp-panel-header">
+        <h2 id="sdp-panel-title" class="sdp-panel-title">
+          ${state.panelState === 'loaded' && state.panelShipment
+            ? `Shipment #${escHtml(String(state.panelShipment.id))}`
+            : 'Shipment Details'}
+        </h2>
+        <button class="sdp-close-btn" aria-label="Close shipment detail panel">✕</button>
+      </div>
+      <div class="sdp-panel-body">
+        ${bodyHtml}
+      </div>
+    </div>`;
+
+  el.querySelector('.sdp-close-btn').addEventListener('click', closeDetailPanel);
+
+  const retryBtn = el.querySelector('.sdp-retry-btn');
+  if (retryBtn) {
+    retryBtn.addEventListener('click', () => openDetailPanel(state.selectedShipmentId));
+  }
+}
+
+// ── Slot: Offline Notice ──────────────────────────────────────────────────────
+function renderOfflineNotice() {
+  const el = document.getElementById('slot_offline_notice');
+  if (state.isOffline) {
+    el.innerHTML = `
+      <div class="sdp-offline-banner" role="alert" aria-live="polite">
+        <span aria-hidden="true">⚠️</span>
+        <strong>Offline mode:</strong> Live API is unavailable. Showing sample shipment data. Some actions may not function.
+      </div>`;
+  } else {
+    el.innerHTML = '';
+  }
+}
+
+// ── Utility: HTML escaping ────────────────────────────────────────────────────
+function escHtml(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+// ── Load shipments (with offline fallback) ────────────────────────────────────
+async function loadShipments() {
+  state.isLoading = true;
+  render();
+  try {
+    const rows = await api('List');
+    state.shipments = Array.isArray(rows) ? rows : [];
+    state.isOffline = false;
+  } catch (_) {
+    // fall back to sample data via a secondary api call or leave empty
+    state.isOffline = true;
+    try {
+      const sample = await api('ListSample');
+      state.shipments = Array.isArray(sample) ? sample : [];
+    } catch (__) {
+      state.shipments = [];
+    }
+  }
+  state.isLoading = false;
+  render();
+}
+
+// ── Bootstrap ─────────────────────────────────────────────────────────────────
+(async function init() {
+  await loadShipments();
+})();
+
+function renderToolbar() {
+const statusOptions = ALL_STATUSES.map(s =>
+  `<option value="${s}" ${state.statusFilter === s ? 'selected' : ''}>${s}</option>`
+).join('');
+
+const html = `
+  <div class="sdp-toolbar">
+    <div class="sdp-toolbar-left">
+      <label class="sdp-sr-only" for="sdp-search">Search shipments</label>
+      <input
+        id="sdp-search"
+        class="sdp-input"
+        type="search"
+        placeholder="Search ID, customer, route…"
+        value="${escHtml(state.searchText)}"
+        aria-label="Search shipments"
+      />
+      <label class="sdp-sr-only" for="sdp-status-filter">Filter by status</label>
+      <select id="sdp-status-filter" class="sdp-select" aria-label="Filter by status">
+        ${statusOptions}
+      </select>
+    </div>
+    <button id="sdp-refresh-btn" class="sdp-btn sdp-btn-secondary" ${state.isLoading ? 'disabled' : ''}>
+      ${state.isLoading ? '⟳ Loading…' : '⟳ Refresh'}
+    </button>
+  </div>`;
+
+document.querySelector('#slot_toolbar').innerHTML = html;
+
+document.getElementById('sdp-search').addEventListener('input', function() {
+  state.searchText = this.value;
+  render();
+});
+
+document.getElementById('sdp-status-filter').addEventListener('change', function() {
+  state.statusFilter = this.value;
+  render();
+});
+
+document.getElementById('sdp-refresh-btn').addEventListener('click', async function() {
+  await loadShipments();
+});
+}
+
+
+function renderSummaryCards() {
+  const list = filteredShipments();
+  const counts = {
+    Total: list.length,
+    Pending: list.filter(s => s.status === 'Pending').length,
+    'In Transit': list.filter(s => s.status === 'In Transit').length,
+    Delivered: list.filter(s => s.status === 'Delivered').length,
+    Delayed: list.filter(s => s.status === 'Delayed').length,
+  };
+  const cards = Object.entries(counts).map(([label, count]) => `
+    <div class="sdp-card sdp-card-${label.toLowerCase().replace(' ', '-')}" role="listitem">
+      <span class="sdp-card-count">${count}</span>
+      <span class="sdp-card-label">${label}</span>
+    </div>`).join('');
+
+  document.querySelector('#slot_summary_cards').innerHTML =
+    `<div class="sdp-cards-row" role="list" aria-label="Shipment summary">${cards}</div>`;
+}
+
+function renderShipmentList() {
+  const list = filteredShipments();
+
+  if (list.length === 0) {
+    document.getElementById('slot_shipment_list').innerHTML =
+      `<p class="sdp-empty">No shipments match your search or filter.</p>`;
+    return;
+  }
+
+  const rows = list.map(s => {
+    const isSelected = String(s.id) === String(state.selectedShipmentId);
+    const driver = s.driver || 'Unassigned';
+    const isDelivered = s.status === 'Delivered';
+    const markBtn = isDelivered ? '' :
+      `<button class="sdp-mark-btn sdp-btn sdp-btn-secondary" data-id="${s.id}" aria-label="Mark shipment ${escHtml(String(s.id))} as delivered">
+         Mark delivered
+       </button>`;
+
+    return `
+      <tr class="${isSelected ? 'sdp-row-selected' : ''}" data-shipment-id="${escHtml(String(s.id))}">
+        <td class="sdp-td sdp-td-id">${escHtml(String(s.id))}</td>
+        <td class="sdp-td">${escHtml(s.customer || '')}</td>
+        <td class="sdp-td sdp-td-route">${escHtml(s.origin || '')} → ${escHtml(s.destination || '')}</td>
+        <td class="sdp-td">${escHtml(s.carrier || '')}</td>
+        <td class="sdp-td">${escHtml(driver)}</td>
+        <td class="sdp-td"><span class="sdp-pri ${priorityBadgeClass(s.priority)}">${escHtml(s.priority || '')}</span></td>
+        <td class="sdp-td">${formatDate(s.estimatedDelivery)}</td>
+        <td class="sdp-td"><span class="sdp-badge ${statusBadgeClass(s.status)}">${escHtml(s.status || '')}</span></td>
+        <td class="sdp-td sdp-td-actions">
+          <button class="sdp-view-btn sdp-btn sdp-btn-primary" data-id="${escHtml(String(s.id))}"
+                  aria-label="View details for shipment ${escHtml(String(s.id))}"
+                  aria-pressed="${isSelected}">
+            View details
+          </button>
+          ${markBtn}
+        </td>
+      </tr>`;
+  }).join('');
+
+  const html = `
+    <div class="sdp-table-wrap">
+      <table class="sdp-table" role="grid" aria-label="Shipments">
+        <thead>
+          <tr>
+            <th class="sdp-th" scope="col">ID</th>
+            <th class="sdp-th" scope="col">Customer</th>
+            <th class="sdp-th" scope="col">Origin → Destination</th>
+            <th class="sdp-th" scope="col">Carrier</th>
+            <th class="sdp-th" scope="col">Driver</th>
+            <th class="sdp-th" scope="col">Priority</th>
+            <th class="sdp-th" scope="col">ETA</th>
+            <th class="sdp-th" scope="col">Status</th>
+            <th class="sdp-th" scope="col">Actions</th>
+          </tr>
+        </thead>
+        <tbody>${rows}</tbody>
+      </table>
+    </div>`;
+
+  document.getElementById('slot_shipment_list').innerHTML = html;
+
+  document.querySelectorAll('.sdp-view-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+      const id = this.dataset.id;
+      if (String(state.selectedShipmentId) === String(id) && state.panelState !== 'closed') {
+        closeDetailPanel();
+      } else {
+        openDetailPanel(id);
+      }
+    });
+  });
+
+  document.querySelectorAll('.sdp-mark-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+      markDelivered(this.dataset.id);
+    });
+  });
+}
+
+function renderDetailPanel() {
+const el = document.getElementById('slot_detail_panel');
+
+if (state.panelState === 'closed') {
+  el.setAttribute('aria-hidden', 'true');
+  el.innerHTML = '';
+  el.style.display = 'none';
+  return;
+}
+
+el.removeAttribute('aria-hidden');
+el.style.display = '';
+el.setAttribute('tabindex', '-1');
+el.setAttribute('role', 'dialog');
+el.setAttribute('aria-modal', 'true');
+el.setAttribute('aria-labelledby', 'sdp-panel-title');
+
+let bodyHtml = '';
+
+if (state.panelState === 'loading') {
+  bodyHtml = `
+    <div class="sdp-panel-loading" role="status" aria-live="polite">
+      <div class="sdp-spinner" aria-hidden="true"></div>
+      <span>Loading shipment details…</span>
+    </div>`;
+} else if (state.panelState === 'error') {
+  const e = state.panelError || {};
+  const icon = e.type === '404' ? '🔍' : '⚠️';
+  bodyHtml = `
+    <div class="sdp-panel-error" role="alert">
+      <span class="sdp-error-icon" aria-hidden="true">${icon}</span>
+      <p class="sdp-error-msg">${escHtml(e.message || 'An error occurred.')}</p>
+      <button class="sdp-btn sdp-btn-secondary sdp-retry-btn">Retry</button>
+    </div>`;
+} else if (state.panelState === 'loaded' && state.panelShipment) {
+  const s = state.panelShipment;
+  const driver = s.driver || 'Unassigned';
+  const fields = [
+    ['Shipment ID',        escHtml(String(s.id))],
+    ['Customer',           escHtml(s.customer || '—')],
+    ['Origin',             escHtml(s.origin || '—')],
+    ['Destination',        escHtml(s.destination || '—')],
+    ['Carrier',            escHtml(s.carrier || '—')],
+    ['Driver',             escHtml(driver)],
+    ['Status',             `<span class="sdp-badge ${statusBadgeClass(s.status)}">${escHtml(s.status || '—')}</span>`],
+    ['Priority',           `<span class="sdp-pri ${priorityBadgeClass(s.priority)}">${escHtml(s.priority || '—')}</span>`],
+    ['Estimated Delivery', escHtml(formatDate(s.estimatedDelivery))],
+    ['Packages',           escHtml(s.packages != null ? String(s.packages) : '—')],
+    ['Weight (kg)',        escHtml(s.weightKg != null ? String(s.weightKg) : '—')],
+  ];
+  const fieldRows = fields.map(([label, value]) => `
+    <div class="sdp-field-row">
+      <dt class="sdp-field-label">${label}</dt>
+      <dd class="sdp-field-value">${value}</dd>
+    </div>`).join('');
+
+  const isDelivered = s.status === 'Delivered';
+  const offlineBadge = state.isOffline
+    ? `<span class="sdp-offline-badge" aria-label="Offline data">📴 Offline data</span>`
+    : '';
+
+  bodyHtml = `
+    ${offlineBadge}
+    <dl class="sdp-field-list">${fieldRows}</dl>
+    ${!isDelivered ? `
+      <div class="sdp-panel-actions">
+        <button class="sdp-btn sdp-btn-primary sdp-panel-mark-btn" data-id="${escHtml(String(s.id))}">
+          Mark as Delivered
+        </button>
+      </div>` : ''}`;
+}
+
+const panelTitle = (state.panelState === 'loaded' && state.panelShipment)
+  ? `Shipment #${escHtml(String(state.panelShipment.id))}`
+  : 'Shipment Details';
+
+el.innerHTML = `
+  <div class="sdp-panel-inner">
+    <div class="sdp-panel-header">
+      <h2 id="sdp-panel-title" class="sdp-panel-title">${panelTitle}</h2>
+      <button class="sdp-close-btn" aria-label="Close shipment detail panel">✕</button>
+    </div>
+    <div class="sdp-panel-body">
+      ${bodyHtml}
+    </div>
+  </div>`;
+
+el.querySelector('.sdp-close-btn').addEventListener('click', closeDetailPanel);
+
+const retryBtn = el.querySelector('.sdp-retry-btn');
+if (retryBtn) {
+  retryBtn.addEventListener('click', () => openDetailPanel(state.selectedShipmentId));
+}
+
+const markBtn = el.querySelector('.sdp-panel-mark-btn');
+if (markBtn) {
+  markBtn.addEventListener('click', function() {
+    markDelivered(this.dataset.id);
+  });
+}
+}
+
+
+function renderOfflineNotice() {
+  const el = document.getElementById('slot_offline_notice');
+  if (state.isOffline) {
+    el.innerHTML = `
+      <div class="sdp-offline-banner" role="alert" aria-live="polite">
+        <span aria-hidden="true">⚠️</span>
+        <strong>Offline mode:</strong> Live API is unavailable. Showing sample shipment data. Some actions may not function.
+      </div>`;
+  } else {
+    el.innerHTML = '';
+  }
+}
+
+
+if (typeof render === 'function') { try { render(); } catch(e){ console.error(e); } }
+})();
+</script>

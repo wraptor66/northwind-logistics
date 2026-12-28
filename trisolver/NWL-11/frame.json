@@ -1,0 +1,10 @@
+{
+  "codename": "shipment_detail_panel",
+  "title": "Northwind Logistics: Shipment Detail Panel",
+  "iconClass": "fas fa-cube",
+  "width": 1000,
+  "height": 680,
+  "resizable": true,
+  "draggable": true,
+  "viewportPosition": "center"
+}
