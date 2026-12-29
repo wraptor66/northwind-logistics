@@ -1,0 +1,10 @@
+{
+  "codename": "shipment_status_updater",
+  "title": "Shipment Status Updater",
+  "iconClass": "fas fa-cube",
+  "width": 1000,
+  "height": 680,
+  "resizable": true,
+  "draggable": true,
+  "viewportPosition": "center"
+}
