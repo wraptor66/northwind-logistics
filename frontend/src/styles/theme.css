@@ -1,0 +1,34 @@
+:root {
+  /* Northwind Logistics Navy & Amber Design System */
+  --nw-navy: #0f2744;
+  --nw-navy-hover: #17375e;
+  --nw-navy-muted: #1e3a5f;
+  --nw-amber: #f59e0b;
+  --nw-amber-soft: #fef3c7;
+  --nw-amber-text: #92400e;
+
+  /* Neutrals */
+  --nw-bg: #f3f6fa;
+  --nw-surface: #ffffff;
+  --nw-text: #172033;
+  --nw-muted: #64748b;
+  --nw-muted-light: #cbd5e1;
+  --nw-border: #e2e8f0;
+
+  /* Status tokens */
+  --nw-status-awaiting-bg: #fef3c7;
+  --nw-status-awaiting-text: #92400e;
+  --nw-status-transit-bg: #dbeafe;
+  --nw-status-transit-text: #1d4ed8;
+  --nw-status-delayed-bg: #fee2e2;
+  --nw-status-delayed-text: #b91c1c;
+  --nw-status-delivered-bg: #dcfce7;
+  --nw-status-delivered-text: #166534;
+
+  /* Layout & Typography */
+  --nw-font: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --nw-radius-sm: 8px;
+  --nw-radius-md: 10px;
+  --nw-radius-lg: 12px;
+  --nw-radius-pill: 999px;
+}

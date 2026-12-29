@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using NorthwindLogistics.Api.Data;
 using NorthwindLogistics.Api.Models;
 
@@ -6,20 +7,37 @@ namespace NorthwindLogistics.Api.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]
-public sealed class ShipmentsController(ShipmentStore store) : ControllerBase
+public sealed class ShipmentsController(NorthwindDbContext db) : ControllerBase
 {
     [HttpGet]
-    public ActionResult<IEnumerable<Shipment>> GetAll([FromQuery] string? status, [FromQuery] string? search)
+    public async Task<ActionResult<IEnumerable<ShipmentDto>>> GetAll(
+        [FromQuery] string? status,
+        [FromQuery] string? search,
+        CancellationToken cancellationToken = default)
     {
-        IEnumerable<Shipment> result = store.GetAll();
+        var query = db.Shipments
+            .AsNoTracking()
+            .Include(s => s.Carrier)
+            .Include(s => s.Driver)
+            .AsQueryable();
 
         if (!string.IsNullOrWhiteSpace(status))
         {
-            var canonical = ShipmentStatuses.All.FirstOrDefault(s => string.Equals(s, status, StringComparison.OrdinalIgnoreCase));
+            var canonical = ShipmentStatuses.All.FirstOrDefault(s =>
+                string.Equals(s, status, StringComparison.OrdinalIgnoreCase));
             if (canonical is null)
+            {
                 return BadRequest(new { error = "Unknown shipment status.", allowed = ShipmentStatuses.All });
-            result = result.Where(s => s.Status == canonical);
+            }
+
+            query = query.Where(s => s.Status == canonical);
         }
+
+        var items = await query
+            .OrderBy(s => s.Id)
+            .ToListAsync(cancellationToken);
+
+        IEnumerable<ShipmentDto> result = items.Select(ShipmentDto.FromEntity);
 
         if (!string.IsNullOrWhiteSpace(search))
         {
@@ -33,31 +51,59 @@ public sealed class ShipmentsController(ShipmentStore store) : ControllerBase
     }
 
     [HttpGet("summary")]
-    public IActionResult GetSummary()
+    public async Task<IActionResult> GetSummary(CancellationToken cancellationToken = default)
     {
-        var shipments = store.GetAll();
+        var statuses = await db.Shipments
+            .AsNoTracking()
+            .Select(s => s.Status)
+            .ToListAsync(cancellationToken);
+
         return Ok(new
         {
-            total = shipments.Count,
-            byStatus = ShipmentStatuses.All.ToDictionary(s => s, s => shipments.Count(x => x.Status == s))
+            total = statuses.Count,
+            byStatus = ShipmentStatuses.All.ToDictionary(s => s, s => statuses.Count(x => x == s))
         });
     }
 
     [HttpGet("{id}")]
-    public ActionResult<Shipment> GetById(string id)
+    public async Task<ActionResult<ShipmentDto>> GetById(string id, CancellationToken cancellationToken = default)
     {
-        var shipment = store.Get(id);
-        return shipment is null ? NotFound() : Ok(shipment);
+        var shipment = await db.Shipments
+            .AsNoTracking()
+            .Include(s => s.Carrier)
+            .Include(s => s.Driver)
+            .FirstOrDefaultAsync(s => s.Id.ToLower() == id.ToLower(), cancellationToken);
+
+        return shipment is null ? NotFound() : Ok(ShipmentDto.FromEntity(shipment));
     }
 
+    [HttpPost("{id}/status")]
     [HttpPatch("{id}/status")]
-    public ActionResult<Shipment> UpdateStatus(string id, [FromBody] UpdateShipmentStatusRequest request)
+    public async Task<ActionResult<ShipmentDto>> UpdateStatus(
+        string id,
+        [FromBody] UpdateShipmentStatusRequest request,
+        CancellationToken cancellationToken = default)
     {
-        var status = ShipmentStatuses.All.FirstOrDefault(s => string.Equals(s, request.Status, StringComparison.OrdinalIgnoreCase));
+        var status = ShipmentStatuses.All.FirstOrDefault(s =>
+            string.Equals(s, request.Status, StringComparison.OrdinalIgnoreCase));
         if (status is null)
+        {
             return BadRequest(new { error = "A valid shipment status is required.", allowed = ShipmentStatuses.All });
+        }
 
-        var updated = store.UpdateStatus(id, status);
-        return updated is null ? NotFound() : Ok(updated);
+        var shipment = await db.Shipments
+            .Include(s => s.Carrier)
+            .Include(s => s.Driver)
+            .FirstOrDefaultAsync(s => s.Id.ToLower() == id.ToLower(), cancellationToken);
+
+        if (shipment is null)
+        {
+            return NotFound();
+        }
+
+        shipment.Status = status;
+        await db.SaveChangesAsync(cancellationToken);
+
+        return Ok(ShipmentDto.FromEntity(shipment));
     }
 }

@@ -1,12 +1,9 @@
-import type { Shipment, ShipmentStatus } from "../types";
+import type { Shipment } from "../types";
+import StatusBadge from "./StatusBadge";
 
 interface Props {
   shipments: Shipment[];
   onMarkDelivered?: (id: string) => void;
-}
-
-function statusClass(status: ShipmentStatus): string {
-  return status.toLowerCase().replace(/\s+/g, "-");
 }
 
 export default function ShipmentList({ shipments, onMarkDelivered }: Props) {
@@ -38,7 +35,7 @@ export default function ShipmentList({ shipments, onMarkDelivered }: Props) {
               <td>{s.carrier}<small>{s.driver ?? "Unassigned"}</small></td>
               <td>{s.priority}</td>
               <td>{s.estimatedDelivery}</td>
-              <td><span className={"badge " + statusClass(s.status)}>{s.status}</span></td>
+              <td><StatusBadge status={s.status} /></td>
               <td>
                 {onMarkDelivered && s.status !== "Delivered" && (
                   <button className="secondary" onClick={() => onMarkDelivered(s.id)}>Mark delivered</button>

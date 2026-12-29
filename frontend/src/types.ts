@@ -15,3 +15,15 @@ export interface Shipment {
   packages: number;
   weightKg: number;
 }
+
+export interface CarrierSummary {
+  id: number;
+  name: string;
+  code: string;
+  serviceRegion: string;
+  contactEmail: string;
+  onTimeRate: number;
+  isActive: boolean;
+  driverCount: number;
+  shipmentCount: number;
+}
