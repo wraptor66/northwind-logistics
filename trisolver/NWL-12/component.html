@@ -1,0 +1,961 @@
+<style>
+#nwl12-root {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 14px;
+  color: #1a2332;
+  background: #f4f6f9;
+  min-height: 100vh;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+/* Error Notice */
+#nwl12-root #slot_error_notice [role="alert"] {
+  background: #fff1f0;
+  border: 1px solid #ffa39e;
+  border-left: 4px solid #f5222d;
+  border-radius: 6px;
+  color: #a8071a;
+  padding: 10px 16px;
+  margin-bottom: 16px;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+#nwl12-root #slot_error_notice [role="alert"]::before {
+  content: "⚠";
+  font-size: 15px;
+  flex-shrink: 0;
+}
+
+/* Summary Cards */
+#nwl12-root #slot_summary_cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-bottom: 20px;
+}
+#nwl12-root .nwl12-card {
+  background: #fff;
+  border-radius: 10px;
+  padding: 18px 20px;
+  box-shadow: 0 1px 4px rgba(0,0,0,.08);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+#nwl12-root .nwl12-card-label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .6px;
+  color: #6b7a99;
+}
+#nwl12-root .nwl12-card-count {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1;
+}
+#nwl12-root .nwl12-card-accent {
+  display: block;
+  height: 3px;
+  border-radius: 2px;
+  margin-top: 4px;
+}
+#nwl12-root .nwl12-card--awaiting .nwl12-card-count { color: #d46b08; }
+#nwl12-root .nwl12-card--awaiting .nwl12-card-accent { background: #fa8c16; }
+#nwl12-root .nwl12-card--transit .nwl12-card-count { color: #096dd9; }
+#nwl12-root .nwl12-card--transit .nwl12-card-accent { background: #1890ff; }
+#nwl12-root .nwl12-card--delayed .nwl12-card-count { color: #c41d7f; }
+#nwl12-root .nwl12-card--delayed .nwl12-card-accent { background: #eb2f96; }
+#nwl12-root .nwl12-card--delivered .nwl12-card-count { color: #237804; }
+#nwl12-root .nwl12-card--delivered .nwl12-card-accent { background: #52c41a; }
+
+/* Toolbar */
+#nwl12-root .nwl12-toolbar {
+  margin-bottom: 16px;
+}
+#nwl12-root #slot_filters {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+#nwl12-root .nwl12-search,
+#nwl12-root .nwl12-filter-select {
+  border: 1px solid #d0d7e3;
+  border-radius: 6px;
+  padding: 7px 12px;
+  font-size: 13px;
+  color: #1a2332;
+  background: #fff;
+  outline: none;
+  transition: border-color .15s;
+}
+#nwl12-root .nwl12-search {
+  min-width: 220px;
+  flex: 1 1 220px;
+}
+#nwl12-root .nwl12-filter-select { min-width: 160px; }
+#nwl12-root .nwl12-search:focus,
+#nwl12-root .nwl12-filter-select:focus {
+  border-color: #1890ff;
+  box-shadow: 0 0 0 2px rgba(24,144,255,.15);
+}
+
+/* Shipment List */
+#nwl12-root #slot_shipment_list {
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 1px 4px rgba(0,0,0,.08);
+  overflow: hidden;
+}
+#nwl12-root .nwl12-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+#nwl12-root .nwl12-table thead tr {
+  background: #f7f9fc;
+  border-bottom: 2px solid #e8ecf2;
+}
+#nwl12-root .nwl12-table th {
+  padding: 10px 14px;
+  text-align: left;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+  color: #6b7a99;
+  white-space: nowrap;
+}
+#nwl12-root .nwl12-table td {
+  padding: 11px 14px;
+  border-bottom: 1px solid #eef1f6;
+  vertical-align: middle;
+  color: #2c3e5a;
+  font-size: 13px;
+}
+#nwl12-root .nwl12-table tbody tr:last-child td { border-bottom: none; }
+#nwl12-root .nwl12-table tbody tr:hover td { background: #f9fbff; }
+
+#nwl12-root .nwl12-id {
+  font-weight: 600;
+  color: #096dd9;
+  font-size: 12px;
+}
+
+/* Status Badge */
+#nwl12-root .nwl12-badge {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .3px;
+  white-space: nowrap;
+}
+#nwl12-root .nwl12-badge--awaiting {
+  background: #fff7e6;
+  color: #d46b08;
+  border: 1px solid #ffd591;
+}
+#nwl12-root .nwl12-badge--transit {
+  background: #e6f7ff;
+  color: #096dd9;
+  border: 1px solid #91d5ff;
+}
+#nwl12-root .nwl12-badge--delayed {
+  background: #fff0f6;
+  color: #c41d7f;
+  border: 1px solid #ffadd2;
+}
+#nwl12-root .nwl12-badge--delivered {
+  background: #f6ffed;
+  color: #237804;
+  border: 1px solid #b7eb8f;
+}
+
+/* Row controls */
+#nwl12-root .nwl12-status-select {
+  border: 1px solid #d0d7e3;
+  border-radius: 5px;
+  padding: 5px 8px;
+  font-size: 12px;
+  color: #1a2332;
+  background: #fff;
+  cursor: pointer;
+  outline: none;
+  max-width: 150px;
+  transition: border-color .15s;
+}
+#nwl12-root .nwl12-status-select:focus {
+  border-color: #1890ff;
+  box-shadow: 0 0 0 2px rgba(24,144,255,.15);
+}
+#nwl12-root .nwl12-status-select:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+  background: #f5f5f5;
+}
+
+#nwl12-root .nwl12-btn-deliver {
+  background: #1890ff;
+  color: #fff;
+  border: none;
+  border-radius: 5px;
+  padding: 5px 11px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background .15s;
+}
+#nwl12-root .nwl12-btn-deliver:hover:not(:disabled) { background: #096dd9; }
+#nwl12-root .nwl12-btn-deliver:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+#nwl12-root .nwl12-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: nowrap;
+}
+
+/* In-Progress Indicator */
+#nwl12-root #slot_status_modal {
+  margin-top: 14px;
+  min-height: 24px;
+}
+#nwl12-root .nwl12-updating {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #096dd9;
+  background: #e6f7ff;
+  border: 1px solid #91d5ff;
+  border-radius: 6px;
+  padding: 6px 14px;
+}
+#nwl12-root .nwl12-spinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid #91d5ff;
+  border-top-color: #096dd9;
+  border-radius: 50%;
+  animation: nwl12-spin .7s linear infinite;
+  flex-shrink: 0;
+}
+@keyframes nwl12-spin {
+  to { transform: rotate(360deg); }
+}
+
+#nwl12-root .nwl12-empty {
+  text-align: center;
+  padding: 40px 20px;
+  color: #8c9cb8;
+  font-size: 14px;
+}
+
+#nwl12-root .nwl12-priority-high { color: #cf1322; font-weight: 600; }
+#nwl12-root .nwl12-priority-medium { color: #d46b08; }
+#nwl12-root .nwl12-priority-low { color: #237804; }
+
+@media (max-width: 900px) {
+  #nwl12-root #slot_summary_cards { grid-template-columns: repeat(2, 1fr); }
+  #nwl12-root .nwl12-table { display: block; overflow-x: auto; }
+}
+@media (max-width: 520px) {
+  #nwl12-root { padding: 12px; }
+  #nwl12-root #slot_summary_cards { grid-template-columns: 1fr 1fr; gap: 10px; }
+}
+</style>
+<style>
+
+      @keyframes slot-spin {
+        from { transform: rotate(0deg); }
+        to   { transform: rotate(360deg); }
+      }
+    
+</style>
+<div id="nwl12-root">
+  <div id="slot_error_notice"></div>
+  <div id="slot_summary_cards"></div>
+  <div class="nwl12-toolbar">
+    <div id="slot_filters"></div>
+  </div>
+  <div id="slot_shipment_list"></div>
+  <div id="slot_status_modal" aria-live="polite"></div>
+</div>
+<script>
+(function(){
+var pageparams = window.pageparams || {};
+// Safety shim: browser storage can throw in the sandboxed iframe.
+// Provide in-memory no-op stand-ins so generated code never aborts.
+var localStorage, sessionStorage;
+try { localStorage = window.localStorage; localStorage.getItem('_t'); }
+catch(e){ var _m={}; localStorage = { getItem:function(k){return _m[k]||null;}, setItem:function(k,v){_m[k]=String(v);}, removeItem:function(k){delete _m[k];}, clear:function(){_m={};} }; }
+try { sessionStorage = window.sessionStorage; sessionStorage.getItem('_t'); }
+catch(e){ var _s={}; sessionStorage = { getItem:function(k){return _s[k]||null;}, setItem:function(k,v){_s[k]=String(v);}, removeItem:function(k){delete _s[k];}, clear:function(){_s={};} }; }
+// ---- Governed API helper (engine-injected; do not redefine) ----
+var COMPONENT = 'ts_nwl_12_9';
+function api(method, params) {
+  // FS_GEN_TENANT_TABLE_V1: no tenantid is sent; the server decides the tenant.
+  var body = Object.assign({}, params || {});
+  delete body.tenantid; delete body._identity;
+  body.codename = COMPONENT; body.dynamicmethod = method;
+  return fetch('/universal', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body)
+  }).then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
+   .then(function(d){ if(d && d.ok === false) throw new Error(d.error || 'request failed'); if(d && d.error) throw new Error(d.error); return (d && d.rows !== undefined) ? d.rows : d; });
+}
+// FS_GJM_SERVICE_V1: call a workspace service (another codename) by name.
+function service(name, method, params) {
+  var body = Object.assign({}, params || {});
+  delete body.tenantid; delete body._identity;
+  body.codename = String(name); body.dynamicmethod = method;
+  return fetch('/universal', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body)
+  }).then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
+   .then(function(d){ if(d && d.ok === false) throw new Error(d.error || 'request failed'); return (d && d.data !== undefined) ? d.data : d; });
+}
+
+// ── Shared State ──────────────────────────────────────────────────────────────
+const CANONICAL_STATUSES = [
+  'Awaiting Dispatch',
+  'In Transit',
+  'Delayed',
+  'Delivered'
+];
+
+const STATUS_COLORS = {
+  'Awaiting Dispatch': '#6366f1',
+  'In Transit':        '#0ea5e9',
+  'Delayed':           '#f59e0b',
+  'Delivered':         '#22c55e'
+};
+
+const state = {
+  shipments:    [],   // full loaded list (source of truth)
+  searchText:   '',
+  statusFilter: 'All',
+  updatingId:   null, // id of shipment currently being updated
+  errorMessage: null, // string | null
+  isOffline:    false
+};
+
+// ── Helpers ───────────────────────────────────────────────────────────────────
+
+function setStatus(msg) {
+  state.errorMessage = msg;
+  render();
+}
+
+function getFilteredShipments() {
+  return state.shipments.filter(s => {
+    const matchesStatus =
+      state.statusFilter === 'All' || s.status === state.statusFilter;
+
+    const q = (state.searchText || '').trim().toLowerCase();
+    const matchesSearch = !q || [
+      String(s.id || ''),
+      s.origin        || '',
+      s.destination   || '',
+      s.carrier       || '',
+      s.driver        || '',
+      s.priority      || '',
+      s.status        || ''
+    ].some(v => v.toLowerCase().includes(q));
+
+    return matchesStatus && matchesSearch;
+  });
+}
+
+async function updateShipmentStatus(id, newStatus) {
+  if (state.isOffline) return;
+
+  const existing = state.shipments.find(s => String(s.id) === String(id));
+  if (!existing) return;
+  if (existing.status === newStatus) return;      // AC: no-op if same status
+
+  // Disable control for this row
+  state.updatingId   = id;
+  state.errorMessage = null;
+  render();
+
+  try {
+    const updated = await api('Update', { id, status: newStatus });
+
+    // Replace row in state.shipments with API response
+    state.shipments = state.shipments.map(s =>
+      String(s.id) === String(id) ? Object.assign({}, s, updated) : s
+    );
+    state.updatingId   = null;
+    state.errorMessage = null;
+  } catch (err) {
+    state.updatingId   = null;
+    state.errorMessage =
+      `Failed to update status for shipment ${id}. ` +
+      (err && err.message ? err.message : 'Please try again.');
+  }
+
+  render();
+}
+
+// ── Render orchestrator ───────────────────────────────────────────────────────
+function render() {
+  renderErrorNotice();
+  renderSummaryCards();
+  renderFilters();
+  renderShipmentList();
+  renderStatusModal();
+}
+
+// ── Bootstrap ─────────────────────────────────────────────────────────────────
+(async function init() {
+  try {
+    const rows = await api('List');
+    // Detect offline: platform may return sample/offline data flagged somehow.
+    // We store all rows and let the UI decide offline state from a flag if present.
+    state.shipments = Array.isArray(rows) ? rows : [];
+
+    // Some implementations signal offline via a meta property on the first row
+    if (state.shipments.length && state.shipments[0].__offline) {
+      state.isOffline = true;
+    }
+  } catch (e) {
+    state.isOffline    = true;
+    state.errorMessage = 'Could not load shipments. Showing offline data.';
+  }
+  render();
+})();
+
+function renderErrorNotice() {
+  const container = document.querySelector('#slot_error_notice');
+  if (!container) return;
+
+  if (!state.errorMessage) {
+    container.innerHTML = '';
+    return;
+  }
+
+  container.innerHTML = `
+    <div
+      role="alert"
+      style="
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        background: #fef2f2;
+        border: 1px solid #fca5a5;
+        border-left: 4px solid #ef4444;
+        border-radius: 6px;
+        padding: 12px 16px;
+        margin-bottom: 12px;
+        color: #991b1b;
+        font-size: 14px;
+        line-height: 1.5;
+      "
+    >
+      <span style="font-size: 18px; flex-shrink: 0;">⚠️</span>
+      <span>${state.errorMessage.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</span>
+      <button
+        onclick="state.errorMessage = null; render();"
+        style="
+          margin-left: auto;
+          background: none;
+          border: none;
+          cursor: pointer;
+          color: #991b1b;
+          font-size: 18px;
+          line-height: 1;
+          padding: 0 4px;
+          flex-shrink: 0;
+        "
+        aria-label="Dismiss error"
+      >&times;</button>
+    </div>
+  `;
+}
+
+function renderSummaryCards() {
+  const container = document.querySelector('#slot_summary_cards');
+  if (!container) return;
+
+  // Count each canonical status
+  const counts = {};
+  CANONICAL_STATUSES.forEach(s => { counts[s] = 0; });
+  state.shipments.forEach(s => {
+    if (counts.hasOwnProperty(s.status)) {
+      counts[s.status]++;
+    }
+  });
+
+  const total = state.shipments.length;
+
+  container.innerHTML = `
+    <div style="
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding: 16px 0;
+    ">
+      ${CANONICAL_STATUSES.map(status => {
+        const count = counts[status];
+        const color = STATUS_COLORS[status];
+        const pct = total > 0 ? Math.round((count / total) * 100) : 0;
+
+        return `
+          <div style="
+            flex: 1 1 180px;
+            min-width: 160px;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.08), 0 0 0 1px rgba(0,0,0,0.04);
+            padding: 20px 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            border-top: 4px solid ${color};
+            box-sizing: border-box;
+          ">
+            <div style="
+              font-size: 12px;
+              font-weight: 600;
+              text-transform: uppercase;
+              letter-spacing: 0.06em;
+              color: #6b7280;
+            ">${status}</div>
+            <div style="
+              font-size: 36px;
+              font-weight: 700;
+              color: ${color};
+              line-height: 1;
+            ">${count}</div>
+            <div style="
+              font-size: 12px;
+              color: #9ca3af;
+            ">${pct}% of total</div>
+            <div style="
+              height: 4px;
+              background: #f3f4f6;
+              border-radius: 99px;
+              overflow: hidden;
+              margin-top: 4px;
+            ">
+              <div style="
+                height: 100%;
+                width: ${pct}%;
+                background: ${color};
+                border-radius: 99px;
+                transition: width 0.4s ease;
+              "></div>
+            </div>
+          </div>
+        `;
+      }).join('')}
+    </div>
+  `;
+}
+
+function renderFilters() {
+  const target = document.querySelector('#slot_filters');
+  if (!target) return;
+
+  target.innerHTML = `
+    <div style="
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      padding: 14px 16px;
+      background: #1e293b;
+      border-radius: 10px;
+      margin-bottom: 16px;
+    ">
+      <div style="position: relative; flex: 1; min-width: 200px;">
+        <span style="
+          position: absolute;
+          left: 10px;
+          top: 50%;
+          transform: translateY(-50%);
+          color: #94a3b8;
+          font-size: 15px;
+          pointer-events: none;
+        ">🔍</span>
+        <input
+          id="shipment-search"
+          type="text"
+          placeholder="Search by ID, origin, destination, carrier, driver…"
+          value="${(state.searchText || '').replace(/"/g, '&quot;')}"
+          style="
+            width: 100%;
+            box-sizing: border-box;
+            padding: 9px 12px 9px 34px;
+            border-radius: 7px;
+            border: 1px solid #334155;
+            background: #0f172a;
+            color: #f1f5f9;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.2s;
+          "
+        />
+      </div>
+
+      <div style="display: flex; align-items: center; gap: 8px; flex-shrink: 0;">
+        <label for="status-filter" style="
+          color: #94a3b8;
+          font-size: 13px;
+          white-space: nowrap;
+          font-weight: 500;
+        ">Status:</label>
+        <select
+          id="status-filter"
+          style="
+            padding: 9px 32px 9px 12px;
+            border-radius: 7px;
+            border: 1px solid #334155;
+            background: #0f172a;
+            color: #f1f5f9;
+            font-size: 14px;
+            outline: none;
+            cursor: pointer;
+            appearance: none;
+            -webkit-appearance: none;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2212%22 height=%2212%22 viewBox=%220 0 12 12%22><path fill=%22%2394a3b8%22 d=%22M6 8L1 3h10z%22/></svg>');
+            background-repeat: no-repeat;
+            background-position: right 10px center;
+            min-width: 170px;
+          "
+        >
+          <option value="All" ${state.statusFilter === 'All' ? 'selected' : ''}>All Statuses</option>
+          ${CANONICAL_STATUSES.map(s => `
+            <option value="${s}" ${state.statusFilter === s ? 'selected' : ''} style="color: ${STATUS_COLORS[s]}">
+              ${s}
+            </option>
+          `).join('')}
+        </select>
+      </div>
+
+      ${state.searchText || state.statusFilter !== 'All' ? `
+        <button id="clear-filters" style="
+          padding: 9px 14px;
+          border-radius: 7px;
+          border: 1px solid #475569;
+          background: transparent;
+          color: #94a3b8;
+          font-size: 13px;
+          cursor: pointer;
+          white-space: nowrap;
+          transition: background 0.2s, color 0.2s;
+        ">✕ Clear</button>
+      ` : ''}
+    </div>
+  `;
+
+  // Search input handler
+  const searchInput = document.getElementById('shipment-search');
+  if (searchInput) {
+    searchInput.addEventListener('input', (e) => {
+      state.searchText = e.target.value;
+      renderShipmentList();
+    });
+
+    searchInput.addEventListener('focus', (e) => {
+      e.target.style.borderColor = '#6366f1';
+    });
+    searchInput.addEventListener('blur', (e) => {
+      e.target.style.borderColor = '#334155';
+    });
+  }
+
+  // Status dropdown handler
+  const statusSelect = document.getElementById('status-filter');
+  if (statusSelect) {
+    statusSelect.addEventListener('change', (e) => {
+      state.statusFilter = e.target.value;
+      renderShipmentList();
+    });
+  }
+
+  // Clear button handler
+  const clearBtn = document.getElementById('clear-filters');
+  if (clearBtn) {
+    clearBtn.addEventListener('click', () => {
+      state.searchText   = '';
+      state.statusFilter = 'All';
+      render();
+    });
+
+    clearBtn.addEventListener('mouseover', () => {
+      clearBtn.style.background = '#1e293b';
+      clearBtn.style.color = '#f1f5f9';
+    });
+    clearBtn.addEventListener('mouseout', () => {
+      clearBtn.style.background = 'transparent';
+      clearBtn.style.color = '#94a3b8';
+    });
+  }
+}
+
+function renderShipmentList() {
+  const target = document.querySelector('#slot_shipment_list');
+  if (!target) return;
+
+  const filtered = getFilteredShipments();
+
+  if (filtered.length === 0) {
+    target.innerHTML = `
+      <div style="
+        text-align: center;
+        padding: 48px 24px;
+        color: #6b7280;
+        font-family: system-ui, sans-serif;
+        font-size: 15px;
+      ">
+        <div style="font-size: 48px; margin-bottom: 12px;">📦</div>
+        <div>No shipments found matching your criteria.</div>
+      </div>
+    `;
+    return;
+  }
+
+  const rows = filtered.map(s => {
+    const isUpdating = state.updatingId !== null && String(state.updatingId) === String(s.id);
+    const isDisabled = state.isOffline || isUpdating;
+    const statusColor = STATUS_COLORS[s.status] || '#6b7280';
+    const isDelivered = s.status === 'Delivered';
+
+    const statusOptions = CANONICAL_STATUSES.map(st => `
+      <option value="${st}" ${s.status === st ? 'selected' : ''}>${st}</option>
+    `).join('');
+
+    const disabledAttr = isDisabled ? 'disabled' : '';
+    const updatingLabel = isUpdating ? ' (updating…)' : '';
+
+    return `
+      <div data-shipment-id="${s.id}" style="
+        background: #fff;
+        border: 1px solid #e5e7eb;
+        border-radius: 10px;
+        padding: 20px 24px;
+        margin-bottom: 14px;
+        font-family: system-ui, sans-serif;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+        opacity: ${isUpdating ? '0.75' : '1'};
+        transition: opacity 0.2s;
+      ">
+        <div style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 12px; justify-content: space-between;">
+
+          <!-- Left: shipment details -->
+          <div style="flex: 1 1 320px; min-width: 0;">
+            <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px; flex-wrap: wrap;">
+              <span style="font-weight: 700; font-size: 15px; color: #111827;">
+                Shipment #${s.id}
+              </span>
+              <span style="
+                display: inline-flex; align-items: center;
+                padding: 3px 10px;
+                border-radius: 999px;
+                background: ${statusColor}1a;
+                color: ${statusColor};
+                font-size: 12px;
+                font-weight: 600;
+                border: 1px solid ${statusColor}55;
+              ">${s.status || 'Unknown'}</span>
+              ${s.priority ? `<span style="
+                display: inline-flex; align-items: center;
+                padding: 3px 10px;
+                border-radius: 999px;
+                background: #f3f4f6;
+                color: #374151;
+                font-size: 12px;
+                font-weight: 600;
+              ">${s.priority}</span>` : ''}
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 6px 20px;">
+              <div>
+                <span style="font-size: 11px; color: #9ca3af; text-transform: uppercase; letter-spacing: 0.05em;">Origin</span>
+                <div style="font-size: 13px; color: #374151; font-weight: 500;">${s.origin || '—'}</div>
+              </div>
+              <div>
+                <span style="font-size: 11px; color: #9ca3af; text-transform: uppercase; letter-spacing: 0.05em;">Destination</span>
+                <div style="font-size: 13px; color: #374151; font-weight: 500;">${s.destination || '—'}</div>
+              </div>
+              <div>
+                <span style="font-size: 11px; color: #9ca3af; text-transform: uppercase; letter-spacing: 0.05em;">Carrier</span>
+                <div style="font-size: 13px; color: #374151; font-weight: 500;">${s.carrier || '—'}</div>
+              </div>
+              <div>
+                <span style="font-size: 11px; color: #9ca3af; text-transform: uppercase; letter-spacing: 0.05em;">Driver</span>
+                <div style="font-size: 13px; color: #374151; font-weight: 500;">${s.driver || '—'}</div>
+              </div>
+              <div>
+                <span style="font-size: 11px; color: #9ca3af; text-transform: uppercase; letter-spacing: 0.05em;">Est. Delivery</span>
+                <div style="font-size: 13px; color: #374151; font-weight: 500;">${s.estimated_delivery || s.estimatedDelivery || '—'}</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: controls -->
+          <div style="display: flex; flex-direction: column; gap: 10px; align-items: flex-end; min-width: 220px;">
+
+            <div style="width: 100%;">
+              <label style="font-size: 11px; color: #9ca3af; text-transform: uppercase; letter-spacing: 0.05em; display: block; margin-bottom: 4px;">
+                Status${updatingLabel}
+              </label>
+              <select
+                data-id="${s.id}"
+                class="shipment-status-select"
+                aria-label="Status for shipment ${s.id}"
+                ${disabledAttr}
+                style="
+                  width: 100%;
+                  padding: 7px 10px;
+                  border: 1px solid #d1d5db;
+                  border-radius: 6px;
+                  font-size: 13px;
+                  color: #374151;
+                  background: ${isDisabled ? '#f9fafb' : '#fff'};
+                  cursor: ${isDisabled ? 'not-allowed' : 'pointer'};
+                  outline: none;
+                "
+              >
+                ${statusOptions}
+              </select>
+            </div>
+
+            ${!isDelivered ? `
+              <button
+                data-id="${s.id}"
+                class="shipment-deliver-btn"
+                ${disabledAttr}
+                style="
+                  width: 100%;
+                  padding: 8px 16px;
+                  background: ${isDisabled ? '#d1d5db' : '#22c55e'};
+                  color: #fff;
+                  border: none;
+                  border-radius: 6px;
+                  font-size: 13px;
+                  font-weight: 600;
+                  cursor: ${isDisabled ? 'not-allowed' : 'pointer'};
+                  transition: background 0.15s;
+                "
+              >
+                ${isUpdating ? 'Updating…' : '✓ Mark Delivered'}
+              </button>
+            ` : ''}
+
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  target.innerHTML = `
+    <div style="padding: 4px 0;">
+      ${state.isOffline ? `
+        <div style="
+          background: #fef3c7;
+          border: 1px solid #fcd34d;
+          border-radius: 8px;
+          padding: 10px 16px;
+          margin-bottom: 14px;
+          font-family: system-ui, sans-serif;
+          font-size: 13px;
+          color: #92400e;
+          display: flex;
+          align-items: center;
+          gap: 8px;
+        ">
+          <span>⚠️</span>
+          <span>You are offline. Status updates are disabled.</span>
+        </div>
+      ` : ''}
+      ${rows}
+    </div>
+  `;
+
+  // Attach select change listeners
+  target.querySelectorAll('.shipment-status-select').forEach(sel => {
+    sel.addEventListener('change', function() {
+      const id = this.getAttribute('data-id');
+      const newStatus = this.value;
+      updateShipmentStatus(id, newStatus);
+    });
+  });
+
+  // Attach Mark Delivered button listeners
+  target.querySelectorAll('.shipment-deliver-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+      const id = this.getAttribute('data-id');
+      updateShipmentStatus(id, 'Delivered');
+    });
+  });
+}
+
+function renderStatusModal() {
+  const el = document.querySelector('#slot_status_modal');
+  if (!el) return;
+
+  if (state.updatingId === null) {
+    el.innerHTML = '';
+    el.setAttribute('aria-hidden', 'true');
+    return;
+  }
+
+  el.removeAttribute('aria-hidden');
+  el.innerHTML = `
+    <div
+      role="status"
+      aria-live="polite"
+      aria-atomic="true"
+      style="
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 14px;
+        background: #f1f5f9;
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        font-size: 0.875rem;
+        color: #475569;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+      "
+    >
+      <svg
+        width="16"
+        height="16"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="#6366f1"
+        stroke-width="2.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        style="animation: slot-spin 0.8s linear infinite; flex-shrink: 0;"
+        aria-hidden="true"
+      >
+        <circle cx="12" cy="12" r="10" stroke="#e2e8f0" stroke-width="2.5"/>
+        <path d="M12 2a10 10 0 0 1 10 10" stroke="#6366f1" stroke-width="2.5"/>
+      </svg>
+      <span>Updating shipment ${state.updatingId}&hellip;</span>
+    </div>
+    
+  `;
+}
+
+// FS_GJM_SLOT_FIXES_V1: inline onclick handlers need these on window.
+try { if (typeof window['render'] === 'undefined') window['render'] = render; } catch(e){}
+try { if (typeof window['state'] === 'undefined') window['state'] = state; } catch(e){}
+
+if (typeof render === 'function') { try { render(); } catch(e){ console.error(e); } }
+})();
+</script>
