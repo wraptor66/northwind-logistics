@@ -5,12 +5,12 @@ The Northwind Logistics Operations Portal gives dispatchers and operations manag
 ## Tech Stack
 
 - **Frontend (`frontend/`):** React 18, TypeScript, Vite 6, React Router v6, Vitest + React Testing Library, and the Northwind navy/amber CSS design system (`src/styles/theme.css`).
-- **Backend (`backend/`):** ASP.NET Core 8 Web API, Entity Framework Core 8 with **SQLite** (`northwind.db`, auto-created and seeded on startup with zero external database setup), and Swashbuckle Swagger/OpenAPI.
+- **Backend (`backend/`):** ASP.NET Core 10 Web API, Entity Framework Core 10 with **SQLite** (`northwind.db`, auto-created and seeded on startup with zero external database setup), and Swashbuckle Swagger/OpenAPI.
 - **Tests (`tests/` & `frontend/`):** xUnit controller tests against in-memory SQLite (`tests/NorthwindLogistics.Api.Tests/`) and Vitest component tests (`frontend/src/components/ShipmentList.test.tsx`).
 
 ## Prerequisites
 
-- [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0)
+- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0)
 - [Node.js 20+](https://nodejs.org/) and npm
 
 ## Run Locally
