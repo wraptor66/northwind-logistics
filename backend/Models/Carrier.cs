@@ -24,3 +24,7 @@ public sealed record CarrierSummaryDto(
     bool IsActive,
     int DriverCount,
     int ShipmentCount);
+
+public sealed record UpdateContactRequest(string? ContactEmail);
+
+public sealed record UpdateAvailabilityRequest(bool IsActive);

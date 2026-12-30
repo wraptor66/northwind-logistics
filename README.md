@@ -74,6 +74,8 @@ Allowed shipment statuses (`ShipmentStatuses.All`): `Awaiting Dispatch`, `In Tra
 | `PATCH` | `/api/shipments/{id}/status` | Update shipment status (alias for `POST`) |
 | `GET` | `/api/shipments/summary` | Shipment counts overall and by status |
 | `GET` | `/api/carriers` | List carriers with driver and shipment counts |
+| `PATCH` | `/api/carriers/{id}/contact` | Update carrier dispatch contact email |
+| `PATCH` | `/api/carriers/{id}/availability` | Set carrier active/inactive status |
 | `GET` | `/api/exceptions` | List shipment exceptions (optional `resolved=true\|false`) |
 | `GET` | `/health` | API health check |
 | `GET` | `/swagger/v1/swagger.json` | OpenAPI 3.0 specification (Development) |
