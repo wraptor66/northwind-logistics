@@ -1,0 +1,73 @@
+name: Tri-Solver Verification Gates
+
+on:
+  push:
+    branches:
+      - 'trisolver/**'
+  workflow_dispatch:
+    inputs:
+      base_ref:
+        description: 'Base ref for diff'
+        default: 'origin/main'
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout branch with full history
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Tamper check (.github immutable on trisolver/* branches)
+        if: startsWith(github.ref, 'refs/heads/trisolver/')
+        run: |
+          git fetch origin main --depth=50
+          TOUCHED=$(git diff --name-only origin/main...HEAD -- .github/ || true)
+          if [ -n "$TOUCHED" ]; then
+            echo "ERROR: Generated branch modified .github/: $TOUCHED"
+            exit 1
+          fi
+
+      - name: Setup .NET 8 and .NET 10 SDKs
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: |
+            8.0.x
+            10.0.x
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install coverlet and SVG renderer
+        run: |
+          dotnet tool install --global coverlet.console || true
+          echo "$HOME/.dotnet/tools" >> "$GITHUB_PATH"
+          sudo apt-get update -qq && sudo apt-get install -y -qq librsvg2-bin
+
+      - name: Run 3-Gate Verifier
+        id: verify
+        continue-on-error: true
+        run: |
+          BASE="${{ inputs.base_ref || 'origin/main' }}"
+          python3 .github/trisolver/verify.py --repo . --base "$BASE" --out trisolver-verification
+
+      - name: Upload verification artifact
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: trisolver-verification
+          path: trisolver-verification/
+          retention-days: 14
+
+      - name: Enforce hard gates
+        if: steps.verify.outcome != 'success'
+        run: |
+          echo "One or more Tri-Solver verification gates failed."
+          exit 1
