@@ -1,0 +1,10 @@
+{
+  "codename": "shipment_overdue_eta",
+  "title": "Northwind Logistics: Overdue ETA Highlighting & ETA Sorting",
+  "iconClass": "fas fa-cube",
+  "width": 1000,
+  "height": 680,
+  "resizable": true,
+  "draggable": true,
+  "viewportPosition": "center"
+}
