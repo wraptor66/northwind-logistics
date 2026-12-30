@@ -1,0 +1,768 @@
+<style>
+#nwl13-root {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 14px;
+  color: #1a1a2e;
+  background: #f4f6f9;
+  min-height: 100vh;
+  padding: 0 0 32px;
+}
+
+/* Header */
+#nwl13-root #slot_header {
+  background: #0d1b4b;
+  color: #fff;
+  padding: 16px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 2px 6px rgba(0,0,0,.25);
+}
+
+#nwl13-root #slot_header h1 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: .3px;
+}
+
+#nwl13-root #slot_header .refresh-btn {
+  background: #2563eb;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 16px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: background .15s;
+}
+
+#nwl13-root #slot_header .refresh-btn:hover { background: #1d4ed8; }
+#nwl13-root #slot_header .refresh-btn:active { background: #1e40af; }
+
+#nwl13-root #slot_header .last-refreshed {
+  font-size: 11px;
+  color: #93c5fd;
+  margin-top: 2px;
+}
+
+/* Controls */
+#nwl13-root #slot_controls {
+  background: #fff;
+  border-bottom: 1px solid #e2e8f0;
+  padding: 14px 24px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+#nwl13-root #slot_controls label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+}
+
+#nwl13-root #slot_controls input[type="text"],
+#nwl13-root #slot_controls select {
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  padding: 7px 10px;
+  font-size: 13px;
+  color: #1e293b;
+  background: #f8fafc;
+  outline: none;
+  transition: border-color .15s, box-shadow .15s;
+  min-width: 160px;
+}
+
+#nwl13-root #slot_controls input[type="text"]:focus,
+#nwl13-root #slot_controls select:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37,99,235,.12);
+  background: #fff;
+}
+
+#nwl13-root #slot_controls .search-input { min-width: 220px; }
+
+/* Overdue Banner */
+#nwl13-root #slot_overdue_banner {
+  margin: 16px 24px 0;
+}
+
+#nwl13-root .overdue-banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #fff7ed;
+  border: 1px solid #fb923c;
+  border-left: 4px solid #ea580c;
+  border-radius: 8px;
+  padding: 12px 16px;
+  color: #9a3412;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+#nwl13-root .overdue-banner .banner-icon {
+  font-size: 18px;
+  line-height: 1;
+}
+
+#nwl13-root .overdue-banner .banner-count {
+  font-size: 22px;
+  font-weight: 700;
+  color: #ea580c;
+}
+
+#nwl13-root .overdue-banner-none {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #f0fdf4;
+  border: 1px solid #86efac;
+  border-left: 4px solid #16a34a;
+  border-radius: 8px;
+  padding: 12px 16px;
+  color: #15803d;
+  font-weight: 500;
+  font-size: 13px;
+}
+
+/* Table */
+#nwl13-root #slot_table {
+  margin: 16px 24px 0;
+}
+
+#nwl13-root .table-wrapper {
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 1px 4px rgba(0,0,0,.08);
+  overflow: hidden;
+  overflow-x: auto;
+}
+
+#nwl13-root table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 680px;
+}
+
+#nwl13-root thead {
+  background: #1e3a8a;
+  color: #fff;
+}
+
+#nwl13-root thead th {
+  padding: 11px 14px;
+  text-align: left;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .5px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  user-select: none;
+}
+
+#nwl13-root thead th.eta-col {
+  cursor: default;
+}
+
+#nwl13-root thead th .sort-indicator {
+  display: inline-block;
+  margin-left: 5px;
+  font-size: 11px;
+  opacity: .75;
+}
+
+#nwl13-root tbody tr {
+  border-bottom: 1px solid #f1f5f9;
+  transition: background .1s;
+}
+
+#nwl13-root tbody tr:last-child { border-bottom: none; }
+#nwl13-root tbody tr:hover { background: #f8fafc; }
+
+#nwl13-root tbody td {
+  padding: 11px 14px;
+  vertical-align: middle;
+  font-size: 13px;
+  color: #334155;
+}
+
+#nwl13-root .shipment-id {
+  font-weight: 600;
+  color: #1e40af;
+  font-family: "Courier New", monospace;
+  font-size: 12px;
+}
+
+/* Status badges */
+#nwl13-root .status-badge {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .3px;
+  text-transform: uppercase;
+}
+
+#nwl13-root .status-Active { background: #dbeafe; color: #1d4ed8; }
+#nwl13-root .status-Delayed { background: #fef3c7; color: #b45309; }
+#nwl13-root .status-Delivered { background: #dcfce7; color: #15803d; }
+
+/* ETA cell */
+#nwl13-root .eta-cell { white-space: nowrap; }
+
+#nwl13-root .eta-cell.overdue-row {
+  background: #fff1f2;
+}
+
+#nwl13-root tr.overdue-row > td { background: #fff8f8; }
+#nwl13-root tr.overdue-row > td.eta-cell { background: #fff1f2; }
+
+#nwl13-root .overdue-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: #dc2626;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .4px;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: 4px;
+  margin-left: 6px;
+  vertical-align: middle;
+}
+
+#nwl13-root .eta-date { vertical-align: middle; }
+
+/* Empty / loading */
+#nwl13-root .empty-row td {
+  text-align: center;
+  padding: 32px;
+  color: #94a3b8;
+  font-style: italic;
+}
+
+#nwl13-root .table-footer {
+  padding: 10px 14px;
+  font-size: 12px;
+  color: #64748b;
+  border-top: 1px solid #f1f5f9;
+  background: #f8fafc;
+}
+
+@media (max-width: 600px) {
+  #nwl13-root #slot_header { padding: 12px 14px; }
+  #nwl13-root #slot_controls { padding: 12px 14px; }
+  #nwl13-root #slot_overdue_banner,
+  #nwl13-root #slot_table { margin-left: 14px; margin-right: 14px; }
+}
+</style>
+<style>
+
+      #slot_table table { border-collapse: collapse; width: 100%; font-family: system-ui, sans-serif; font-size: 0.9rem; }
+      #slot_table th { background: #1e3a5f; color: #fff; padding: 11px 14px; text-align: left; font-weight: 600; font-size: 0.82rem; letter-spacing: 0.04em; }
+      #slot_table th.sortable-eta { cursor: pointer; user-select: none; }
+      #slot_table th.sortable-eta:hover { background: #274e7a; }
+      #slot_table tr:hover td { background: #f0f9ff; }
+      #slot_table .overdue-cell { }
+    
+</style>
+<div id="nwl13-root">
+  <div id="slot_header"></div>
+  <div id="slot_controls"></div>
+  <div id="slot_overdue_banner"></div>
+  <div id="slot_table"></div>
+</div>
+<script>
+(function(){
+var pageparams = window.pageparams || {};
+// Safety shim: browser storage can throw in the sandboxed iframe.
+// Provide in-memory no-op stand-ins so generated code never aborts.
+var localStorage, sessionStorage;
+try { localStorage = window.localStorage; localStorage.getItem('_t'); }
+catch(e){ var _m={}; localStorage = { getItem:function(k){return _m[k]||null;}, setItem:function(k,v){_m[k]=String(v);}, removeItem:function(k){delete _m[k];}, clear:function(){_m={};} }; }
+try { sessionStorage = window.sessionStorage; sessionStorage.getItem('_t'); }
+catch(e){ var _s={}; sessionStorage = { getItem:function(k){return _s[k]||null;}, setItem:function(k,v){_s[k]=String(v);}, removeItem:function(k){delete _s[k];}, clear:function(){_s={};} }; }
+// ---- Governed API helper (engine-injected; do not redefine) ----
+var COMPONENT = 'ts_nwl_13_11';
+function api(method, params) {
+  // FS_GEN_TENANT_TABLE_V1: no tenantid is sent; the server decides the tenant.
+  var body = Object.assign({}, params || {});
+  delete body.tenantid; delete body._identity;
+  body.codename = COMPONENT; body.dynamicmethod = method;
+  return fetch('/universal', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body)
+  }).then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
+   .then(function(d){ if(d && d.ok === false) throw new Error(d.error || 'request failed'); if(d && d.error) throw new Error(d.error); return (d && d.rows !== undefined) ? d.rows : d; });
+}
+// FS_GJM_SERVICE_V1: call a workspace service (another codename) by name.
+function service(name, method, params) {
+  var body = Object.assign({}, params || {});
+  delete body.tenantid; delete body._identity;
+  body.codename = String(name); body.dynamicmethod = method;
+  return fetch('/universal', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body)
+  }).then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
+   .then(function(d){ if(d && d.ok === false) throw new Error(d.error || 'request failed'); return (d && d.data !== undefined) ? d.data : d; });
+}
+
+// ── Shared State ──────────────────────────────────────────────────────────────
+const state = {
+  shipments: [],
+  searchText: '',
+  statusFilter: '',
+  etaSort: '',
+  lastRefreshed: null,
+};
+
+// ── Offline Sample Data ───────────────────────────────────────────────────────
+const OFFLINE_SAMPLE = [
+  {
+    shipmentId: 'NWL-1001',
+    origin: 'Seattle',
+    destination: 'Portland',
+    carrier: 'Pacific Freight',
+    status: 'Active',
+    estimatedDelivery: (() => {
+      const d = new Date(); d.setDate(d.getDate() + 2);
+      return d.toISOString().slice(0, 10);
+    })(),
+  },
+  {
+    shipmentId: 'NWL-1002',
+    origin: 'Dallas',
+    destination: 'Chicago',
+    carrier: 'Central Haul',
+    status: 'Delayed',
+    estimatedDelivery: (() => {
+      const d = new Date(); d.setDate(d.getDate() - 1);
+      return d.toISOString().slice(0, 10);
+    })(),
+  },
+  {
+    shipmentId: 'NWL-1003',
+    origin: 'Miami',
+    destination: 'Atlanta',
+    carrier: 'Fabrikam Foods',
+    status: 'Delivered',
+    estimatedDelivery: (() => {
+      const d = new Date(); d.setDate(d.getDate() - 3);
+      return d.toISOString().slice(0, 10);
+    })(),
+  },
+  {
+    shipmentId: 'NWL-1004',
+    origin: 'Boston',
+    destination: 'New York',
+    carrier: 'East Coast Express',
+    status: 'Active',
+    estimatedDelivery: (() => {
+      const d = new Date(); d.setDate(d.getDate() - 2);
+      return d.toISOString().slice(0, 10);
+    })(),
+  },
+  {
+    shipmentId: 'NWL-1005',
+    origin: 'Denver',
+    destination: 'Las Vegas',
+    carrier: 'Mountain Movers',
+    status: 'Active',
+    estimatedDelivery: (() => {
+      const d = new Date(); d.setDate(d.getDate() + 5);
+      return d.toISOString().slice(0, 10);
+    })(),
+  },
+];
+
+// ── Helpers ───────────────────────────────────────────────────────────────────
+
+/**
+ * Returns today's date string as yyyy-MM-dd (calendar date, no time-zone shift).
+ */
+function todayString() {
+  const now = new Date();
+  const yyyy = now.getFullYear();
+  const mm = String(now.getMonth() + 1).padStart(2, '0');
+  const dd = String(now.getDate()).padStart(2, '0');
+  return `${yyyy}-${mm}-${dd}`;
+}
+
+/**
+ * Returns true when a shipment should be highlighted as overdue:
+ * - estimatedDelivery (yyyy-MM-dd) is strictly before today
+ * - status is not 'Delivered'
+ */
+function isOverdue(shipment) {
+  if (!shipment.estimatedDelivery) return false;
+  if (shipment.status === 'Delivered') return false;
+  return shipment.estimatedDelivery < todayString();
+}
+
+/**
+ * Counts overdue shipments across the full loaded list.
+ */
+function countOverdue(shipments) {
+  return shipments.filter(isOverdue).length;
+}
+
+/**
+ * Derives the filtered + sorted view used by renderTable.
+ */
+function getFilteredSorted() {
+  let rows = state.shipments.slice();
+
+  // 1. Text search
+  if (state.searchText) {
+    const q = state.searchText.toLowerCase();
+    rows = rows.filter(s =>
+      [s.shipmentId, s.origin, s.destination, s.carrier, s.status]
+        .some(f => f && f.toLowerCase().includes(q))
+    );
+  }
+
+  // 2. Status filter
+  if (state.statusFilter) {
+    rows = rows.filter(s => s.status === state.statusFilter);
+  }
+
+  // 3. ETA sort
+  if (state.etaSort === 'asc') {
+    rows.sort((a, b) => {
+      const da = a.estimatedDelivery || '';
+      const db = b.estimatedDelivery || '';
+      return da < db ? -1 : da > db ? 1 : 0;
+    });
+  } else if (state.etaSort === 'desc') {
+    rows.sort((a, b) => {
+      const da = a.estimatedDelivery || '';
+      const db = b.estimatedDelivery || '';
+      return da > db ? -1 : da < db ? 1 : 0;
+    });
+  }
+
+  return rows;
+}
+
+/**
+ * Formats a yyyy-MM-dd string for display (e.g. "2025-07-10" → "Jul 10, 2025").
+ */
+function formatDate(dateStr) {
+  if (!dateStr) return '—';
+  // Parse as local date to avoid UTC offset shifting the display date
+  const [yyyy, mm, dd] = dateStr.split('-').map(Number);
+  const d = new Date(yyyy, mm - 1, dd);
+  return d.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+}
+
+// ── Render orchestrator ───────────────────────────────────────────────────────
+function render() {
+  renderHeader();
+  renderControls();
+  renderOverdueBanner();
+  renderTable();
+}
+
+// ── Data loading ──────────────────────────────────────────────────────────────
+async function loadShipments() {
+  try {
+    const rows = await api('List', {});
+    // api('List') resolves to the array directly
+    state.shipments = Array.isArray(rows) ? rows : OFFLINE_SAMPLE;
+  } catch (e) {
+    state.shipments = OFFLINE_SAMPLE;
+  }
+  state.lastRefreshed = new Date();
+}
+
+// ── Init ──────────────────────────────────────────────────────────────────────
+(async function init() {
+  await loadShipments();
+  render();
+})();
+
+async function renderHeader() {
+  const target = document.querySelector('#slot_header');
+  if (!target) return;
+
+  const lastRefreshedText = state.lastRefreshed
+    ? `Last refreshed: ${state.lastRefreshed.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit' })}`
+    : 'Not yet refreshed';
+
+  target.innerHTML = `
+    <div style="
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 24px;
+      background: #1a2b4a;
+      color: #ffffff;
+      border-bottom: 3px solid #2e7d32;
+    ">
+      <div>
+        <h1 style="
+          margin: 0;
+          font-size: 1.75rem;
+          font-weight: 700;
+          letter-spacing: 0.5px;
+        ">Shipment Overview</h1>
+        <span style="
+          font-size: 0.8rem;
+          color: #90caf9;
+          margin-top: 4px;
+          display: block;
+        ">${lastRefreshedText}</span>
+      </div>
+      <button id="refresh-btn" style="
+        background: #2e7d32;
+        color: #ffffff;
+        border: none;
+        border-radius: 6px;
+        padding: 10px 20px;
+        font-size: 0.95rem;
+        font-weight: 600;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        transition: background 0.2s;
+      ">
+        &#x21bb; Refresh
+      </button>
+    </div>
+  `;
+
+  const refreshBtn = document.querySelector('#refresh-btn');
+  if (refreshBtn) {
+    refreshBtn.addEventListener('mouseenter', () => {
+      refreshBtn.style.background = '#1b5e20';
+    });
+    refreshBtn.addEventListener('mouseleave', () => {
+      refreshBtn.style.background = '#2e7d32';
+    });
+    refreshBtn.addEventListener('click', async () => {
+      refreshBtn.disabled = true;
+      refreshBtn.textContent = 'Refreshing...';
+      await loadShipments();
+      render();
+    });
+  }
+}
+
+function renderControls() {
+  const target = document.querySelector('#slot_controls');
+  if (!target) return;
+
+  target.innerHTML = `
+    <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:12px 0;">
+      <div style="display:flex;align-items:center;gap:6px;flex:1;min-width:200px;">
+        <label for="ctrl_search" style="font-weight:600;white-space:nowrap;font-size:14px;">Search:</label>
+        <input
+          id="ctrl_search"
+          type="text"
+          placeholder="ID, origin, destination, carrier, status…"
+          value="${(state.searchText || '').replace(/"/g, '&quot;')}"
+          style="flex:1;padding:7px 10px;border:1px solid #ccc;border-radius:5px;font-size:14px;outline:none;"
+        />
+      </div>
+
+      <div style="display:flex;align-items:center;gap:6px;">
+        <label for="ctrl_status" style="font-weight:600;white-space:nowrap;font-size:14px;">Status:</label>
+        <select id="ctrl_status" style="padding:7px 10px;border:1px solid #ccc;border-radius:5px;font-size:14px;background:#fff;cursor:pointer;">
+          <option value=""    ${state.statusFilter === ''          ? 'selected' : ''}>All</option>
+          <option value="Active"    ${state.statusFilter === 'Active'    ? 'selected' : ''}>Active</option>
+          <option value="Delayed"   ${state.statusFilter === 'Delayed'   ? 'selected' : ''}>Delayed</option>
+          <option value="Delivered" ${state.statusFilter === 'Delivered' ? 'selected' : ''}>Delivered</option>
+        </select>
+      </div>
+
+      <div style="display:flex;align-items:center;gap:6px;">
+        <label for="ctrl_eta" style="font-weight:600;white-space:nowrap;font-size:14px;">ETA Sort:</label>
+        <select id="ctrl_eta" style="padding:7px 10px;border:1px solid #ccc;border-radius:5px;font-size:14px;background:#fff;cursor:pointer;">
+          <option value=""    ${state.etaSort === ''     ? 'selected' : ''}>Default</option>
+          <option value="asc" ${state.etaSort === 'asc'  ? 'selected' : ''}>Earliest First</option>
+          <option value="desc"${state.etaSort === 'desc' ? 'selected' : ''}>Latest First</option>
+        </select>
+      </div>
+    </div>
+  `;
+
+  // Search input handler
+  const searchInput = target.querySelector('#ctrl_search');
+  searchInput.addEventListener('input', (e) => {
+    state.searchText = e.target.value;
+    renderOverdueBanner();
+    renderTable();
+  });
+
+  // Status filter handler
+  const statusSelect = target.querySelector('#ctrl_status');
+  statusSelect.addEventListener('change', (e) => {
+    state.statusFilter = e.target.value;
+    renderOverdueBanner();
+    renderTable();
+  });
+
+  // ETA sort handler
+  const etaSelect = target.querySelector('#ctrl_eta');
+  etaSelect.addEventListener('change', (e) => {
+    state.etaSort = e.target.value;
+    renderOverdueBanner();
+    renderTable();
+  });
+}
+
+function renderOverdueBanner() {
+  const target = document.querySelector('#slot_overdue_banner');
+  if (!target) return;
+
+  const count = countOverdue(state.shipments);
+
+  if (count === 0) {
+    target.innerHTML = `
+      <div style="
+        background-color: #d4edda;
+        border: 1px solid #c3e6cb;
+        color: #155724;
+        padding: 10px 16px;
+        border-radius: 6px;
+        font-size: 14px;
+        font-weight: 500;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      ">
+        <span>✅</span>
+        <span>No overdue shipments</span>
+      </div>
+    `;
+  } else {
+    target.innerHTML = `
+      <div style="
+        background-color: #f8d7da;
+        border: 1px solid #f5c6cb;
+        color: #721c24;
+        padding: 10px 16px;
+        border-radius: 6px;
+        font-size: 14px;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      ">
+        <span>⚠️</span>
+        <span>${count} shipment${count !== 1 ? 's' : ''} overdue</span>
+      </div>
+    `;
+  }
+}
+
+function renderTable() {
+  const rows = getFilteredSorted();
+
+  const ariaSortValue =
+    state.etaSort === 'asc' ? 'ascending' :
+    state.etaSort === 'desc' ? 'descending' :
+    'none';
+
+  const statusColors = {
+    'Active': 'background:#d1fae5;color:#065f46;',
+    'Delayed': 'background:#fee2e2;color:#991b1b;',
+    'Delivered': 'background:#e0e7ff;color:#3730a3;',
+  };
+
+  const rowsHtml = rows.map(s => {
+    const overdue = isOverdue(s);
+    const etaCellClass = overdue ? 'overdue-cell' : '';
+    const statusStyle = statusColors[s.status] || 'background:#f3f4f6;color:#374151;';
+
+    const badge = overdue
+      ? `<span style="
+          display:inline-block;
+          margin-left:8px;
+          padding:1px 7px;
+          border-radius:9999px;
+          font-size:0.72rem;
+          font-weight:700;
+          background:#fef08a;
+          color:#854d0e;
+          border:1px solid #ca8a04;
+          vertical-align:middle;
+        ">Overdue</span>`
+      : '';
+
+    return `
+      <tr style="${overdue ? 'background:#fffbeb;' : ''}">
+        <td style="padding:10px 14px;border-bottom:1px solid #e5e7eb;font-weight:600;color:#1e3a5f;">${s.shipmentId || '—'}</td>
+        <td style="padding:10px 14px;border-bottom:1px solid #e5e7eb;">${s.origin || '—'}</td>
+        <td style="padding:10px 14px;border-bottom:1px solid #e5e7eb;">${s.destination || '—'}</td>
+        <td style="padding:10px 14px;border-bottom:1px solid #e5e7eb;">${s.carrier || '—'}</td>
+        <td style="padding:10px 14px;border-bottom:1px solid #e5e7eb;">
+          <span style="
+            display:inline-block;
+            padding:2px 10px;
+            border-radius:9999px;
+            font-size:0.78rem;
+            font-weight:600;
+            ${statusStyle}
+          ">${s.status || '—'}</span>
+        </td>
+        <td class="${etaCellClass}" style="padding:10px 14px;border-bottom:1px solid #e5e7eb;${overdue ? 'color:#92400e;font-weight:600;' : ''}">
+          ${formatDate(s.estimatedDelivery)}${badge}
+        </td>
+      </tr>
+    `;
+  }).join('');
+
+  const emptyRow = rows.length === 0
+    ? `<tr><td colspan="6" style="padding:24px;text-align:center;color:#6b7280;font-style:italic;">No shipments match the current filters.</td></tr>`
+    : '';
+
+  document.querySelector('#slot_table').innerHTML = `
+    
+    <div style="overflow-x:auto;border-radius:8px;box-shadow:0 1px 4px rgba(0,0,0,0.10);border:1px solid #e5e7eb;">
+      <table>
+        <thead>
+          <tr>
+            <th>Shipment ID</th>
+            <th>Origin</th>
+            <th>Destination</th>
+            <th>Carrier</th>
+            <th>Status</th>
+            <th class="sortable-eta" aria-sort="${ariaSortValue}">
+              ETA
+              <span style="margin-left:5px;opacity:0.75;">
+                ${ariaSortValue === 'ascending' ? '▲' : ariaSortValue === 'descending' ? '▼' : '⇅'}
+              </span>
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          ${rowsHtml}
+          ${emptyRow}
+        </tbody>
+      </table>
+    </div>
+  `;
+}
+
+
+if (typeof render === 'function') { try { render(); } catch(e){ console.error(e); } }
+})();
+</script>
