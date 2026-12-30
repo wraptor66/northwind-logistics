@@ -1,0 +1,1062 @@
+<style>
+#nwl-new-shipment-root {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 14px;
+  color: #1a1a2e;
+  background: #f4f6fb;
+  min-height: 100vh;
+  padding: 24px 16px 48px;
+  box-sizing: border-box;
+}
+
+#nwl-new-shipment-root *,
+#nwl-new-shipment-root *::before,
+#nwl-new-shipment-root *::after {
+  box-sizing: border-box;
+}
+
+/* Layout container shared across slots */
+#nwl-new-shipment-root .nwl-card {
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 2px 12px rgba(0,0,0,.08);
+  padding: 28px 24px;
+  max-width: 640px;
+  margin: 0 auto 20px;
+}
+
+/* ── Header slot ── */
+#slot_header {
+  max-width: 640px;
+  margin: 0 auto 4px;
+}
+
+#nwl-new-shipment-root .nwl-page-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: #0d1b4b;
+  margin: 0 0 4px;
+  letter-spacing: -.3px;
+}
+
+#nwl-new-shipment-root .nwl-page-subtitle {
+  font-size: 13px;
+  color: #6b7280;
+  margin: 0 0 20px;
+}
+
+/* ── Section headings ── */
+#nwl-new-shipment-root .nwl-section-heading {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .6px;
+  color: #6b7280;
+  margin: 0 0 14px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid #e9ecf3;
+}
+
+/* ── Form grid ── */
+#nwl-new-shipment-root .nwl-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px 20px;
+}
+
+#nwl-new-shipment-root .nwl-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+#nwl-new-shipment-root .nwl-field--full {
+  grid-column: 1 / -1;
+}
+
+#nwl-new-shipment-root .nwl-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #374151;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+#nwl-new-shipment-root .nwl-required {
+  color: #dc2626;
+  font-size: 13px;
+  line-height: 1;
+}
+
+#nwl-new-shipment-root .nwl-input,
+#nwl-new-shipment-root .nwl-select {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1.5px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 14px;
+  color: #111827;
+  background: #fff;
+  transition: border-color .15s, box-shadow .15s;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+#nwl-new-shipment-root .nwl-select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%236b7280' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  padding-right: 28px;
+  cursor: pointer;
+}
+
+#nwl-new-shipment-root .nwl-input:focus,
+#nwl-new-shipment-root .nwl-select:focus {
+  outline: none;
+  border-color: #3b5bdb;
+  box-shadow: 0 0 0 3px rgba(59,91,219,.15);
+}
+
+#nwl-new-shipment-root .nwl-input--error,
+#nwl-new-shipment-root .nwl-select--error {
+  border-color: #dc2626;
+  background-color: #fff8f8;
+}
+
+#nwl-new-shipment-root .nwl-input--error:focus,
+#nwl-new-shipment-root .nwl-select--error:focus {
+  box-shadow: 0 0 0 3px rgba(220,38,38,.15);
+}
+
+#nwl-new-shipment-root .nwl-error-text {
+  font-size: 11.5px;
+  color: #dc2626;
+  font-weight: 500;
+  margin-top: 1px;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+#nwl-new-shipment-root .nwl-hint {
+  font-size: 11px;
+  color: #9ca3af;
+  margin-top: 1px;
+}
+
+/* ── Carrier loading state ── */
+#nwl-new-shipment-root .nwl-loading-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #6b7280;
+  font-size: 13px;
+  padding: 6px 0;
+}
+
+#nwl-new-shipment-root .nwl-spinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid #d1d5db;
+  border-top-color: #3b5bdb;
+  border-radius: 50%;
+  animation: nwl-spin .7s linear infinite;
+  flex-shrink: 0;
+}
+
+@keyframes nwl-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ── Priority badge colours in select ── */
+#nwl-new-shipment-root .nwl-priority-normal { color: #374151; }
+#nwl-new-shipment-root .nwl-priority-high    { color: #d97706; }
+#nwl-new-shipment-root .nwl-priority-critical{ color: #dc2626; }
+
+/* ── Form actions slot ── */
+#slot_form_actions {
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+#nwl-new-shipment-root .nwl-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+  padding: 20px 24px;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 2px 12px rgba(0,0,0,.08);
+}
+
+#nwl-new-shipment-root .nwl-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 20px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: background .15s, opacity .15s, box-shadow .15s;
+  line-height: 1;
+}
+
+#nwl-new-shipment-root .nwl-btn--primary {
+  background: #3b5bdb;
+  color: #fff;
+}
+
+#nwl-new-shipment-root .nwl-btn--primary:hover:not(:disabled) {
+  background: #2f4ac0;
+  box-shadow: 0 2px 8px rgba(59,91,219,.35);
+}
+
+#nwl-new-shipment-root .nwl-btn--primary:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+}
+
+#nwl-new-shipment-root .nwl-btn--secondary {
+  background: #f3f4f6;
+  color: #374151;
+  border: 1.5px solid #d1d5db;
+}
+
+#nwl-new-shipment-root .nwl-btn--secondary:hover {
+  background: #e5e7eb;
+}
+
+#nwl-new-shipment-root .nwl-btn-spinner {
+  width: 13px;
+  height: 13px;
+  border: 2px solid rgba(255,255,255,.4);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: nwl-spin .7s linear infinite;
+}
+
+/* ── Feedback slot ── */
+#slot_feedback {
+  max-width: 640px;
+  margin: 0 auto 16px;
+}
+
+#nwl-new-shipment-root .nwl-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 16px;
+  border-radius: 8px;
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+#nwl-new-shipment-root .nwl-banner--success {
+  background: #f0fdf4;
+  border: 1.5px solid #86efac;
+  color: #15803d;
+}
+
+#nwl-new-shipment-root .nwl-banner--error {
+  background: #fff1f2;
+  border: 1.5px solid #fca5a5;
+  color: #b91c1c;
+}
+
+#nwl-new-shipment-root .nwl-banner-icon {
+  font-size: 16px;
+  line-height: 1;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+#nwl-new-shipment-root .nwl-banner-body {
+  flex: 1;
+}
+
+#nwl-new-shipment-root .nwl-banner-dismiss {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+  line-height: 1;
+  color: inherit;
+  opacity: .6;
+  padding: 0;
+  flex-shrink: 0;
+}
+
+#nwl-new-shipment-root .nwl-banner-dismiss:hover {
+  opacity: 1;
+}
+
+/* ── Responsive ── */
+@media (max-width: 480px) {
+  #nwl-new-shipment-root {
+    padding: 16px 10px 40px;
+  }
+
+  #nwl-new-shipment-root .nwl-card {
+    padding: 20px 14px;
+  }
+
+  #nwl-new-shipment-root .nwl-grid {
+    grid-template-columns: 1fr;
+  }
+
+  #nwl-new-shipment-root .nwl-field--full {
+    grid-column: 1;
+  }
+
+  #nwl-new-shipment-root .nwl-actions {
+    flex-direction: column-reverse;
+    padding: 16px 14px;
+  }
+
+  #nwl-new-shipment-root .nwl-btn {
+    justify-content: center;
+    width: 100%;
+  }
+}
+</style>
+<style>
+
+      @keyframes spin {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+      }
+      #btn_save_shipment:not(:disabled):hover {
+        background-color: #1648c0 !important;
+      }
+      #btn_cancel_shipment:not(:disabled):hover {
+        background-color: #e5e7eb !important;
+      }
+    
+</style>
+<div id="nwl-new-shipment-root">
+  <div id="slot_header"></div>
+  <div id="slot_carrier_priority"></div>
+  <div id="slot_logistics_fields"></div>
+  <div id="slot_form_actions"></div>
+  <div id="slot_feedback"></div>
+</div>
+<script>
+(function(){
+var pageparams = window.pageparams || {};
+// Safety shim: browser storage can throw in the sandboxed iframe.
+// Provide in-memory no-op stand-ins so generated code never aborts.
+var localStorage, sessionStorage;
+try { localStorage = window.localStorage; localStorage.getItem('_t'); }
+catch(e){ var _m={}; localStorage = { getItem:function(k){return _m[k]||null;}, setItem:function(k,v){_m[k]=String(v);}, removeItem:function(k){delete _m[k];}, clear:function(){_m={};} }; }
+try { sessionStorage = window.sessionStorage; sessionStorage.getItem('_t'); }
+catch(e){ var _s={}; sessionStorage = { getItem:function(k){return _s[k]||null;}, setItem:function(k,v){_s[k]=String(v);}, removeItem:function(k){delete _s[k];}, clear:function(){_s={};} }; }
+// ---- Governed API helper (engine-injected; do not redefine) ----
+var COMPONENT = 'ts_nwl_17_12';
+function api(method, params) {
+  // FS_GEN_TENANT_TABLE_V1: no tenantid is sent; the server decides the tenant.
+  var body = Object.assign({}, params || {});
+  delete body.tenantid; delete body._identity;
+  body.codename = COMPONENT; body.dynamicmethod = method;
+  return fetch('/universal', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body)
+  }).then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
+   .then(function(d){ if(d && d.ok === false) throw new Error(d.error || 'request failed'); if(d && d.error) throw new Error(d.error); return (d && d.rows !== undefined) ? d.rows : d; });
+}
+// FS_GJM_SERVICE_V1: call a workspace service (another codename) by name.
+function service(name, method, params) {
+  var body = Object.assign({}, params || {});
+  delete body.tenantid; delete body._identity;
+  body.codename = String(name); body.dynamicmethod = method;
+  return fetch('/universal', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body)
+  }).then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
+   .then(function(d){ if(d && d.ok === false) throw new Error(d.error || 'request failed'); return (d && d.data !== undefined) ? d.data : d; });
+}
+
+// ── Shared State ──────────────────────────────────────────────────────────────
+const state = {
+  rows: [],
+  carriers: [],
+  loadingCarriers: true,
+  submitting: false,
+  successMessage: '',
+  globalError: '',
+  form: {
+    shipment_id: '',
+    customer: '',
+    origin: '',
+    destination: '',
+    carrier: '',
+    priority: 'Normal',
+    estimated_delivery_date: '',
+    packages: '',
+    weight_kg: '',
+  },
+  errors: {},
+};
+
+// ── Helpers ───────────────────────────────────────────────────────────────────
+function todayISO() {
+  return new Date().toISOString().split('T')[0];
+}
+
+function clearFeedback() {
+  state.successMessage = '';
+  state.globalError = '';
+}
+
+function setGlobalError(msg) {
+  state.globalError = msg;
+  state.successMessage = '';
+}
+
+function setSuccess(msg) {
+  state.successMessage = msg;
+  state.globalError = '';
+}
+
+function resetForm() {
+  state.form = {
+    shipment_id: '',
+    customer: '',
+    origin: '',
+    destination: '',
+    carrier: '',
+    priority: 'Normal',
+    estimated_delivery_date: '',
+    packages: '',
+    weight_kg: '',
+  };
+  state.errors = {};
+}
+
+// ── Client-side Validation ────────────────────────────────────────────────────
+function validate() {
+  const f = state.form;
+  const errs = {};
+
+  // shipment_id
+  if (!f.shipment_id.trim()) {
+    errs.shipment_id = 'Shipment ID is required.';
+  } else if (f.shipment_id.trim().length > 32) {
+    errs.shipment_id = 'Shipment ID must be 32 characters or fewer.';
+  }
+
+  // customer
+  if (!f.customer.trim()) {
+    errs.customer = 'Customer is required.';
+  } else if (f.customer.trim().length > 140) {
+    errs.customer = 'Customer must be 140 characters or fewer.';
+  }
+
+  // origin
+  if (!f.origin.trim()) {
+    errs.origin = 'Origin is required.';
+  } else if (f.origin.trim().length > 120) {
+    errs.origin = 'Origin must be 120 characters or fewer.';
+  }
+
+  // destination
+  if (!f.destination.trim()) {
+    errs.destination = 'Destination is required.';
+  } else if (f.destination.trim().length > 120) {
+    errs.destination = 'Destination must be 120 characters or fewer.';
+  }
+
+  // origin !== destination (case-insensitive)
+  if (
+    f.origin.trim() &&
+    f.destination.trim() &&
+    f.origin.trim().toLowerCase() === f.destination.trim().toLowerCase()
+  ) {
+    errs.destination = 'Destination must differ from origin.';
+  }
+
+  // carrier
+  if (!f.carrier) {
+    errs.carrier = 'Please select a carrier.';
+  }
+
+  // priority
+  if (!['Normal', 'High', 'Critical'].includes(f.priority)) {
+    errs.priority = 'Please select a valid priority.';
+  }
+
+  // estimated_delivery_date
+  if (!f.estimated_delivery_date) {
+    errs.estimated_delivery_date = 'Estimated delivery date is required.';
+  } else if (f.estimated_delivery_date < todayISO()) {
+    errs.estimated_delivery_date = 'Date must be today or in the future.';
+  }
+
+  // packages
+  const pkgVal = Number(f.packages);
+  if (f.packages === '' || f.packages === null) {
+    errs.packages = 'Package count is required.';
+  } else if (!Number.isInteger(pkgVal) || pkgVal < 1) {
+    errs.packages = 'Packages must be a whole number of at least 1.';
+  }
+
+  // weight_kg
+  const wVal = parseFloat(f.weight_kg);
+  if (f.weight_kg === '' || f.weight_kg === null) {
+    errs.weight_kg = 'Weight is required.';
+  } else if (isNaN(wVal) || wVal <= 0) {
+    errs.weight_kg = 'Weight must be greater than zero.';
+  }
+
+  state.errors = errs;
+  return Object.keys(errs).length === 0;
+}
+
+// ── Submit Handler ────────────────────────────────────────────────────────────
+async function handleSubmit(e) {
+  if (e && e.preventDefault) e.preventDefault();
+  clearFeedback();
+
+  if (!validate()) {
+    render();
+    return;
+  }
+
+  state.submitting = true;
+  render();
+
+  const f = state.form;
+  const payload = {
+    shipment_id: f.shipment_id.trim(),
+    customer: f.customer.trim(),
+    origin: f.origin.trim(),
+    destination: f.destination.trim(),
+    carrier: f.carrier,
+    priority: f.priority,
+    estimated_delivery_date: f.estimated_delivery_date,
+    packages: parseInt(f.packages, 10),
+    weight_kg: parseFloat(f.weight_kg),
+    status: 'Awaiting Dispatch',
+    driver: null,
+  };
+
+  try {
+    await api('Create', payload);
+    state.rows = await api('List');
+    const savedId = payload.shipment_id;
+    setSuccess(`Shipment "${savedId}" saved successfully as Awaiting Dispatch.`);
+    resetForm();
+  } catch (err) {
+    let msg = 'An unexpected error occurred. Please try again.';
+    if (err && err.status === 409) {
+      msg = err.message || `A shipment with ID "${payload.shipment_id}" already exists.`;
+    } else if (err && err.status === 400) {
+      msg = err.message || 'Invalid input. Please check the form fields.';
+    } else if (err && err.message) {
+      msg = err.message;
+    }
+    setGlobalError(msg);
+  } finally {
+    state.submitting = false;
+    render();
+  }
+}
+
+function handleCancel() {
+  resetForm();
+  clearFeedback();
+  render();
+}
+
+function handleFieldChange(field, value) {
+  state.form[field] = value;
+  // Clear specific error on change
+  if (state.errors[field]) {
+    delete state.errors[field];
+  }
+  // Also clear destination error when origin changes (cross-field)
+  if (field === 'origin' && state.errors.destination) {
+    delete state.errors.destination;
+  }
+  clearFeedback();
+  render();
+}
+
+// ── Render Orchestrator ───────────────────────────────────────────────────────
+function render() {
+  renderHeader();
+  renderCarrierPriority();
+  renderLogisticsFields();
+  renderFormActions();
+  renderFeedback();
+}
+
+// ── Init ──────────────────────────────────────────────────────────────────────
+(async function init() {
+  try {
+    // Load existing shipments
+    state.rows = await api('List');
+  } catch (_) {
+    state.rows = [];
+  }
+
+  // Load carriers via service
+  state.loadingCarriers = true;
+  render();
+
+  try {
+    const carriersData = await service('carriers', 'List', {});
+    state.carriers = Array.isArray(carriersData) ? carriersData : [];
+  } catch (_) {
+    state.carriers = [];
+  } finally {
+    state.loadingCarriers = false;
+  }
+
+  render();
+})();
+
+function renderHeader() {
+  const target = document.querySelector('#slot_header');
+  if (!target) return;
+
+  const { form, errors } = state;
+  const todayStr = todayISO();
+
+  target.innerHTML = `
+    <div style="font-family: sans-serif; padding: 16px 0;">
+      <h1 style="margin: 0 0 24px 0; font-size: 1.75rem; font-weight: 700; color: #1a202c;">
+        New Shipment
+      </h1>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px;">
+
+        <!-- Shipment ID -->
+        <div style="display: flex; flex-direction: column; gap: 4px;">
+          <label for="field_shipment_id" style="font-size: 0.875rem; font-weight: 600; color: #374151;">
+            Shipment ID <span style="color: #e53e3e;">*</span>
+          </label>
+          <input
+            id="field_shipment_id"
+            type="text"
+            maxlength="32"
+            value="${(form.shipment_id || '').replace(/"/g, '&quot;')}"
+            placeholder="e.g. SHP-20240101-001"
+            style="
+              padding: 8px 12px;
+              border: 1px solid ${errors.shipment_id ? '#e53e3e' : '#d1d5db'};
+              border-radius: 6px;
+              font-size: 0.95rem;
+              outline: none;
+              transition: border-color 0.15s;
+            "
+          />
+          ${errors.shipment_id
+            ? `<span style="color: #e53e3e; font-size: 0.8rem;">${errors.shipment_id}</span>`
+            : ''}
+        </div>
+
+        <!-- Customer -->
+        <div style="display: flex; flex-direction: column; gap: 4px;">
+          <label for="field_customer" style="font-size: 0.875rem; font-weight: 600; color: #374151;">
+            Customer <span style="color: #e53e3e;">*</span>
+          </label>
+          <input
+            id="field_customer"
+            type="text"
+            maxlength="140"
+            value="${(form.customer || '').replace(/"/g, '&quot;')}"
+            placeholder="e.g. Acme Corp"
+            style="
+              padding: 8px 12px;
+              border: 1px solid ${errors.customer ? '#e53e3e' : '#d1d5db'};
+              border-radius: 6px;
+              font-size: 0.95rem;
+              outline: none;
+              transition: border-color 0.15s;
+            "
+          />
+          ${errors.customer
+            ? `<span style="color: #e53e3e; font-size: 0.8rem;">${errors.customer}</span>`
+            : ''}
+        </div>
+
+        <!-- Estimated Delivery Date -->
+        <div style="display: flex; flex-direction: column; gap: 4px;">
+          <label for="field_estimated_delivery_date" style="font-size: 0.875rem; font-weight: 600; color: #374151;">
+            Estimated Delivery Date <span style="color: #e53e3e;">*</span>
+          </label>
+          <input
+            id="field_estimated_delivery_date"
+            type="date"
+            min="${todayStr}"
+            value="${form.estimated_delivery_date || ''}"
+            style="
+              padding: 8px 12px;
+              border: 1px solid ${errors.estimated_delivery_date ? '#e53e3e' : '#d1d5db'};
+              border-radius: 6px;
+              font-size: 0.95rem;
+              outline: none;
+              transition: border-color 0.15s;
+            "
+          />
+          ${errors.estimated_delivery_date
+            ? `<span style="color: #e53e3e; font-size: 0.8rem;">${errors.estimated_delivery_date}</span>`
+            : ''}
+        </div>
+
+      </div>
+    </div>
+  `;
+
+  // Bind change handlers
+  const shipmentIdInput = document.querySelector('#field_shipment_id');
+  if (shipmentIdInput) {
+    shipmentIdInput.addEventListener('input', (e) => {
+      handleFieldChange('shipment_id', e.target.value);
+    });
+  }
+
+  const customerInput = document.querySelector('#field_customer');
+  if (customerInput) {
+    customerInput.addEventListener('input', (e) => {
+      handleFieldChange('customer', e.target.value);
+    });
+  }
+
+  const dateInput = document.querySelector('#field_estimated_delivery_date');
+  if (dateInput) {
+    dateInput.addEventListener('change', (e) => {
+      handleFieldChange('estimated_delivery_date', e.target.value);
+    });
+  }
+}
+
+function renderCarrierPriority() {
+  const target = document.querySelector('#slot_carrier_priority');
+  if (!target) return;
+
+  const { carriers, loadingCarriers, form, errors } = state;
+  const activeCarriers = carriers.filter(c => c.isActive === true);
+
+  const carrierError = errors.carrier ? `<span style="color:#dc2626;font-size:0.85em;display:block;margin-top:2px;">${errors.carrier}</span>` : '';
+  const priorityError = errors.priority ? `<span style="color:#dc2626;font-size:0.85em;display:block;margin-top:2px;">${errors.priority}</span>` : '';
+
+  let carrierOptions = '';
+  if (loadingCarriers) {
+    carrierOptions = `<option value="" disabled>Loading carriers…</option>`;
+  } else {
+    carrierOptions = `<option value="">-- Select a Carrier --</option>`;
+    activeCarriers.forEach(c => {
+      const val = c.name || c.id || c.carrier_id || '';
+      const label = c.name || val;
+      const selected = form.carrier === val ? 'selected' : '';
+      carrierOptions += `<option value="${val}" ${selected}>${label}</option>`;
+    });
+  }
+
+  const priorityOptions = ['Normal', 'High', 'Critical'].map(p => {
+    const selected = form.priority === p ? 'selected' : '';
+    return `<option value="${p}" ${selected}>${p}</option>`;
+  }).join('');
+
+  target.innerHTML = `
+    <div style="display:flex;gap:1.5rem;flex-wrap:wrap;">
+      <div style="flex:1;min-width:200px;">
+        <label for="field_carrier" style="display:block;font-weight:600;margin-bottom:4px;">Carrier <span style="color:#dc2626;">*</span></label>
+        <select
+          id="field_carrier"
+          name="carrier"
+          style="width:100%;padding:8px 10px;border:1px solid ${errors.carrier ? '#dc2626' : '#d1d5db'};border-radius:6px;font-size:1em;background:#fff;"
+          ${loadingCarriers ? 'disabled' : ''}
+        >
+          ${carrierOptions}
+        </select>
+        ${carrierError}
+      </div>
+
+      <div style="flex:1;min-width:200px;">
+        <label for="field_priority" style="display:block;font-weight:600;margin-bottom:4px;">Priority <span style="color:#dc2626;">*</span></label>
+        <select
+          id="field_priority"
+          name="priority"
+          style="width:100%;padding:8px 10px;border:1px solid ${errors.priority ? '#dc2626' : '#d1d5db'};border-radius:6px;font-size:1em;background:#fff;"
+        >
+          ${priorityOptions}
+        </select>
+        ${priorityError}
+      </div>
+    </div>
+  `;
+
+  const carrierSelect = target.querySelector('#field_carrier');
+  if (carrierSelect) {
+    carrierSelect.addEventListener('change', (e) => {
+      handleFieldChange('carrier', e.target.value);
+    });
+  }
+
+  const prioritySelect = target.querySelector('#field_priority');
+  if (prioritySelect) {
+    prioritySelect.addEventListener('change', (e) => {
+      handleFieldChange('priority', e.target.value);
+    });
+  }
+}
+
+function renderLogisticsFields() {
+  const target = document.querySelector('#slot_logistics_fields');
+  if (!target) return;
+
+  const { form, errors } = state;
+
+  const fieldHTML = (id, label, type, value, attrs = '') => {
+    const hasError = !!errors[id];
+    const errorId = `${id}-error`;
+    return `
+      <div style="margin-bottom: 16px;">
+        <label for="${id}" style="display:block; font-weight:600; margin-bottom:4px; color:#374151;">
+          ${label} <span style="color:#ef4444;" aria-hidden="true">*</span>
+        </label>
+        <input
+          id="${id}"
+          type="${type}"
+          value="${value !== undefined && value !== null ? String(value).replace(/"/g, '&quot;') : ''}"
+          ${hasError ? `aria-describedby="${errorId}"` : ''}
+          aria-invalid="${hasError}"
+          ${attrs}
+          style="
+            width: 100%;
+            box-sizing: border-box;
+            padding: 8px 12px;
+            border: 1.5px solid ${hasError ? '#ef4444' : '#d1d5db'};
+            border-radius: 6px;
+            font-size: 14px;
+            color: #111827;
+            background: #fff;
+            outline: none;
+            transition: border-color 0.15s;
+          "
+          data-field="${id}"
+        />
+        ${hasError ? `
+          <span
+            id="${errorId}"
+            role="alert"
+            style="display:block; margin-top:4px; font-size:12px; color:#ef4444;"
+          >${errors[id]}</span>
+        ` : ''}
+      </div>
+    `;
+  };
+
+  target.innerHTML = `
+    <div>
+      ${fieldHTML(
+        'origin',
+        'Origin',
+        'text',
+        form.origin,
+        'maxlength="120" placeholder="City, Country or address"'
+      )}
+      ${fieldHTML(
+        'destination',
+        'Destination',
+        'text',
+        form.destination,
+        'maxlength="120" placeholder="City, Country or address"'
+      )}
+      ${fieldHTML(
+        'packages',
+        'Package Count',
+        'number',
+        form.packages,
+        'min="1" step="1" placeholder="e.g. 3"'
+      )}
+      ${fieldHTML(
+        'weight_kg',
+        'Weight (kg)',
+        'number',
+        form.weight_kg,
+        'min="0.01" step="any" placeholder="e.g. 12.5"'
+      )}
+    </div>
+  `;
+
+  // Bind change events
+  ['origin', 'destination', 'packages', 'weight_kg'].forEach(field => {
+    const el = target.querySelector(`[data-field="${field}"]`);
+    if (!el) return;
+    el.addEventListener('input', (e) => {
+      handleFieldChange(field, e.target.value);
+    });
+    el.addEventListener('focus', function () {
+      this.style.borderColor = '#6366f1';
+    });
+    el.addEventListener('blur', function () {
+      this.style.borderColor = state.errors[field] ? '#ef4444' : '#d1d5db';
+    });
+  });
+}
+
+function renderFormActions() {
+  const target = document.querySelector('#slot_form_actions');
+  if (!target) return;
+
+  const { submitting } = state;
+
+  target.innerHTML = `
+    <div style="display: flex; gap: 12px; align-items: center; margin-top: 8px;">
+      <button
+        id="btn_save_shipment"
+        type="button"
+        style="
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+          padding: 10px 24px;
+          background-color: ${submitting ? '#6c8ebf' : '#1a56db'};
+          color: #ffffff;
+          border: none;
+          border-radius: 6px;
+          font-size: 15px;
+          font-weight: 600;
+          cursor: ${submitting ? 'not-allowed' : 'pointer'};
+          opacity: ${submitting ? '0.75' : '1'};
+          transition: background-color 0.2s;
+        "
+        ${submitting ? 'disabled' : ''}
+      >
+        ${submitting ? `
+          <svg
+            style="animation: spin 1s linear infinite; width: 16px; height: 16px;"
+            xmlns="http://www.w3.org/2000/svg"
+            fill="none"
+            viewBox="0 0 24 24"
+          >
+            <circle style="opacity:0.25;" cx="12" cy="12" r="10" stroke="white" stroke-width="4"></circle>
+            <path style="opacity:0.75;" fill="white" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
+          </svg>
+          Saving…
+        ` : `
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="white" viewBox="0 0 16 16">
+            <path d="M2 1a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V4.414A1 1 0 0 0 14.707 4L12 1.293A1 1 0 0 0 11.293 1H2zm4.5 11a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5zM11 2.5V5a.5.5 0 0 1-.5.5h-5A.5.5 0 0 1 5 5V2h5.5l.5.5z"/>
+          </svg>
+          Save Shipment
+        `}
+      </button>
+
+      <button
+        id="btn_cancel_shipment"
+        type="button"
+        style="
+          padding: 10px 20px;
+          background-color: #f3f4f6;
+          color: #374151;
+          border: 1px solid #d1d5db;
+          border-radius: 6px;
+          font-size: 15px;
+          font-weight: 500;
+          cursor: ${submitting ? 'not-allowed' : 'pointer'};
+          opacity: ${submitting ? '0.6' : '1'};
+          transition: background-color 0.2s;
+        "
+        ${submitting ? 'disabled' : ''}
+      >
+        Cancel
+      </button>
+    </div>
+
+    
+  `;
+
+  document.getElementById('btn_save_shipment')?.addEventListener('click', handleSubmit);
+  document.getElementById('btn_cancel_shipment')?.addEventListener('click', handleCancel);
+}
+
+function renderFeedback() {
+  const target = document.querySelector('#slot_feedback');
+  if (!target) return;
+
+  const { successMessage, globalError } = state;
+
+  if (!successMessage && !globalError) {
+    target.innerHTML = '';
+    return;
+  }
+
+  const isSuccess = !!successMessage;
+  const message = isSuccess ? successMessage : globalError;
+
+  const bgColor = isSuccess ? '#d1fae5' : '#fee2e2';
+  const borderColor = isSuccess ? '#6ee7b7' : '#fca5a5';
+  const textColor = isSuccess ? '#065f46' : '#991b1b';
+  const iconColor = isSuccess ? '#059669' : '#dc2626';
+  const icon = isSuccess
+    ? `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" style="color:${iconColor};flex-shrink:0;">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+      </svg>`
+    : `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" style="color:${iconColor};flex-shrink:0;">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" />
+      </svg>`;
+
+  target.innerHTML = `
+    <div
+      role="alert"
+      aria-live="assertive"
+      aria-atomic="true"
+      style="
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 14px 16px;
+        margin-bottom: 16px;
+        background-color: ${bgColor};
+        border: 1px solid ${borderColor};
+        border-radius: 8px;
+        color: ${textColor};
+        font-size: 14px;
+        line-height: 1.5;
+      "
+    >
+      <span style="display:flex;align-items:center;padding-top:1px;">${icon}</span>
+      <span style="flex:1;">${message}</span>
+      <button
+        type="button"
+        aria-label="Dismiss ${isSuccess ? 'success' : 'error'} message"
+        onclick="
+          ${isSuccess ? 'state.successMessage = \'\'' : 'state.globalError = \'\''};
+          render();
+        "
+        style="
+          background: none;
+          border: none;
+          cursor: pointer;
+          color: ${textColor};
+          padding: 0;
+          display: flex;
+          align-items: center;
+          flex-shrink: 0;
+          opacity: 0.7;
+          transition: opacity 0.15s;
+        "
+        onmouseover="this.style.opacity='1'"
+        onmouseout="this.style.opacity='0.7'"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+  `;
+}
+
+// FS_GJM_SLOT_FIXES_V1: inline onclick handlers need these on window.
+try { if (typeof window['isSuccess'] === 'undefined') window['isSuccess'] = isSuccess; } catch(e){}
+
+if (typeof render === 'function') { try { render(); } catch(e){ console.error(e); } }
+})();
+</script>

@@ -1,0 +1,10 @@
+{
+  "codename": "new_shipment_form",
+  "title": "New Shipment Form",
+  "iconClass": "fas fa-cube",
+  "width": 1000,
+  "height": 680,
+  "resizable": true,
+  "draggable": true,
+  "viewportPosition": "center"
+}
