@@ -1,0 +1,10 @@
+{
+  "codename": "shipment_incidents",
+  "title": "Shipment Incidents",
+  "iconClass": "fas fa-cube",
+  "width": 1000,
+  "height": 680,
+  "resizable": true,
+  "draggable": true,
+  "viewportPosition": "center"
+}
