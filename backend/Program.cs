@@ -1,5 +1,5 @@
 using Microsoft.EntityFrameworkCore;
-using Microsoft.OpenApi.Models;
+using Microsoft.OpenApi;
 using NorthwindLogistics.Api.Data;
 
 var builder = WebApplication.CreateBuilder(args);
