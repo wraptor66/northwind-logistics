@@ -39,3 +39,35 @@ export async function fetchCarriers(): Promise<CarrierSummary[]> {
   }
   return (await response.json()) as CarrierSummary[];
 }
+
+export async function updateCarrierContact(
+  id: number,
+  contactEmail: string,
+): Promise<CarrierSummary> {
+  const response = await fetch(`/api/carriers/${id}/contact`, {
+    method: "PATCH",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ contactEmail }),
+  });
+  if (!response.ok) {
+    const body = await response.json().catch(() => ({})) as { error?: string };
+    throw new Error(body.error ?? "Update failed");
+  }
+  return (await response.json()) as CarrierSummary;
+}
+
+export async function updateCarrierAvailability(
+  id: number,
+  isActive: boolean,
+): Promise<CarrierSummary> {
+  const response = await fetch(`/api/carriers/${id}/availability`, {
+    method: "PATCH",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ isActive }),
+  });
+  if (!response.ok) {
+    const body = await response.json().catch(() => ({})) as { error?: string };
+    throw new Error(body.error ?? "Update failed");
+  }
+  return (await response.json()) as CarrierSummary;
+}
