@@ -8,7 +8,7 @@ import SummaryCards from "./components/SummaryCards";
 import { sampleShipments } from "./data/sampleShipments";
 import AboutPage from "./pages/AboutPage";
 import CarriersPage from "./pages/CarriersPage";
-import type { Shipment } from "./types";
+import type { Shipment, ShipmentStatus } from "./types";
 
 function ShipmentDashboard() {
   const [shipments, setShipments] = useState<Shipment[]>([]);
@@ -45,6 +45,24 @@ function ShipmentDashboard() {
     } catch {
       setError("Could not update shipment " + id + ". Please try again.");
     }
+  }
+
+  async function bulkStatusUpdate(ids: string[], status: ShipmentStatus) {
+    const results = await Promise.allSettled(
+      ids.map((id) => updateShipmentStatus(id, status)),
+    );
+    const bulkResults = results.map((result, i) => {
+      if (result.status === "fulfilled") {
+        const updated = result.value;
+        setShipments((current) =>
+          current.map((s) => (s.id === updated.id ? updated : s)),
+        );
+        return { id: ids[i], ok: true as const };
+      } else {
+        return { id: ids[i], ok: false as const, error: String(result.reason) };
+      }
+    });
+    return bulkResults;
   }
 
   const visible = useMemo(() => {
@@ -89,6 +107,7 @@ function ShipmentDashboard() {
             <ShipmentList
               shipments={visible}
               onMarkDelivered={offline ? undefined : (id) => void markDelivered(id)}
+              onBulkStatusUpdate={offline ? undefined : (ids, status) => bulkStatusUpdate(ids, status)}
             />
           </section>
         </>
