@@ -32,6 +32,22 @@ const fixtures: Shipment[] = [
   },
 ];
 
+const extraShipment: Shipment = {
+  id: "NWL-1007",
+  customer: "Adventure Works",
+  origin: "Seattle, WA",
+  destination: "Denver, CO",
+  carrier: "Mountain Line",
+  driver: "Noah Kim",
+  status: "In Transit",
+  priority: "High",
+  estimatedDelivery: "2026-12-30",
+  packages: 12,
+  weightKg: 310,
+};
+
+const threeShipments = [...fixtures, extraShipment];
+
 describe("ShipmentList", () => {
   afterEach(() => {
     vi.restoreAllMocks();
@@ -184,5 +200,165 @@ describe("ShipmentList", () => {
     expect(screen.getByText("1 selected")).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Clear selection" }));
     expect(screen.queryByText("1 selected")).not.toBeInTheDocument();
+  });
+
+  it("prunes hidden selections after a filter change and bulk-updates only visible IDs", async () => {
+    const confirmSpy = vi.spyOn(window, "confirm").mockReturnValue(true);
+    const onBulkStatusUpdate = vi.fn().mockResolvedValue([{ id: "NWL-1002", ok: true }]);
+    const { rerender } = render(
+      <ShipmentList shipments={fixtures} onBulkStatusUpdate={onBulkStatusUpdate} />,
+    );
+
+    fireEvent.click(screen.getByRole("checkbox", { name: "Select shipment NWL-1002" }));
+    fireEvent.click(screen.getByRole("checkbox", { name: "Select shipment NWL-1004" }));
+    expect(screen.getByText("2 selected")).toBeInTheDocument();
+
+    rerender(
+      <ShipmentList shipments={[fixtures[0]]} onBulkStatusUpdate={onBulkStatusUpdate} />,
+    );
+
+    expect(screen.queryByText("NWL-1004")).not.toBeInTheDocument();
+    expect(screen.getByText("1 selected")).toBeInTheDocument();
+    expect(screen.getByRole("checkbox", { name: "Select shipment NWL-1002" })).toBeChecked();
+    expect(screen.getByRole("checkbox", { name: "Select all shipments" })).toBeChecked();
+
+    fireEvent.click(screen.getByRole("button", { name: "Apply to selected" }));
+    expect(confirmSpy).toHaveBeenCalledWith('Update 1 shipment to "In Transit"?');
+    await waitFor(() =>
+      expect(onBulkStatusUpdate).toHaveBeenCalledWith(["NWL-1002"], "In Transit"),
+    );
+  });
+
+  it("does not restore pruned selections when the full list is shown again", () => {
+    const { rerender } = render(
+      <ShipmentList shipments={threeShipments} onBulkStatusUpdate={vi.fn()} />,
+    );
+
+    fireEvent.click(screen.getByRole("checkbox", { name: "Select all shipments" }));
+    expect(screen.getByText("3 selected")).toBeInTheDocument();
+
+    rerender(
+      <ShipmentList shipments={[fixtures[0], extraShipment]} onBulkStatusUpdate={vi.fn()} />,
+    );
+    expect(screen.getByText("2 selected")).toBeInTheDocument();
+
+    rerender(<ShipmentList shipments={threeShipments} onBulkStatusUpdate={vi.fn()} />);
+    expect(screen.getByText("2 selected")).toBeInTheDocument();
+    expect(screen.getByRole("checkbox", { name: "Select shipment NWL-1002" })).toBeChecked();
+    expect(screen.getByRole("checkbox", { name: "Select shipment NWL-1004" })).not.toBeChecked();
+    expect(screen.getByRole("checkbox", { name: "Select shipment NWL-1007" })).toBeChecked();
+    expect(screen.getByRole("checkbox", { name: "Select all shipments" })).not.toBeChecked();
+  });
+
+  it("select-all after filtering only selects currently visible shipments", async () => {
+    const confirmSpy = vi.spyOn(window, "confirm").mockReturnValue(true);
+    const onBulkStatusUpdate = vi.fn().mockResolvedValue([
+      { id: "NWL-1002", ok: true },
+      { id: "NWL-1007", ok: true },
+    ]);
+    const visible = [fixtures[0], extraShipment];
+    const { rerender } = render(
+      <ShipmentList shipments={threeShipments} onBulkStatusUpdate={onBulkStatusUpdate} />,
+    );
+
+    rerender(<ShipmentList shipments={visible} onBulkStatusUpdate={onBulkStatusUpdate} />);
+    fireEvent.click(screen.getByRole("checkbox", { name: "Select all shipments" }));
+
+    expect(screen.getByText("2 selected")).toBeInTheDocument();
+    expect(screen.getByRole("checkbox", { name: "Select shipment NWL-1002" })).toBeChecked();
+    expect(screen.getByRole("checkbox", { name: "Select shipment NWL-1007" })).toBeChecked();
+    expect(screen.queryByRole("checkbox", { name: "Select shipment NWL-1004" })).not.toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: "Apply to selected" }));
+    expect(confirmSpy).toHaveBeenCalledWith('Update 2 shipments to "In Transit"?');
+    await waitFor(() =>
+      expect(onBulkStatusUpdate).toHaveBeenCalledWith(["NWL-1002", "NWL-1007"], "In Transit"),
+    );
+  });
+
+  it("hides the bulk bar when a filter leaves no visible selected shipments", () => {
+    const { rerender } = render(
+      <ShipmentList shipments={fixtures} onBulkStatusUpdate={vi.fn()} />,
+    );
+
+    fireEvent.click(screen.getByRole("checkbox", { name: "Select shipment NWL-1004" }));
+    expect(screen.getByText("1 selected")).toBeInTheDocument();
+
+    rerender(<ShipmentList shipments={[fixtures[0]]} onBulkStatusUpdate={vi.fn()} />);
+    expect(screen.queryByText(/selected/)).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /Apply to selected/ })).not.toBeInTheDocument();
+    expect(screen.getByRole("checkbox", { name: "Select shipment NWL-1002" })).not.toBeChecked();
+  });
+
+  it("clears selection and shows the empty state when a reload returns no shipments", () => {
+    const { rerender } = render(
+      <ShipmentList shipments={fixtures} onBulkStatusUpdate={vi.fn()} />,
+    );
+
+    fireEvent.click(screen.getByRole("checkbox", { name: "Select all shipments" }));
+    rerender(<ShipmentList shipments={[]} onBulkStatusUpdate={vi.fn()} />);
+
+    expect(screen.getByText("No shipments match your filters.")).toBeInTheDocument();
+    expect(screen.queryByText(/selected/)).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /Apply to selected/ })).not.toBeInTheDocument();
+  });
+
+  it("prunes selections for shipments removed by a data reload", async () => {
+    const confirmSpy = vi.spyOn(window, "confirm").mockReturnValue(true);
+    const onBulkStatusUpdate = vi.fn().mockResolvedValue([{ id: "NWL-1007", ok: true }]);
+    const { rerender } = render(
+      <ShipmentList shipments={threeShipments} onBulkStatusUpdate={onBulkStatusUpdate} />,
+    );
+
+    fireEvent.click(screen.getByRole("checkbox", { name: "Select all shipments" }));
+    rerender(
+      <ShipmentList
+        shipments={[extraShipment]}
+        onBulkStatusUpdate={onBulkStatusUpdate}
+      />,
+    );
+
+    expect(screen.getByText("1 selected")).toBeInTheDocument();
+    expect(screen.getByRole("checkbox", { name: "Select shipment NWL-1007" })).toBeChecked();
+    expect(screen.getByRole("checkbox", { name: "Select all shipments" })).toBeChecked();
+
+    fireEvent.click(screen.getByRole("button", { name: "Apply to selected" }));
+    expect(confirmSpy).toHaveBeenCalledWith('Update 1 shipment to "In Transit"?');
+    await waitFor(() =>
+      expect(onBulkStatusUpdate).toHaveBeenCalledWith(["NWL-1007"], "In Transit"),
+    );
+  });
+
+  it("keeps an in-flight bulk update scoped to IDs confirmed before the list changes", async () => {
+    vi.spyOn(window, "confirm").mockReturnValue(true);
+    let resolve!: (v: { id: string; ok: boolean }[]) => void;
+    const onBulkStatusUpdate = vi.fn(
+      () => new Promise<{ id: string; ok: boolean }[]>((r) => { resolve = r; }),
+    );
+    const { rerender } = render(
+      <ShipmentList shipments={fixtures} onBulkStatusUpdate={onBulkStatusUpdate} />,
+    );
+
+    fireEvent.click(screen.getByRole("checkbox", { name: "Select shipment NWL-1002" }));
+    fireEvent.click(screen.getByRole("checkbox", { name: "Select shipment NWL-1004" }));
+    fireEvent.click(screen.getByRole("button", { name: "Apply to selected" }));
+
+    await waitFor(() =>
+      expect(onBulkStatusUpdate).toHaveBeenCalledWith(["NWL-1002", "NWL-1004"], "In Transit"),
+    );
+
+    rerender(
+      <ShipmentList shipments={[fixtures[0]]} onBulkStatusUpdate={onBulkStatusUpdate} />,
+    );
+    expect(onBulkStatusUpdate).toHaveBeenCalledTimes(1);
+    expect(onBulkStatusUpdate).toHaveBeenCalledWith(["NWL-1002", "NWL-1004"], "In Transit");
+
+    resolve([
+      { id: "NWL-1002", ok: true },
+      { id: "NWL-1004", ok: true },
+    ]);
+    await waitFor(() =>
+      expect(screen.getByRole("status")).toHaveTextContent("2 shipments updated successfully."),
+    );
   });
 });

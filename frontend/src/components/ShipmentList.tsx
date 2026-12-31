@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { statuses, type Shipment, type ShipmentStatus } from "../types";
 import StatusBadge from "./StatusBadge";
 
@@ -21,8 +21,28 @@ export default function ShipmentList({ shipments, onMarkDelivered, onBulkStatusU
   const [bulkResults, setBulkResults] = useState<BulkResult[] | null>(null);
 
   const allIds = shipments.map((s) => s.id);
-  const allChecked = allIds.length > 0 && allIds.every((id) => selected.has(id));
-  const someChecked = allIds.some((id) => selected.has(id));
+  const visibleSelectedIds = allIds.filter((id) => selected.has(id));
+  const allChecked = allIds.length > 0 && visibleSelectedIds.length === allIds.length;
+  const someChecked = visibleSelectedIds.length > 0;
+
+  useEffect(() => {
+    const visible = new Set(shipments.map((s) => s.id));
+    setSelected((prev) => {
+      let stale = false;
+      for (const id of prev) {
+        if (!visible.has(id)) {
+          stale = true;
+          break;
+        }
+      }
+      if (!stale) return prev;
+      const next = new Set<string>();
+      for (const id of prev) {
+        if (visible.has(id)) next.add(id);
+      }
+      return next;
+    });
+  }, [shipments]);
 
   function toggleAll() {
     if (allChecked) {
@@ -46,7 +66,8 @@ export default function ShipmentList({ shipments, onMarkDelivered, onBulkStatusU
 
   async function handleBulkApply() {
     if (!onBulkStatusUpdate) return;
-    const ids = [...selected];
+    const ids = allIds.filter((id) => selected.has(id));
+    if (ids.length === 0) return;
     const confirmed = window.confirm(
       `Update ${ids.length} shipment${ids.length === 1 ? "" : "s"} to "${bulkStatus}"?`,
     );
@@ -90,7 +111,7 @@ export default function ShipmentList({ shipments, onMarkDelivered, onBulkStatusU
 
       {someChecked && onBulkStatusUpdate && (
         <div className="bulk-bar">
-          <span>{selected.size} selected</span>
+          <span>{visibleSelectedIds.length} selected</span>
           <select
             aria-label="Bulk status"
             value={bulkStatus}
