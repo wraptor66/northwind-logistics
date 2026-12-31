@@ -4,9 +4,10 @@ import StatusBadge from "./StatusBadge";
 interface Props {
   shipments: Shipment[];
   onMarkDelivered?: (id: string) => void;
+  onRowClick?: (shipment: Shipment) => void;
 }
 
-export default function ShipmentList({ shipments, onMarkDelivered }: Props) {
+export default function ShipmentList({ shipments, onMarkDelivered, onRowClick }: Props) {
   if (shipments.length === 0) {
     return <p className="empty">No shipments match your filters.</p>;
   }
@@ -28,7 +29,11 @@ export default function ShipmentList({ shipments, onMarkDelivered }: Props) {
         </thead>
         <tbody>
           {shipments.map((s) => (
-            <tr key={s.id}>
+            <tr
+              key={s.id}
+              className={onRowClick ? "clickable-row" : undefined}
+              onClick={onRowClick ? () => onRowClick(s) : undefined}
+            >
               <td><strong>{s.id}</strong><small>{s.packages} packages · {s.weightKg} kg</small></td>
               <td>{s.customer}</td>
               <td>{s.origin}<small>to {s.destination}</small></td>

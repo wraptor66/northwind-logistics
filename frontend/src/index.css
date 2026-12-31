@@ -311,3 +311,95 @@ th {
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
 }
+
+/* ── Shipment detail drawer ── */
+.drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 39, 68, 0.35);
+  z-index: 100;
+}
+
+.drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(480px, 100vw);
+  background: var(--nw-surface);
+  border-left: 1px solid var(--nw-border);
+  box-shadow: -4px 0 24px rgba(15, 39, 68, 0.15);
+  z-index: 101;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  padding: 28px 24px;
+  gap: 20px;
+}
+
+.drawer-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.drawer-header h2 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.drawer-close {
+  background: transparent;
+  border: none;
+  color: var(--nw-muted);
+  font-size: 22px;
+  line-height: 1;
+  padding: 4px 8px;
+  cursor: pointer;
+  border-radius: var(--nw-radius-sm);
+}
+
+.drawer-close:hover {
+  background: var(--nw-bg);
+  color: var(--nw-text);
+}
+
+.drawer-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.drawer-field label {
+  display: block;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--nw-muted);
+  margin-bottom: 4px;
+}
+
+.drawer-field span {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--nw-text);
+}
+
+.drawer-loading {
+  color: var(--nw-muted);
+  font-size: 14px;
+}
+
+.drawer-error {
+  color: var(--nw-status-delayed-text);
+  font-size: 14px;
+}
+
+tr.clickable-row {
+  cursor: pointer;
+}
+
+tr.clickable-row:hover {
+  background: var(--nw-bg);
+}
