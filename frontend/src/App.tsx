@@ -9,6 +9,7 @@ import { sampleShipments } from "./data/sampleShipments";
 import AboutPage from "./pages/AboutPage";
 import CarriersPage from "./pages/CarriersPage";
 import type { Shipment } from "./types";
+import { exportShipmentsCsv } from "./utils/exportCsv";
 
 function ShipmentDashboard() {
   const [shipments, setShipments] = useState<Shipment[]>([]);
@@ -60,6 +61,10 @@ function ShipmentDashboard() {
     });
   }, [shipments, search, status]);
 
+  function handleExport() {
+    exportShipmentsCsv(visible);
+  }
+
   return (
     <>
       <div className="page-heading">
@@ -67,7 +72,16 @@ function ShipmentDashboard() {
           <h1>Shipment overview</h1>
           <p>Monitor dispatch activity and deliveries across the network.</p>
         </div>
-        <button onClick={() => void load()} disabled={loading}>Refresh</button>
+        <div style={{ display: "flex", gap: 8 }}>
+          <button onClick={() => void load()} disabled={loading}>Refresh</button>
+          <button
+            className="secondary"
+            onClick={handleExport}
+            disabled={visible.length === 0}
+          >
+            Export CSV
+          </button>
+        </div>
       </div>
       {offline && <div className="notice">The API is unavailable. Showing offline sample shipments.</div>}
       {error && <div className="notice error" role="alert">{error}</div>}
