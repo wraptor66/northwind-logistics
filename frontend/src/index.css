@@ -173,7 +173,8 @@ button {
   border: 1px solid var(--nw-muted-light);
 }
 
-input {
+input[type="text"],
+input:not([type]) {
   min-width: 250px;
 }
 
