@@ -157,6 +157,17 @@ northwind-logistics/
     └── .roundtrip-check.txt
 ```
 
+## Bulk Status Update (NWL-21)
+
+Dispatchers can update multiple shipments at once from the Shipment overview table:
+
+1. **Select rows** using the per-row checkbox or the **select-all** checkbox in the table header.
+2. A **bulk action bar** appears above the table whenever one or more rows are selected.
+3. Choose a target status from the **Bulk status** dropdown (Awaiting Dispatch, In Transit, Delayed, Delivered).
+4. Click **Apply to selected** — a confirmation dialog shows how many shipments will be affected.
+5. Each shipment is updated via `PATCH /api/shipments/{id}/status` individually.
+6. After the batch completes, a **result notice** reports how many succeeded and lists any that failed by ID.
+
 ## Delivery Workflow
 
 Tri→Solver™ reads Jira work items and opens draft pull requests against `main`. Generated Frames Studio artifacts are committed under `trisolver/<JIRA-KEY>/` for review.

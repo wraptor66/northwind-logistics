@@ -303,6 +303,20 @@ th {
   font-size: 13px;
 }
 
+.bulk-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 10px 14px;
+  margin-bottom: 12px;
+  background: var(--nw-amber-soft);
+  border: 1px solid var(--nw-amber);
+  border-radius: var(--nw-radius-sm);
+  font-size: 14px;
+  color: var(--nw-amber-text);
+}
+
 .sr-only {
   position: absolute;
   width: 1px;
