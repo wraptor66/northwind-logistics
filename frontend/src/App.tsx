@@ -3,6 +3,7 @@ import { Navigate, Route, Routes } from "react-router-dom";
 import { fetchShipments, updateShipmentStatus } from "./api/shipmentsApi";
 import AppShell from "./components/AppShell";
 import FilterControls from "./components/FilterControls";
+import ShipmentDrawer from "./components/ShipmentDrawer";
 import ShipmentList from "./components/ShipmentList";
 import SummaryCards from "./components/SummaryCards";
 import { sampleShipments } from "./data/sampleShipments";
@@ -17,6 +18,8 @@ function ShipmentDashboard() {
   const [error, setError] = useState("");
   const [search, setSearch] = useState("");
   const [status, setStatus] = useState("");
+  const [drawerShipment, setDrawerShipment] = useState<Shipment | null>(null);
+  const [drawerOffline, setDrawerOffline] = useState(false);
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -32,6 +35,11 @@ function ShipmentDashboard() {
       setLoading(false);
     }
   }, []);
+
+  function handleRowClick(shipment: Shipment) {
+    setDrawerShipment(shipment);
+    setDrawerOffline(offline);
+  }
 
   useEffect(() => {
     void load();
@@ -89,7 +97,15 @@ function ShipmentDashboard() {
             <ShipmentList
               shipments={visible}
               onMarkDelivered={offline ? undefined : (id) => void markDelivered(id)}
+              onRowClick={handleRowClick}
             />
+            {drawerShipment && (
+              <ShipmentDrawer
+                shipment={drawerShipment}
+                offline={drawerOffline}
+                onClose={() => setDrawerShipment(null)}
+              />
+            )}
           </section>
         </>
       )}
