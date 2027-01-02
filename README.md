@@ -49,9 +49,12 @@ dotnet test tests/NorthwindLogistics.Api.Tests/NorthwindLogistics.Api.Tests.cspr
 
 # Frontend production build and Vitest component tests
 cd frontend
+npm ci
 npm run build
-npm test
+npx vitest run --coverage
 ```
+
+The default branch must pass the Tri-Solver verification gates before automated deliveries run. See [docs/BASELINE.md](docs/BASELINE.md) for Gate 1 commands and the shared weight rounding helpers.
 
 ## Data Model
 
@@ -122,6 +125,8 @@ northwind-logistics/
 │   │   ├── Shipment.cs
 │   │   └── ShipmentException.cs
 │   ├── Properties/launchSettings.json
+│   ├── Utilities/
+│   │   └── WeightConversion.cs
 │   ├── NorthwindLogistics.Api.csproj
 │   ├── Program.cs
 │   └── appsettings.json
@@ -141,6 +146,7 @@ northwind-logistics/
 │   │   │   └── CarriersPage.tsx
 │   │   ├── styles/theme.css
 │   │   ├── test/setup.ts
+│   │   ├── utils/rounding.ts
 │   │   ├── App.tsx
 │   │   ├── index.css
 │   │   ├── main.tsx
@@ -149,10 +155,13 @@ northwind-logistics/
 │   ├── tsconfig.json
 │   ├── vite.config.ts
 │   └── vitest.config.ts
+├── docs/
+│   └── BASELINE.md
 ├── tests/
 │   └── NorthwindLogistics.Api.Tests/
 │       ├── NorthwindLogistics.Api.Tests.csproj
-│       └── ShipmentsControllerTests.cs
+│       ├── ShipmentsControllerTests.cs
+│       └── WeightConversionTests.cs
 └── trisolver/
     └── .roundtrip-check.txt
 ```
